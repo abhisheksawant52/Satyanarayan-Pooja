@@ -177,7 +177,8 @@ footer .site-credit { flex-basis: 100%; margin: 0; color: #ddc9bc; font-size: 11
   .site-header { padding: 17px 5%; }
   .site-header nav { gap: 17px; }
   .site-header nav a[href="#details"], .site-header nav a[href="#contribution"],
-  .site-header nav a[href="/#details"], .site-header nav a[href="/#contribution"] { display: none; }
+  .site-header nav a[href="#community"], .site-header nav a[href="/#details"],
+  .site-header nav a[href="/#contribution"], .site-header nav a[href="/#community"] { display: none; }
   .hero { display: flex; min-height: 0; flex-direction: column; align-items: stretch; gap: 0; padding: 126px 7% 88px; }
   .hero-content { order: 1; width: 100%; margin: 0; padding: 0; }
   .hero-art { order: 2; align-self: center; width: min(76vw,360px); max-height: none; margin-top: 34px; }
@@ -512,3 +513,31 @@ footer .site-credit { flex-basis: 100%; margin: 0; color: #ddc9bc; font-size: 11
 .button:active { transform: perspective(700px) translateY(1px) scale(.985); }
 .detail-card:hover .detail-number { transform: translateZ(22px) scale(1.08); }
 .detail-number { transition: transform .3s ease; }
+.pooja-home-page .community-board { padding-top: 92px; padding-bottom: 104px; }
+.community-board .section-heading { margin-bottom: 35px; }
+.community-intro { max-width: 580px; margin: 14px auto 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+.community-panel { overflow: hidden; border: 1px solid #e9dcc8; border-radius: 20px; background: linear-gradient(145deg,#fffdf8,#fff8ec); box-shadow: 0 22px 60px #49223210; }
+.community-stats { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px; padding: 12px; background: linear-gradient(135deg,#fbf2e5,#fffdf8); }
+.community-stat { display: grid; min-height: 108px; align-content: center; gap: 7px; padding: 14px 18px; border: 1px solid #efe3d1; border-radius: 13px; background: #fffdf9; }
+.community-stat strong { color: var(--wine); font: 700 34px/1 "Cormorant Garamond",var(--serif); }
+.community-stat span { color: #77666a; font-size: 10px; font-weight: 600; letter-spacing: .025em; }
+.community-list-heading { display: grid; grid-template-columns: 1fr auto; padding: 15px 24px 10px; color: #98724d; font-size: 8px; font-weight: 700; letter-spacing: .16em; }
+.community-list { display: grid; gap: 0; margin: 0; padding: 0 14px 12px; list-style: none; }
+.community-row { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 13px; padding: 15px 12px; border-top: 1px solid #f0e6d8; }
+.community-identity { display: grid; gap: 4px; min-width: 0; }
+.community-identity strong { overflow: hidden; color: #392630; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.community-count { padding: 7px 11px; border: 1px solid #e7dccb; border-radius: 999px; color: #675650; background: #fffaf1; font-size: 9px; font-weight: 600; }
+.community-empty { padding: 25px 15px; color: #76666a; font-size: 12px; text-align: center; }
+.community-status { min-height: 14px; margin: 0; padding: 0 25px 17px; color: #88777a; font-size: 9px; text-align: right; }
+@media (max-width: 800px) {
+  .pooja-home-page .community-board { padding-top: 78px; padding-bottom: 82px; }
+}
+@media (max-width: 520px) {
+  .pooja-home-page .community-board { padding-top: 68px; padding-bottom: 72px; }
+  .community-stats { grid-template-columns: 1fr 1fr; padding: 9px; }
+  .community-stat { min-height: 88px; padding: 12px; }
+  .community-stat strong { font-size: 30px; }
+  .community-list-heading { padding-right: 16px; padding-left: 16px; }
+  .community-row { grid-template-columns: minmax(0,1fr) auto; gap: 10px; padding: 14px 8px; }
+  .community-status { padding-right: 16px; padding-left: 16px; text-align: left; }
+}

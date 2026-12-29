@@ -26,7 +26,6 @@ function toClientRegistration(row) {
     couponCode: row.coupon_code ? formatPoojaCouponSerial(row.id) : null,
     couponToken: row.coupon_token,
     couponSentAt: row.coupon_sent_at,
-    publicListingOptIn: row.public_listing_opt_in,
     createdAt: row.created_at
   };
 }
@@ -67,7 +66,6 @@ module.exports = async function handler(req, res) {
       const contactWhatsapp = String(req.body?.contactWhatsapp || '').trim();
       const paymentReference = String(req.body?.paymentReference || '').trim();
       const paymentAtInput = String(req.body?.paymentAt || '').trim();
-      const publicListingOptIn = req.body?.publicListingOptIn === true;
 
       if (!fullName || fullName.length > 100 || /[\u0000-\u001f\u007f]/.test(fullName)) {
         return res.status(400).json({ error: 'Enter a full name of 1 to 100 characters.' });
@@ -103,8 +101,7 @@ module.exports = async function handler(req, res) {
         contactWhatsapp,
         totalAmountRupees,
         paymentReference: paymentReference || null,
-        paymentAt: paymentAtInput ? new Date(`${paymentAtInput}:00+05:30`).toISOString() : null,
-        publicListingOptIn
+        paymentAt: paymentAtInput ? new Date(`${paymentAtInput}:00+05:30`).toISOString() : null
       });
       if (!registration) return res.status(404).json({ error: 'This family registration was not found. Refresh and try again.' });
       return res.status(200).json({ registration: toClientRegistration(registration) });

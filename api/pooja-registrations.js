@@ -22,7 +22,6 @@ module.exports = async function handler(req, res) {
   const contactWhatsapp = String(req.body?.contactWhatsapp || '').trim();
   const paymentReference = String(req.body?.paymentReference || '').trim();
   const paymentAtInput = String(req.body?.paymentAt || '').trim();
-  const publicListingOptIn = req.body?.publicListingOptIn === true;
 
   if (req.body?.paymentConfirmed !== true) {
     return res.status(400).json({ error: 'Confirm that the displayed contribution has been paid.' });
@@ -65,8 +64,7 @@ module.exports = async function handler(req, res) {
       contactWhatsapp,
       totalAmountRupees,
       paymentReference: paymentReference || null,
-      paymentAt,
-      publicListingOptIn
+      paymentAt
     });
     return res.status(201).json({
       registered: true,

@@ -20,6 +20,7 @@
     <nav aria-label="Main navigation">
       <a href="#details">Event details</a>
       <a href="#contribution">Contribution</a>
+      <a href="#community">Community</a>
       <a class="nav-cta" href="/pooja-register.html">Register <span aria-hidden="true">↗</span></a>
       <a href="/pooja-admin.html">Admin</a>
     </nav>
@@ -41,6 +42,27 @@
       </div>
       <div class="hero-petals" aria-hidden="true"><span class="hero-petal petal-one"></span><span class="hero-petal petal-two"></span><span class="hero-petal petal-three"></span></div>
       <div class="hero-bottom"><span>GODREJ NEST COMMUNITY POOJA</span><span class="bottom-rule"></span><span>2027</span></div>
+    </section>
+
+    <section class="community-board section-wrap" id="community" aria-labelledby="communityTitle">
+      <div class="section-heading">
+        <p class="eyebrow eyebrow-dark">OUR COMMUNITY</p>
+        <h2 id="communityTitle">Families coming <em>together.</em></h2>
+        <p class="community-intro">Find your family in the live roster. Payment and dinner coupon totals are shown for the community.</p>
+      </div>
+      <div class="community-panel" id="communityPanel">
+        <div class="community-stats" id="communityStats" aria-live="polite">
+          <div class="community-stat"><strong>—</strong><span>Families registered</span></div>
+          <div class="community-stat"><strong>—</strong><span>People registered</span></div>
+          <div class="community-stat"><strong>—</strong><span>Payments verified</span></div>
+          <div class="community-stat"><strong>—</strong><span>Dinner coupons sent</span></div>
+        </div>
+        <div class="community-list-heading"><span>REGISTERED FAMILIES</span><span>FAMILY SIZE</span></div>
+        <ul class="community-list" id="communityRegistrations" aria-label="Registered family names and member counts">
+          <li class="community-empty">Loading community registrations…</li>
+        </ul>
+        <p class="community-status" id="communityStatus" role="status" aria-live="polite"></p>
+      </div>
     </section>
 
     <section class="event-details section-wrap" id="details" aria-labelledby="detailsTitle">
@@ -104,5 +126,6 @@
   <audio id="poojaMusic" src="satyanarayan-pooja-background-raga.mp3" preload="auto"></audio>
   <script src="pooja-3d.js"></script>
   <script src="pooja-home.js"></script>
+  <script src="pooja-public-status.js"></script>
 </body>
 </html>

@@ -38,8 +38,7 @@ alter table public.godrej_nest_pooja_2027_registrations
   add column if not exists approved_at timestamptz,
   add column if not exists coupon_code text,
   add column if not exists coupon_token text,
-  add column if not exists coupon_sent_at timestamptz,
-  add column if not exists public_listing_opt_in boolean not null default false;
+  add column if not exists coupon_sent_at timestamptz;
 
 -- Give existing approved coupons private view links too.
 update public.godrej_nest_pooja_2027_registrations

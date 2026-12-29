@@ -18,6 +18,7 @@
   "routes": [
     { "src": "/api/pooja-registrations", "dest": "/api/pooja-registrations.js" },
     { "src": "/api/pooja-coupon", "dest": "/api/pooja-coupon.js" },
+    { "src": "/api/pooja-public-status", "dest": "/api/pooja-public-status.js" },
     { "src": "/api/registration-summary", "dest": "/api/registration-summary.js" },
     { "src": "/api/registrations", "dest": "/api/registrations.js" },
     { "src": "/api/draw", "dest": "/api/draw.js" },
