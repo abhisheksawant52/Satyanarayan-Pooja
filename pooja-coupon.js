@@ -3,7 +3,30 @@ const couponLoading = document.getElementById('couponLoading');
 const couponError = document.getElementById('couponError');
 const couponErrorMessage = document.getElementById('couponErrorMessage');
 const dinnerCoupon = document.getElementById('dinnerCoupon');
+const couponTicket = dinnerCoupon?.querySelector('.coupon-ticket');
 const token = new URLSearchParams(window.location.search).get('token') || '';
+const couponReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let couponTiltFrame = 0;
+
+function updateCouponScrollTilt() {
+  couponTiltFrame = 0;
+  if (!couponTicket || couponReducedMotion) return;
+  const bounds = couponTicket.getBoundingClientRect();
+  const viewportCenter = window.innerHeight / 2;
+  const cardCenter = bounds.top + bounds.height / 2;
+  const distance = Math.max(-1, Math.min(1, (cardCenter - viewportCenter) / Math.max(viewportCenter, 1)));
+  couponTicket.style.setProperty('--coupon-scroll-tilt', `${(-distance * 1.25).toFixed(2)}deg`);
+}
+
+function scheduleCouponScrollTilt() {
+  if (couponTiltFrame || couponReducedMotion) return;
+  couponTiltFrame = requestAnimationFrame(updateCouponScrollTilt);
+}
+
+if (!couponReducedMotion) {
+  window.addEventListener('scroll', scheduleCouponScrollTilt, { passive: true });
+  window.addEventListener('resize', scheduleCouponScrollTilt, { passive: true });
+}
 
 function showCouponError(message) {
   couponLoading.hidden = true;
@@ -31,7 +54,10 @@ async function loadCoupon() {
     couponLoading.hidden = true;
     dinnerCoupon.hidden = false;
     couponMain.setAttribute('aria-busy', 'false');
-    requestAnimationFrame(() => dinnerCoupon.classList.add('is-visible'));
+    requestAnimationFrame(() => {
+      dinnerCoupon.classList.add('is-visible');
+      scheduleCouponScrollTilt();
+    });
   } catch (error) {
     showCouponError(error.message || 'Could not load this coupon. Please try again later.');
   }

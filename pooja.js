@@ -29,11 +29,15 @@ function updateAmount() {
   const additionalMembers = Number(additionalMemberCountInput.value);
   if (!Number.isInteger(additionalMembers) || additionalMembers < 0 || additionalMembers > 46) {
     totalAmount.textContent = '—';
+    totalAmount.classList.remove('is-updating');
     amountBreakdown.textContent = 'Enter between 0 and 46 additional family members';
     return;
   }
 
   totalAmount.textContent = rupees.format(amountForMembers(INCLUDED_MEMBERS + additionalMembers));
+  totalAmount.classList.remove('is-updating');
+  void totalAmount.offsetWidth;
+  totalAmount.classList.add('is-updating');
   amountBreakdown.textContent = additionalMembers
     ? `${rupees.format(BASE_AMOUNT_RUPEES)} base + ${localizedNumber.format(additionalMembers)} × ${rupees.format(EXTRA_MEMBER_AMOUNT_RUPEES)} extra`
     : 'Includes the first 4 people';
