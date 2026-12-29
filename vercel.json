@@ -13,5 +13,16 @@
     { "src": "pooja-*.svg", "use": "@vercel/static" },
     { "src": "satyanarayan-pooja-payment-qr.jpeg", "use": "@vercel/static" },
     { "src": "satyanarayan-pooja-background-raga.mp3", "use": "@vercel/static" }
+  ],
+  "routes": [
+    { "src": "/api/pooja-registrations", "dest": "/api/pooja-registrations.js" },
+    { "src": "/api/registration-summary", "dest": "/api/registration-summary.js" },
+    { "src": "/api/registrations", "dest": "/api/registrations.js" },
+    { "src": "/api/draw", "dest": "/api/draw.js" },
+    { "src": "/api/admin/login", "dest": "/api/admin/login.js" },
+    { "src": "/api/admin/logout", "dest": "/api/admin/logout.js" },
+    { "src": "/api/admin/pooja-registrations", "dest": "/api/admin/pooja-registrations.js" },
+    { "src": "/api/admin/registrations", "dest": "/api/admin/registrations.js" },
+    { "src": "/api/admin/draw", "dest": "/api/admin/draw.js" }
   ]
 }
