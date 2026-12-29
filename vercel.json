@@ -28,6 +28,7 @@
     { "src": "pooja-calendar-tile-3d.png", "use": "@vercel/static" },
     { "src": "pooja-prasadam-bowl-3d.png", "use": "@vercel/static" },
     { "src": "pooja-lotus-badge-3d.png", "use": "@vercel/static" },
+    { "src": "pooja-register-button-3d.png", "use": "@vercel/static" },
     { "src": "satyanarayan-pooja-payment-qr.jpeg", "use": "@vercel/static" },
     { "src": "satyanarayan-pooja-background-raga.mp3", "use": "@vercel/static" }
   ],

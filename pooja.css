@@ -979,3 +979,11 @@ footer .site-credit { flex-basis: 100%; margin: 0; color: #ddc9bc; font-size: 11
 @media (prefers-reduced-motion:reduce) {
   .pooja-home-page .hero .button-gold,.pooja-home-page .hero .button-gold:hover,.pooja-home-page .hero .button-gold:active { transform:none; }
 }
+.pooja-home-page .hero .button-gold { border:0; color:#432a2b; background:transparent; box-shadow:none; text-shadow:0 1px #fff8e8; }
+.pooja-home-page .hero .button-gold::before { top:-20px; right:-3px; bottom:auto; left:-3px; height:130px; border:0; border-radius:0; background: url("pooja-register-button-3d.png?v=button-3d-1") center / 100% 100% no-repeat; box-shadow:none; transform:none; }
+.pooja-home-page .hero .button-gold::after { display:none; }
+.pooja-home-page .hero .button-gold:active::before { top:-20px; bottom:auto; height:130px; }
+@media (max-width:520px) {
+  .pooja-home-page .hero .button-gold::before { top:-19px; height:126px; }
+  .pooja-home-page .hero .button-gold:active::before { top:-19px; height:126px; }
+}
