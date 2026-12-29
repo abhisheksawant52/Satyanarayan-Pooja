@@ -47,6 +47,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 .register-time-note { color: #f0c77e !important; font-size: 11px !important; }
 .registration-page { min-height: calc(100vh - 80px); align-items: start; padding-top: 72px; padding-bottom: 72px; }
 .registration-page .registration-intro { padding-top: 18px; }
+.registration-pooja-art { display: block; width: min(62%,230px); height: auto; margin: 4px 0 -9px 12px; object-fit: contain; filter: drop-shadow(0 16px 20px #160c1836); transform-origin: 50% 78%; animation: pooja-float 8s ease-in-out infinite; }
 .registration-page h1 { margin: 0; color: #fff7ec; font: 500 clamp(42px,5vw,63px)/1.04 var(--serif); }
 .registration-page h1 em { color: var(--gold); }
 
@@ -244,6 +245,7 @@ footer .site-credit { flex-basis: 100%; margin: 0; color: #ddc9bc; font-size: 11
   .detail-card { min-height: 140px; }
   .contribution { grid-template-columns: 1fr; }
   .registration { grid-template-columns: 1fr; gap: 30px; padding: 70px 6%; }
+  .registration-pooja-art { width: min(48vw,190px); margin-left: 0; }
   .registration-note { margin-top: 24px; }
 }
 
@@ -542,6 +544,7 @@ footer .site-credit { flex-basis: 100%; margin: 0; color: #ddc9bc; font-size: 11
 /* Pointer-led 3D depth, enabled only for a precise pointer by pooja-3d.js. */
 .hero-art,
 .contribution-art,
+.registration-pooja-art,
 .detail-card,
 .price-card,
 .registration-form,
@@ -550,7 +553,7 @@ footer .site-credit { flex-basis: 100%; margin: 0; color: #ddc9bc; font-size: 11
   transition: rotate .42s cubic-bezier(.2,.7,.25,1);
   transform-style: preserve-3d;
 }
-.hero-art,.contribution-art { will-change: rotate; }
+.hero-art,.contribution-art,.registration-pooja-art { will-change: rotate; }
 .detail-card,.price-card,.registration-form { will-change: rotate; }
 .detail-card > * { transform: translateZ(10px); }
 .price-card div:not(.price-divider) { transition: transform .3s ease,filter .3s ease; }

@@ -2,13 +2,13 @@ const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matc
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 if (finePointer && !reducedMotion) {
-  document.querySelectorAll('.hero-art, .contribution-art, .detail-card, .price-card, .registration-form, .coupon-ticket').forEach(element => {
+  document.querySelectorAll('.hero-art, .contribution-art, .registration-pooja-art, .detail-card, .price-card, .registration-form, .coupon-ticket').forEach(element => {
     element.addEventListener('pointermove', event => {
       const bounds = element.getBoundingClientRect();
       const x = (event.clientX - bounds.left) / bounds.width * 2 - 1;
       const y = (event.clientY - bounds.top) / bounds.height * 2 - 1;
       const distance = Math.hypot(x, y);
-      const maxAngle = element.matches('.hero-art, .contribution-art') ? 5 : element.matches('.detail-card') ? 4.5 : 3.5;
+      const maxAngle = element.matches('.hero-art, .contribution-art, .registration-pooja-art') ? 5 : element.matches('.detail-card') ? 4.5 : 3.5;
       const angle = Math.min(distance, 1) * maxAngle;
 
       element.style.setProperty('--tilt-axis', `${-y} ${x} 0`);

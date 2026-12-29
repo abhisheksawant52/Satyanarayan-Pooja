@@ -47,6 +47,8 @@
 .ticket-code > span { margin-bottom:7px; }
 .ticket-code strong { display:block; color:#713143; font:800 clamp(21px,5vw,29px)/1.2 ui-monospace,Consolas,monospace; letter-spacing:.08em; text-shadow:0 2px #71314318; overflow-wrap:anywhere; }
 .ticket-code small { display:block; margin-top:7px; color:#86766d; font-size:10px; line-height:1.5; }
+.coupon-meal-art { display:block; width:min(38%,190px); height:auto; margin:8px auto -14px; object-fit:contain; filter:drop-shadow(0 10px 12px #48263020); transform-origin:50% 70%; animation:coupon-meal-float 7s ease-in-out infinite; }
+@keyframes coupon-meal-float { 0%,100% { transform:translateY(0) rotateY(-2deg); } 50% { transform:translateY(-4px) rotateY(2deg); } }
 .ticket-footer { position:relative; display:flex; justify-content:space-between; gap:10px; padding:13px 20px 11px; border-top:1px dashed #b99a69; color:#765e41; background:linear-gradient(90deg,#f3e4c9,#f9eedc,#f3e4c9); font-size:9px; font-weight:800; letter-spacing:.1em; transform:translateZ(5px); }
 .coupon-action { display:inline-flex; align-items:center; justify-content:center; min-height:42px; padding:0 15px; border:1px solid #f0cf8e; border-radius:4px; color:#3d252d; background:#f0cf8e; font:600 10px var(--sans); text-decoration:none; }
 .coupon-action:hover { background:#f7dba5; }
@@ -74,6 +76,7 @@
   .ticket-detail strong { font-size:11px; line-height:1.35; }
   .ticket-code { margin:12px 3px 0; padding:14px 8px; }
   .ticket-code strong { font-size:clamp(18px,6vw,23px); letter-spacing:.04em; }
+  .coupon-meal-art { width:min(42%,155px); margin-top:7px; }
   .ticket-footer { display:grid; grid-template-columns:1fr 1fr; align-items:center; padding:11px 11px 9px; font-size:7px; line-height:1.45; }
   .ticket-footer span:last-child { text-align:right; }
   .coupon-page-footer { padding:11px 15px; font-size:8px; }
