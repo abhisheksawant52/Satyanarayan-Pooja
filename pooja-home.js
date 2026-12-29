@@ -28,6 +28,23 @@ if (rangoli && 'IntersectionObserver' in window) {
   rangoli.classList.add('is-rangoli-visible');
 }
 
+const venueMarker = document.querySelector('.venue-floor-marker');
+const venueMapDetails = document.getElementById('venueMapInfo');
+if (venueMarker && venueMapDetails) {
+  venueMarker.addEventListener('click', () => {
+    const expanded = venueMarker.getAttribute('aria-expanded') === 'true';
+    venueMarker.setAttribute('aria-expanded', String(!expanded));
+    venueMapDetails.hidden = expanded;
+    venueMarker.classList.toggle('is-open', !expanded);
+  });
+  venueMarker.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || venueMapDetails.hidden) return;
+    venueMapDetails.hidden = true;
+    venueMarker.setAttribute('aria-expanded', 'false');
+    venueMarker.classList.remove('is-open');
+  });
+}
+
 const glowingSections = document.querySelectorAll('.closing-invitation');
 if (glowingSections.length && 'IntersectionObserver' in window) {
   const diyaGlowObserver = new IntersectionObserver(entries => {

@@ -90,6 +90,8 @@
     </section>
 
     <section class="event-details section-wrap" id="details" aria-labelledby="detailsTitle">
+      <img class="event-edge-diya event-edge-diya-left" src="pooja-diya.svg" alt="" aria-hidden="true" width="64" height="64">
+      <img class="event-edge-diya event-edge-diya-right" src="pooja-diya.svg" alt="" aria-hidden="true" width="64" height="64">
       <div class="section-heading">
         <p class="eyebrow eyebrow-dark"><span class="heading-icon heading-icon-teal" aria-hidden="true">✦</span>SAVE THE DATE</p>
         <h2 id="detailsTitle">A day to gather <em>and give thanks.</em></h2>
@@ -124,7 +126,12 @@
       </div>
       <figure class="venue-illustration">
         <img src="godrej-nest-venue-3d.png?v=3d-art-2" alt="Three-dimensional Godrej Nest residential towers with warm balcony lighting and the seventh-floor podium highlighted">
-        <span class="venue-floor-marker" aria-label="7th floor podium lawn">7F <small>PODIUM LAWN</small></span>
+        <button class="venue-floor-marker" type="button" aria-expanded="false" aria-controls="venueMapInfo"><span>7F</span><small>PODIUM LAWN</small></button>
+        <div class="venue-map-details" id="venueMapInfo" role="status" hidden>
+          <strong>7th Floor Podium Lawn</strong>
+          <span>Godrej Nest · Satyanarayan Pooja</span>
+          <span>26 January 2027</span>
+        </div>
       </figure>
     </section>
 

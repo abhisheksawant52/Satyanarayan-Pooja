@@ -106,15 +106,26 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 .detail-card:nth-child(2) { border-color: #e8cc86; background: linear-gradient(145deg,#fff6dc,#fffdf5); box-shadow: inset 4px 0 #dca642,0 8px 22px #dca64210; }
 .detail-card:nth-child(3) { border-color: #a9d8c6; background: linear-gradient(145deg,#e9f8f2,#fffdf8); box-shadow: inset 4px 0 var(--teal),0 8px 22px #51a98f10; }
 .detail-card:hover { transform: perspective(900px) rotateX(1deg) translateY(-4px); box-shadow: 0 14px 28px #4a1f2c20; }
+.event-details { position:relative; }
+.event-edge-diya { position:absolute; z-index:0; top:43%; display:block; width:46px; height:auto; filter:drop-shadow(0 9px 12px #66411e29); pointer-events:none; animation:edge-diya-drift 6.5s ease-in-out infinite; }
+.event-edge-diya-left { left:1%; }
+.event-edge-diya-right { right:1%; animation-delay:-3.2s; }
+@keyframes edge-diya-drift { 0%,100% { translate:0 0; rotate:-3deg; } 50% { translate:0 -9px; rotate:3deg; } }
 .detail-number { position: absolute; top: 20px; right: 22px; color: #a66c42; font: 16px var(--serif); }
 .detail-label { margin: 0 0 14px; color: #87552f; font-size: 11px; font-weight: 700; letter-spacing: .16em; }
 .detail-card h3 { margin: 0 0 9px; font: 600 21px/1.35 var(--serif); }
 .detail-card p:last-child { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
 .venue-illustration { position:relative; display: grid; place-items: center; max-width: 540px; margin: 23px auto -28px; }
 .venue-illustration img { display: block; width: min(100%,470px); max-height: 530px; object-fit: contain; filter: drop-shadow(0 18px 24px #4930461a); animation: venue-float 7s ease-in-out infinite; }
-.venue-floor-marker { position:absolute; top:67%; left:8%; display:flex; align-items:center; gap:7px; padding:7px 10px; border:1px solid #f1d08c; border-radius:999px; color:#fff4d7; background:linear-gradient(145deg,#814457,#4b2637); box-shadow:0 8px 16px #321b2438,inset 0 1px #ffffff3b; font-size:12px; font-weight:800; letter-spacing:.04em; transform:perspective(500px) rotateY(-9deg); }
+.venue-floor-marker { position:absolute; z-index:2; top:67%; left:8%; display:flex; align-items:center; gap:7px; min-height:40px; padding:7px 11px; border:1px solid #f1d08c; border-radius:999px; color:#fff4d7; background:linear-gradient(145deg,#814457,#4b2637); box-shadow:0 8px 16px #321b2438,inset 0 1px #ffffff3b; font:700 12px var(--sans); letter-spacing:.04em; cursor:pointer; transform:perspective(500px) rotateY(-9deg); transition:transform .25s ease,box-shadow .25s ease; }
+.venue-floor-marker:hover,.venue-floor-marker:focus-visible,.venue-floor-marker.is-open { outline:none; transform:perspective(500px) rotateY(-3deg) translateY(-2px); box-shadow:0 12px 20px #321b2445,inset 0 1px #ffffff55; }
 .venue-floor-marker::after { position:absolute; right:-6px; width:10px; height:10px; border-top:1px solid #f1d08c; border-right:1px solid #f1d08c; background:#612f40; content:""; transform:rotate(45deg); }
 .venue-floor-marker small { font-size:8px; letter-spacing:.12em; }
+.venue-map-details { position:absolute; z-index:3; top:calc(67% + 45px); left:8%; display:grid; gap:4px; width:min(72%,230px); padding:13px 15px; border:1px solid #ead2a5; border-radius:12px; color:#4a2936; background:linear-gradient(145deg,#fffdf7,#f7e8cc); box-shadow:0 13px 28px #321b2442,inset 0 1px #fff; font-size:11px; line-height:1.4; animation:venue-info-arrive .22s ease-out both; }
+.venue-map-details[hidden] { display:none; }
+.venue-map-details strong { font:700 17px/1.15 var(--serif); }
+.venue-map-details span { color:#775d53; }
+@keyframes venue-info-arrive { from { opacity:0; transform:translateY(-5px) scale(.97); } to { opacity:1; transform:translateY(0) scale(1); } }
 @keyframes venue-float { 0%,100% { transform: translateY(0) rotateY(-2deg); } 50% { transform: translateY(-7px) rotateY(2deg); } }
 
 .event-rangoli { position: relative; display: grid; width: 112px; aspect-ratio: 1; place-items: center; margin: -13px auto 30px; opacity: 0; transform: perspective(500px) rotateX(50deg) scale(.68); transform-style: preserve-3d; }
@@ -254,6 +265,10 @@ footer .site-credit { flex-basis: 100%; margin: 0; color: #ddc9bc; font-size: 11
   .detail-card:first-child,.detail-card:last-child { padding-right:86px; }
   .detail-pooja-art { width:78px; }
   .detail-dinner-art { width:82px; }
+  .event-edge-diya { width:34px; top:47%; }
+  .event-edge-diya-left { left:0; }
+  .event-edge-diya-right { right:0; }
+  .venue-map-details { width:min(75%,190px); }
   .contribution { grid-template-columns: 1fr; }
   .registration { grid-template-columns: 1fr; gap: 30px; padding: 70px 6%; }
   .registration-pooja-art { width: min(48vw,190px); margin-left: 0; }
@@ -279,6 +294,7 @@ footer .site-credit { flex-basis: 100%; margin: 0; color: #ddc9bc; font-size: 11
   .detail-card:first-child,.detail-card:last-child { padding-right:82px; }
   .detail-pooja-art { right:4px; bottom:6px; width:72px; }
   .detail-dinner-art { right:4px; bottom:6px; width:76px; }
+  .event-edge-diya { width:27px; top:46%; }
   .price-card { grid-template-columns: 1fr; gap: 14px; padding: 18px; }
   .price-divider { width: 100%; height: 1px; }
   .registration-form { padding: 23px 18px; }
@@ -707,8 +723,9 @@ footer .site-credit { flex-basis: 100%; margin: 0; color: #ddc9bc; font-size: 11
 .registration-progress-step.is-current { border-color: #d6aa67; color: #69402e; background: linear-gradient(145deg,#fff9e9,#fffdf8); transform: translateY(-4px) translateZ(18px); box-shadow: 0 10px 18px #8b653020; }
 .registration-progress-step.is-complete { border-color: #a9c9a8; color: #315d3d; background: linear-gradient(145deg,#eff8ed,#fffdf8); transform: translateY(-2px) translateZ(9px); box-shadow: 0 7px 14px #4d8a5b1c; }
 .progress-marker { display: grid; width: 26px; height: 26px; place-items: center; border: 1px solid #dfd3c3; border-radius: 50%; color: #75666a; background: #fffdf8; font-size: 11px; font-weight: 700; }
-.registration-progress-step.is-current .progress-marker { border-color: #c49753; color: #fff; background: #9b6b3b; box-shadow: 0 3px 9px #9b6b3b38; }
-.registration-progress-step.is-complete .progress-marker { border-color: #4d8a5b; color: #fff; background: #4d8a5b; }
+.progress-marker { background:radial-gradient(circle at 32% 24%,#fff 0%,#fffdf8 34%,#f1e6d6 100%); box-shadow:inset 0 1px 2px #fff,0 3px 6px #3b24221f; transform:translateZ(8px); }
+.registration-progress-step.is-current .progress-marker { border-color: #c49753; color: #fff; background: radial-gradient(circle at 30% 20%,#d9b56d,#9b6b3b 70%); box-shadow:inset 0 1px 2px #fff8,0 5px 10px #9b6b3b50; transform:translateZ(16px) scale(1.04); }
+.registration-progress-step.is-complete .progress-marker { border-color: #4d8a5b; color: #fff; background: radial-gradient(circle at 30% 20%,#8ebf91,#4d8a5b 70%); box-shadow:inset 0 1px 2px #fff8,0 4px 8px #4d8a5b40; transform:translateZ(12px); }
 .progress-label { font-size: 10px; font-weight: 700; line-height: 1.25; text-align: center; }
 
 @media (max-width:800px) {
