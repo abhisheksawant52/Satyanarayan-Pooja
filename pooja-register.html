@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#4a1f2c">
+  <meta name="description" content="Register your family for the Godrej Nest Satyanarayan Pooja on 26 January 2027.">
+  <title>Family Registration · Satyanarayan Pooja 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="pooja.css">
+</head>
+<body class="pooja-register-page">
+  <header class="site-header register-site-header">
+    <a class="brand" href="/" aria-label="Godrej Nest Pooja home">
+      <img src="pooja-kalash.svg" alt="" width="42" height="42">
+      <span>GODREJ NEST<small>SATYANARAYAN POOJA · 2027</small></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="/#details">Event details</a>
+      <a href="/#contribution">Contribution</a>
+      <a class="nav-cta" href="/">Back to event <span aria-hidden="true">↗</span></a>
+      <a href="/pooja-admin.html">Admin</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="registration registration-page" aria-labelledby="registerTitle">
+      <div class="registration-intro">
+        <p class="eyebrow">YOUR FAMILY IS INVITED</p>
+        <h1 id="registerTitle">Register for<br><em>the Pooja.</em></h1>
+        <p>Join us on Tuesday, 26 January 2027 at the 7th Floor Podium Lawn. Dinner will be served between A and B Wing.</p>
+        <p class="register-time-note">Event time: To be announced</p>
+        <div class="registration-note">
+          <img src="pooja-kalash.svg" alt="" width="48" height="48">
+          <p>One family WhatsApp contact and one unique dinner coupon per approved registration. Your registration details are private to the Cultural Team.</p>
+        </div>
+        <div class="music-control">
+          <button class="music-toggle" id="poojaMusicToggle" type="button" aria-controls="poojaMusic" aria-pressed="false">
+            <span aria-hidden="true">♫</span><span id="poojaMusicLabel">Play devotional music</span>
+          </button>
+          <p class="music-status" id="poojaMusicStatus" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <form class="registration-form" id="poojaRegistrationForm">
+        <div class="form-heading"><span>FAMILY RSVP</span><span aria-hidden="true">✦</span></div>
+        <label for="fullName">Full name <b>*</b></label>
+        <input id="fullName" name="fullName" autocomplete="name" maxlength="100" placeholder="e.g. Abhishek Sawant" required>
+
+        <label for="wing">Wing <b>*</b></label>
+        <input id="wing" name="wing" maxlength="20" placeholder="e.g. A" required>
+
+        <label for="flatNumber">Flat number <b>*</b></label>
+        <input id="flatNumber" name="flatNumber" maxlength="20" placeholder="e.g. 1204" required>
+
+        <label for="contactWhatsapp">Family WhatsApp number <b>*</b></label>
+        <div class="phone-input"><span>+91</span><input id="contactWhatsapp" name="contactWhatsapp" type="tel" inputmode="numeric" autocomplete="tel-national" pattern="[6-9][0-9]{9}" maxlength="10" title="Enter a valid 10-digit Indian mobile number" placeholder="10-digit mobile number" required></div>
+        <p class="field-hint">The Cultural Team will use this number for your unique dinner coupon.</p>
+
+        <label for="familyMemberCount">Included family members</label>
+        <input id="familyMemberCount" name="familyMemberCount" type="number" value="4" readonly aria-readonly="true">
+        <label for="additionalMemberCount">Additional family members</label>
+        <input id="additionalMemberCount" name="additionalMemberCount" type="number" min="0" max="46" step="1" value="0" required>
+        <p class="field-hint">The first 4 people are included in ₹1,200. Add any additional people above at ₹200 each.</p>
+
+        <div class="amount-summary" aria-live="polite">
+          <span>Your family contribution</span>
+          <strong id="totalAmount">₹1,200</strong>
+          <small id="amountBreakdown">Includes the first 4 people</small>
+        </div>
+
+        <div class="qr-card form-qr-card">
+          <p class="qr-kicker">PAY YOUR CONTRIBUTION</p>
+          <h2>Scan to pay</h2>
+          <img src="satyanarayan-pooja-payment-qr.jpeg" alt="Payment QR code for the Godrej Nest Satyanarayan Pooja contribution" width="300" height="300">
+          <p>Pay the amount shown above, then enter your transaction ID or transaction date and time below.</p>
+        </div>
+
+        <fieldset class="payment-proof">
+          <legend>Payment confirmation <b>*</b></legend>
+          <p>Enter either the transaction/reference ID or the date and time of your payment.</p>
+          <label for="paymentReference">Transaction / reference ID</label>
+          <input id="paymentReference" name="paymentReference" maxlength="100" autocomplete="off" placeholder="e.g. UPI transaction ID">
+          <span class="or-divider">OR</span>
+          <label for="paymentAt">Transaction date and time</label>
+          <input id="paymentAt" name="paymentAt" type="datetime-local">
+        </fieldset>
+
+        <label class="confirmation-check">
+          <input id="paymentConfirmed" name="paymentConfirmed" type="checkbox" required>
+          <span>I have paid the displayed amount and confirm these registration details are correct.</span>
+        </label>
+        <button class="button button-submit" id="submitRegistration" type="submit">Submit family registration <span aria-hidden="true">↗</span></button>
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        <p class="form-foot">Your payment will be reviewed by the Cultural Team before a dinner coupon is issued.</p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand footer-brand" href="/"><img src="pooja-kalash.svg" alt="" width="36" height="36"><span>GODREJ NEST<small>SATYANARAYAN POOJA · 2027</small></span></a>
+    <p>With devotion, gratitude, and community.</p>
+    <a href="/">Back to event ↑</a>
+    <small class="site-credit">Website created by Abhishek Hemant Sawant (Mindhacker)</small>
+  </footer>
+  <audio id="poojaMusic" src="satyanarayan-pooja-background-raga.mp3" preload="auto"></audio>
+  <script src="pooja-home.js"></script>
+  <script src="pooja.js"></script>
+</body>
+</html>

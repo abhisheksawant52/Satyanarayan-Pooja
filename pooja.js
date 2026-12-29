@@ -1,0 +1,85 @@
+const form = document.getElementById('poojaRegistrationForm');
+const familyMemberCountInput = document.getElementById('familyMemberCount');
+const additionalMemberCountInput = document.getElementById('additionalMemberCount');
+const totalAmount = document.getElementById('totalAmount');
+const amountBreakdown = document.getElementById('amountBreakdown');
+const paymentReference = document.getElementById('paymentReference');
+const paymentAt = document.getElementById('paymentAt');
+const submitButton = document.getElementById('submitRegistration');
+const formStatus = document.getElementById('formStatus');
+
+const BASE_AMOUNT_RUPEES = 1200;
+const INCLUDED_MEMBERS = 4;
+const EXTRA_MEMBER_AMOUNT_RUPEES = 200;
+const localizedNumber = new Intl.NumberFormat('en-IN');
+const rupees = new Intl.NumberFormat('en-IN', {
+  style: 'currency',
+  currency: 'INR',
+  maximumFractionDigits: 0
+});
+
+function amountForMembers(memberCount) {
+  return BASE_AMOUNT_RUPEES + Math.max(0, memberCount - INCLUDED_MEMBERS) * EXTRA_MEMBER_AMOUNT_RUPEES;
+}
+
+function updateAmount() {
+  const additionalMembers = Number(additionalMemberCountInput.value);
+  if (!Number.isInteger(additionalMembers) || additionalMembers < 0 || additionalMembers > 46) {
+    totalAmount.textContent = '—';
+    amountBreakdown.textContent = 'Enter between 0 and 46 additional family members';
+    return;
+  }
+
+  totalAmount.textContent = rupees.format(amountForMembers(INCLUDED_MEMBERS + additionalMembers));
+  amountBreakdown.textContent = additionalMembers
+    ? `${rupees.format(BASE_AMOUNT_RUPEES)} base + ${localizedNumber.format(additionalMembers)} × ${rupees.format(EXTRA_MEMBER_AMOUNT_RUPEES)} extra`
+    : 'Includes the first 4 people';
+}
+
+additionalMemberCountInput.addEventListener('input', updateAmount);
+updateAmount();
+
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  formStatus.classList.remove('is-error');
+  formStatus.textContent = '';
+
+  if (!form.reportValidity()) return;
+  if (!paymentReference.value.trim() && !paymentAt.value) {
+    formStatus.classList.add('is-error');
+    formStatus.textContent = 'Enter a transaction/reference ID or the transaction date and time.';
+    paymentReference.focus();
+    return;
+  }
+
+  submitButton.disabled = true;
+  submitButton.textContent = 'Submitting…';
+  try {
+    const response = await fetch('/api/pooja-registrations', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        fullName: document.getElementById('fullName').value.trim(),
+        wing: document.getElementById('wing').value.trim(),
+        flatNumber: document.getElementById('flatNumber').value.trim(),
+        familyMemberCount: Number(familyMemberCountInput.value) + Number(additionalMemberCountInput.value),
+        contactWhatsapp: document.getElementById('contactWhatsapp').value.trim(),
+        paymentReference: paymentReference.value.trim(),
+        paymentAt: paymentAt.value,
+        paymentConfirmed: document.getElementById('paymentConfirmed').checked
+      })
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || 'Could not submit your registration.');
+    formStatus.textContent = `Thank you, ${result.fullName}. Your registration is received for ${result.familyMemberCount} people. Contribution: ${rupees.format(result.totalAmountRupees)}. The Cultural Team will verify your payment.`;
+    form.reset();
+    additionalMemberCountInput.value = '0';
+    updateAmount();
+  } catch (error) {
+    formStatus.classList.add('is-error');
+    formStatus.textContent = error.message || 'Could not submit your registration. Please try again.';
+  } finally {
+    submitButton.disabled = false;
+    submitButton.innerHTML = 'Submit family registration <span aria-hidden="true">↗</span>';
+  }
+});

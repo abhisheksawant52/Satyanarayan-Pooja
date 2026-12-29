@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6b2526">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Your Secret Santa Chit · Godrej Nest Christmas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600;6..96,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="santa.css">
+  <link rel="stylesheet" href="santa-animations.css">
+</head>
+<body>
+  <main class="chit-card">
+    <a class="brand" href="/">✦ GODREJ NEST <span>· CHRISTMAS 2026</span></a>
+    <p class="event-title">Godrej Nest Christmas 2026 Celebration</p>
+    <p class="initiative">An initiative by <strong>Godrej Nest Cultural Team</strong></p>
+    <div class="santa-scene" aria-hidden="true">
+      <span class="santa-star star-one">✦</span>
+      <span class="santa-star star-two">✧</span>
+      <span class="santa-star star-three">✦</span>
+    </div>
+    <div class="gift-icon" aria-hidden="true">🎁</div>
+    <p class="eyebrow">A LITTLE CHRISTMAS SURPRISE</p>
+    <h1 id="chitTitle">Your Secret Santa <em>chit.</em></h1>
+    <p id="chitMessage" class="chit-message" role="status" aria-live="polite">Tap below when you’re ready to reveal the Secret Santa name.</p>
+    <button class="reveal-button" id="revealButton" type="button" aria-controls="reveal" hidden><span class="reveal-button-star" aria-hidden="true">✦</span><span>Open your Secret Santa surprise</span><span class="reveal-button-star" aria-hidden="true">✦</span></button>
+    <audio id="revealAudio" src="secret-santa-jingle-bells.mp3" preload="none" loop></audio>
+    <div class="confetti-burst" id="confettiBurst" aria-hidden="true"></div>
+    <section id="reveal" class="reveal" hidden aria-live="polite">
+      <p>Your child is bringing a gift for</p>
+      <h2 id="recipientName"></h2>
+      <p class="recipient-age" id="recipientAge"></p>
+      <p class="recipient-home" id="recipientHome"></p>
+      <p class="reminder">Keep the name a secret—and bring one neatly wrapped gift worth at least ₹200 to the celebration!</p>
+      <button class="secret-confirm-button" id="secretConfirmButton" type="button"><span aria-hidden="true">✦</span> Got it—I’ll keep it secret <span aria-hidden="true">✦</span></button>
+      <p class="secret-confirm-message" id="secretConfirmMessage" role="status" aria-live="polite" hidden>Wonderful! Keep the name a secret until the celebration.</p>
+    </section>
+    <p class="privacy">This link is private. Please don’t forward it to other families.</p>
+    <section class="event-details" aria-label="Christmas celebration details">
+      <div><span>DATE &amp; TIME</span><strong>Sunday, 27 December 2026 · 4:00 PM onwards</strong></div>
+      <div><span>VENUE</span><strong>Podium, 7th Floor · Godrej Nest</strong></div>
+    </section>
+    <a class="back-link" href="/">Godrej Nest Christmas celebration</a>
+    <p class="creator-credit">Website created by <strong>Abhishek Hemant Sawant</strong><span>Mindhacker</span></p>
+  </main>
+  <script src="santa.js"></script>
+</body>
+</html>

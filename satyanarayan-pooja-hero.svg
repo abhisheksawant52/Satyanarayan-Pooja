@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Satyanarayan Pooja altar</title>
+  <desc id="desc">A devotional altar with brass lamps, kalash, flowers, prasad and warm festive light.</desc>
+  <defs>
+    <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#6e3540"/><stop offset="1" stop-color="#2c1422"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#f8c56d" stop-opacity=".42"/><stop offset="1" stop-color="#f8c56d" stop-opacity="0"/></radialGradient>
+    <linearGradient id="cloth" x2="0" y2="1"><stop stop-color="#bd542e"/><stop offset="1" stop-color="#792c35"/></linearGradient>
+    <linearGradient id="brass" x2="1" y2="1"><stop stop-color="#fff0a8"/><stop offset=".34" stop-color="#c88a32"/><stop offset=".68" stop-color="#ffe29a"/><stop offset="1" stop-color="#8f5522"/></linearGradient>
+    <linearGradient id="floor" x2="0" y2="1"><stop stop-color="#68402f"/><stop offset="1" stop-color="#24151d"/></linearGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="30"/></filter>
+    <g id="marigold"><circle r="12" fill="#ed982c"/><circle r="7" fill="#ffbf48"/><circle r="3" fill="#e47722"/></g>
+    <g id="leaf"><path d="M0 0C18-28 50-25 64-12 47 12 20 18 0 0Z" fill="#4a794b"/><path d="M2 0 55-12" fill="none" stroke="#90a65e" stroke-width="2"/></g>
+  </defs>
+  <style>
+    @keyframes diya-flicker { 0%,100% { transform: scale(.94) rotate(-2deg); opacity: .86; } 50% { transform: scale(1.08) rotate(2deg); opacity: 1; } }
+    .diya-flame { transform-box: fill-box; transform-origin: center bottom; animation: diya-flicker 1.4s ease-in-out infinite; }
+    .diya-flame:nth-child(2) { animation-delay: -.6s; }
+    @media (prefers-reduced-motion: reduce) { .diya-flame { animation: none; } }
+  </style>
+  <path fill="url(#wall)" d="M0 0h1600v900H0z"/>
+  <ellipse cx="1130" cy="420" rx="520" ry="410" fill="url(#glow)"/>
+  <circle cx="1170" cy="414" r="290" fill="none" stroke="#e0b56d" stroke-opacity=".14" stroke-width="2"/>
+  <circle cx="1170" cy="414" r="248" fill="none" stroke="#e0b56d" stroke-opacity=".1" stroke-width="2"/>
+  <g fill="none" stroke="#eac179" stroke-opacity=".15" stroke-width="2">
+    <path d="M1170 124c34 55 34 110 0 165-34-55-34-110 0-165Z"/><path d="M1170 539c34 55 34 110 0 165-34-55-34-110 0-165Z"/>
+    <path d="M880 414c55-34 110-34 165 0-55 34-110 34-165 0Z"/><path d="M1295 414c55-34 110-34 165 0-55 34-110 34-165 0Z"/>
+    <circle cx="1170" cy="414" r="182"/>
+  </g>
+  <path fill="url(#floor)" d="M0 676h1600v224H0z"/>
+  <path fill="#d99039" fill-opacity=".12" d="M0 674h1600v9H0z"/>
+  <path fill="#9d2735" d="M750 628h700v84H750z"/>
+  <path fill="#d89c49" d="M730 703h742v27H730z"/>
+  <path fill="#73333a" d="M775 730h650v100H775z"/>
+  <path fill="#e7b75f" d="M750 824h700v16H750z"/>
+  <path fill="url(#cloth)" d="M720 610h765l-46 98H766z"/>
+  <path fill="#f3bd61" d="M734 680h739v8H734z"/>
+  <g opacity=".95">
+    <use href="#leaf" transform="translate(825 359) rotate(-30) scale(1.3)"/><use href="#leaf" transform="translate(885 320) rotate(10) scale(1.12)"/>
+    <use href="#leaf" transform="translate(1368 330) rotate(164) scale(1.28)"/><use href="#leaf" transform="translate(1435 375) rotate(200) scale(1.12)"/>
+  </g>
+  <g fill="#e99c34">
+    <path d="M820 355c-72-75-22-149 54-147-16 67-8 113-54 147Z"/><path d="M859 340c-40-91 32-142 100-111-36 58-43 105-100 111Z"/>
+    <path d="M1402 352c72-75 22-149-54-147 16 67 8 113 54 147Z"/><path d="M1363 337c40-91-32-142-100-111 36 58 43 105 100 111Z"/>
+  </g>
+  <g>
+    <path d="M1120 473c-63-4-91 33-80 94h225c10-61-18-98-82-94l-9-67h-45z" fill="url(#brass)" stroke="#ffdf91" stroke-width="3"/>
+    <ellipse cx="1152" cy="472" rx="83" ry="20" fill="#f7d780" stroke="#9e6126" stroke-width="4"/>
+    <path d="M1069 567h166m-179 20h192" stroke="#8f5422" stroke-width="8" stroke-linecap="round"/>
+    <path d="M1129 405c-10-49 14-67 24-89 16 21 29 44 14 89" fill="#cb8931" stroke="#ffe29a" stroke-width="4"/>
+    <path d="M1151 316c-3-19 8-34 14-47 10 14 14 29 8 47" fill="#64a05b"/>
+    <path d="M1149 312c-15-19-15-34-8-49 14 12 19 27 16 49m10-1c14-19 15-35 7-49-14 12-19 27-16 49" fill="#73aa5e"/>
+    <path d="M1146 319c-22-13-31-26-31-42 19 7 31 19 38 39m18 3c22-13 31-26 31-42-19 7-31 19-38 39" fill="#508347"/>
+  </g>
+  <g fill="url(#brass)" stroke="#8d5123" stroke-width="3">
+    <path d="M929 568c-5-42 7-70 31-99 24 29 36 57 31 99z"/><path d="M900 569h121c-8 14-25 22-60 22s-53-8-61-22Z"/>
+    <path d="M1321 569c-5-42 7-70 31-99 24 29 36 57 31 99z"/><path d="M1292 570h121c-8 14-25 22-60 22s-53-8-61-22Z"/>
+  </g>
+  <g fill="#ffda75"><path class="diya-flame" d="M955 468c-18-27-4-48 5-62 16 18 21 38 5 62Z"/><path class="diya-flame" d="M1347 468c-18-27-4-48 5-62 16 18 21 38 5 62Z"/></g>
+  <g fill="#8f5631"><path d="M980 621h74c4 22-5 36-37 36s-41-14-37-36Z"/><path d="M1250 621h74c4 22-5 36-37 36s-41-14-37-36Z"/></g>
+  <g fill="#e6ad58"><ellipse cx="1017" cy="622" rx="40" ry="11"/><ellipse cx="1287" cy="622" rx="40" ry="11"/></g>
+  <g fill="#b85b36"><circle cx="1003" cy="617" r="7"/><circle cx="1021" cy="615" r="8"/><circle cx="1035" cy="620" r="6"/><circle cx="1274" cy="617" r="7"/><circle cx="1292" cy="615" r="8"/><circle cx="1306" cy="620" r="6"/></g>
+  <g><use href="#marigold" x="848" y="679"/><use href="#marigold" x="879" y="687"/><use href="#marigold" x="1371" y="679"/><use href="#marigold" x="1400" y="687"/><use href="#marigold" x="1067" y="687"/><use href="#marigold" x="1240" y="687"/></g>
+  <g fill="#f4c767" opacity=".8"><circle cx="1080" cy="412" r="3"/><circle cx="1268" cy="353" r="4"/><circle cx="1374" cy="464" r="3"/><circle cx="988" cy="459" r="3"/><circle cx="1211" cy="272" r="3"/><circle cx="1035" cy="303" r="4"/><circle cx="1453" cy="549" r="3"/><circle cx="878" cy="535" r="4"/></g>
+  <ellipse cx="1170" cy="770" rx="500" ry="95" fill="url(#glow)" filter="url(#soft)"/>
+</svg>

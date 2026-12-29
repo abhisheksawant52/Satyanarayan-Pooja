@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#4a1f2c">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Pooja Admin · Godrej Nest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="pooja-admin.css">
+</head>
+<body>
+  <header class="admin-header">
+    <a class="admin-brand" href="/">GODREJ NEST <span>· POOJA 2027</span></a>
+    <a href="/">← Event page</a>
+  </header>
+  <main class="admin-main">
+    <section class="admin-title">
+      <p class="eyebrow">CULTURAL TEAM · PRIVATE ADMIN</p>
+      <h1>Payment review &<br><em>dinner coupons.</em></h1>
+      <p>Verify each family’s payment. Approving a payment issues one unique coupon for that family.</p>
+    </section>
+
+    <section class="admin-panel">
+      <form class="login-form" id="adminLoginForm" hidden>
+        <label for="adminPassword">Admin password</label>
+        <div class="login-row">
+          <input id="adminPassword" type="password" autocomplete="current-password" placeholder="Enter admin password" required>
+          <button class="button button-primary" type="submit">Sign in</button>
+        </div>
+        <p id="loginStatus" role="status" aria-live="polite"></p>
+      </form>
+
+      <section id="adminDashboard" hidden>
+        <div class="dashboard-head">
+          <div>
+            <p class="eyebrow eyebrow-dark">26 JANUARY 2027 · GODREJ NEST</p>
+            <h2>Family registrations</h2>
+          </div>
+          <div class="dashboard-actions">
+            <button class="button button-outline" id="refreshRegistrations" type="button">Refresh</button>
+            <button class="button button-outline" id="logoutAdmin" type="button">Sign out</button>
+          </div>
+        </div>
+        <div class="summary-row" id="registrationSummary" aria-live="polite"></div>
+        <p class="dashboard-status" id="dashboardStatus" role="status" aria-live="polite"></p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>FULL NAME</th>
+                <th>WING / FLAT</th>
+                <th>PEOPLE / AMOUNT</th>
+                <th>WHATSAPP</th>
+                <th>PAYMENT PROOF</th>
+                <th>PAYMENT</th>
+                <th>DINNER COUPON</th>
+                <th>SHARE STATUS</th>
+                <th>ACTIONS</th>
+              </tr>
+            </thead>
+            <tbody id="registrationRows"></tbody>
+          </table>
+        </div>
+        <p class="privacy-note">Keep payment references and family phone numbers private. WhatsApp sharing is manual: open the prefilled message, send it in WhatsApp, then return here and mark the coupon sent.</p>
+      </section>
+    </section>
+  </main>
+  <footer><span>Godrej Nest Cultural Team</span><span>Satyanarayan Pooja · 2027</span><small class="site-credit">Website created by Abhishek Hemant Sawant (Mindhacker)</small></footer>
+  <script src="pooja-admin.js"></script>
+</body>
+</html>

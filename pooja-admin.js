@@ -1,0 +1,268 @@
+const loginForm = document.getElementById('adminLoginForm');
+const adminDashboard = document.getElementById('adminDashboard');
+const loginStatus = document.getElementById('loginStatus');
+const dashboardStatus = document.getElementById('dashboardStatus');
+const registrationRows = document.getElementById('registrationRows');
+const registrationSummary = document.getElementById('registrationSummary');
+const rupees = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 });
+let registrations = [];
+
+function showLogin(message = '') {
+  loginForm.hidden = false;
+  adminDashboard.hidden = true;
+  loginStatus.textContent = message;
+}
+
+function showDashboard() {
+  loginForm.hidden = true;
+  adminDashboard.hidden = false;
+  loginStatus.textContent = '';
+}
+
+function makeCell(value, detail) {
+  const cell = document.createElement('td');
+  if (value instanceof Node) {
+    cell.append(value);
+  } else {
+    const strong = document.createElement('strong');
+    strong.textContent = value || '—';
+    cell.append(strong);
+  }
+  if (detail) {
+    const small = document.createElement('span');
+    small.className = 'cell-detail';
+    small.textContent = detail;
+    cell.append(small);
+  }
+  return cell;
+}
+
+function makeBadge(text, status) {
+  const badge = document.createElement('span');
+  badge.className = `status-badge status-${status}`;
+  badge.textContent = text;
+  return badge;
+}
+
+function makeButton(text, className, handler) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = `button ${className}`;
+  button.textContent = text;
+  button.addEventListener('click', handler);
+  return button;
+}
+
+function formatPaymentAt(value) {
+  if (!value) return '';
+  const date = new Date(value);
+  if (!Number.isFinite(date.getTime())) return 'Invalid transaction date';
+  return new Intl.DateTimeFormat('en-IN', {
+    dateStyle: 'medium',
+    timeStyle: 'short',
+    timeZone: 'Asia/Kolkata'
+  }).format(date);
+}
+
+function buildCouponMessage(registration) {
+  return [
+    `Godrej Nest Satyanarayan Pooja · 26 January 2027`,
+    `Name: ${registration.fullName}`,
+    `Wing: ${registration.wing || 'Not provided'}`,
+    `Flat No: ${registration.flatNumber || 'Not provided'}`,
+    `Your dinner coupon: ${registration.couponCode}`,
+    `Family members: ${registration.familyMemberCount}`,
+    `Pooja: 7th Floor Podium Lawn`,
+    `Dinner: Between A and B Wing`,
+    `Event time: To be announced`
+  ].join('\n');
+}
+
+function renderSummary() {
+  const pending = registrations.filter(item => item.paymentStatus === 'pending').length;
+  const approved = registrations.filter(item => item.paymentStatus === 'approved').length;
+  const rejected = registrations.filter(item => item.paymentStatus === 'rejected').length;
+  const sent = registrations.filter(item => item.couponSentAt).length;
+  registrationSummary.replaceChildren();
+  [
+    ['Families', registrations.length],
+    ['Awaiting review', pending],
+    ['Approved', approved],
+    ['Rejected', rejected],
+    ['Coupons sent', sent]
+  ].forEach(([label, count]) => {
+    const pill = document.createElement('span');
+    pill.className = 'summary-pill';
+    const strong = document.createElement('strong');
+    strong.textContent = String(count);
+    pill.append(strong, ` ${label}`);
+    registrationSummary.append(pill);
+  });
+}
+
+function renderRows() {
+  registrationRows.replaceChildren();
+  if (registrations.length === 0) {
+    const row = document.createElement('tr');
+    const cell = document.createElement('td');
+    cell.colSpan = 9;
+    cell.className = 'empty-row';
+    cell.textContent = 'No family registrations yet.';
+    row.append(cell);
+    registrationRows.append(row);
+    return;
+  }
+
+  registrations.forEach(registration => {
+    const row = document.createElement('tr');
+    row.append(
+      makeCell(registration.fullName, `Submitted ${formatPaymentAt(registration.createdAt)}`),
+      makeCell(registration.wing || '—', `Flat ${registration.flatNumber || '—'}`),
+      makeCell(`${registration.familyMemberCount} people`, rupees.format(registration.totalAmountRupees)),
+      makeCell(registration.contactWhatsapp ? `+91 ${registration.contactWhatsapp}` : 'No number supplied'),
+      makeCell(registration.paymentReference || 'No reference ID', formatPaymentAt(registration.paymentAt)),
+      makeCell(makeBadge(registration.paymentStatus, registration.paymentStatus)),
+      makeCell(registration.couponCode ? makeCouponCode(registration.couponCode) : '—'),
+      makeCell(
+        registration.couponSentAt ? makeBadge('Sent', 'approved') : registration.couponCode ? makeBadge('Not sent', 'pending') : '—',
+        registration.couponSentAt ? `Marked sent ${formatPaymentAt(registration.couponSentAt)}` : ''
+      ),
+      makeActions(registration)
+    );
+    registrationRows.append(row);
+  });
+}
+
+function makeCouponCode(code) {
+  const element = document.createElement('span');
+  element.className = 'coupon-code';
+  element.textContent = code;
+  return element;
+}
+
+function makeActions(registration) {
+  const cell = document.createElement('td');
+  const actions = document.createElement('div');
+  actions.className = 'row-actions';
+  if (registration.paymentStatus === 'pending') {
+    actions.append(
+      makeButton('Approve + coupon', 'button-primary', () => updateRegistration(registration.id, 'approve')),
+      makeButton('Reject', 'button-reject', () => updateRegistration(registration.id, 'reject'))
+    );
+  } else if (registration.paymentStatus === 'approved' && registration.couponCode) {
+    if (/^[6-9]\d{9}$/.test(registration.contactWhatsapp || '')) {
+      const shareLink = document.createElement('a');
+      shareLink.className = 'button button-share';
+      shareLink.textContent = 'Open WhatsApp';
+      shareLink.href = `https://wa.me/91${encodeURIComponent(registration.contactWhatsapp)}?text=${encodeURIComponent(buildCouponMessage(registration))}`;
+      shareLink.target = '_blank';
+      shareLink.rel = 'noopener noreferrer';
+      shareLink.addEventListener('click', () => {
+        dashboardStatus.classList.add('is-success');
+        dashboardStatus.textContent = 'WhatsApp opened. Send the message there, then return and mark the coupon sent.';
+      });
+      actions.append(shareLink);
+    } else {
+      const warning = document.createElement('span');
+      warning.className = 'cell-detail';
+      warning.textContent = 'No valid WhatsApp number; share manually.';
+      actions.append(warning);
+    }
+    if (!registration.couponSentAt) {
+      actions.append(makeButton('Mark sent', 'button-primary', () => updateRegistration(registration.id, 'mark-sent')));
+    }
+  } else {
+    actions.textContent = 'No action';
+  }
+  cell.append(actions);
+  return cell;
+}
+
+async function loadRegistrations() {
+  dashboardStatus.classList.remove('is-success');
+  dashboardStatus.textContent = 'Loading family registrations…';
+  try {
+    const response = await fetch('/api/admin/pooja-registrations', { cache: 'no-store' });
+    const result = await response.json();
+    if (response.status === 401) {
+      showLogin('Please sign in to continue.');
+      return;
+    }
+    if (!response.ok) throw new Error(result.error || 'Could not load registrations.');
+    registrations = result.registrations;
+    showDashboard();
+    renderSummary();
+    renderRows();
+    dashboardStatus.textContent = '';
+  } catch (error) {
+    dashboardStatus.textContent = error.message || 'Could not load registrations.';
+  }
+}
+
+async function updateRegistration(id, action) {
+  const confirmText = action === 'approve'
+    ? 'Approve this payment and issue a unique dinner coupon for this family?'
+    : action === 'reject'
+      ? 'Reject this payment? The family will not receive a dinner coupon.'
+      : 'Confirm that you sent this coupon in WhatsApp?';
+  if (!window.confirm(confirmText)) return;
+
+  dashboardStatus.classList.remove('is-success');
+  dashboardStatus.textContent = 'Updating registration…';
+  try {
+    const response = await fetch('/api/admin/pooja-registrations', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id, action })
+    });
+    const result = await response.json();
+    if (response.status === 401) {
+      showLogin('Your admin session expired. Please sign in again.');
+      return;
+    }
+    if (!response.ok) throw new Error(result.error || 'Could not update this registration.');
+    const successMessage = action === 'approve'
+      ? `Payment approved. Unique coupon ${result.registration.couponCode} issued.`
+      : action === 'reject'
+        ? 'Payment rejected.'
+        : 'Coupon marked sent.';
+    await loadRegistrations();
+    dashboardStatus.classList.add('is-success');
+    dashboardStatus.textContent = successMessage;
+  } catch (error) {
+    dashboardStatus.classList.remove('is-success');
+    dashboardStatus.textContent = error.message || 'Could not update this registration.';
+  }
+}
+
+loginForm.addEventListener('submit', async event => {
+  event.preventDefault();
+  loginStatus.textContent = 'Signing in…';
+  try {
+    const response = await fetch('/api/admin/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ password: document.getElementById('adminPassword').value })
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || 'Could not sign in.');
+    document.getElementById('adminPassword').value = '';
+    await loadRegistrations();
+  } catch (error) {
+    loginStatus.textContent = error.message || 'Could not sign in.';
+  }
+});
+
+document.getElementById('refreshRegistrations').addEventListener('click', loadRegistrations);
+document.getElementById('logoutAdmin').addEventListener('click', async () => {
+  try {
+    const response = await fetch('/api/admin/logout', { method: 'POST' });
+    if (!response.ok) throw new Error('Could not sign out. Please try again.');
+    registrations = [];
+    showLogin('You have signed out.');
+  } catch (error) {
+    dashboardStatus.textContent = error.message || 'Could not sign out.';
+  }
+});
+
+loadRegistrations();

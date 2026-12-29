@@ -1,0 +1,8 @@
+{
+  "name": "godrej-nest-satyanarayan-pooja-2027",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Satyanarayan Pooja 2027 event information and family registration",
+  "scripts": { "start": "node --env-file-if-exists=.env server.js" },
+  "engines": { "node": ">=24.0.0" }
+}
