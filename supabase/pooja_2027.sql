@@ -58,9 +58,9 @@ create unique index if not exists godrej_nest_pooja_2027_coupon_token_idx
 
 alter table public.godrej_nest_pooja_2027_registrations enable row level security;
 
--- Only server-side service-role requests may create or read registrations.
+-- Only server-side service-role requests may read or change registrations.
 revoke all on table public.godrej_nest_pooja_2027_registrations from anon, authenticated;
-grant select, insert, update on table public.godrej_nest_pooja_2027_registrations to service_role;
+grant select, insert, update, delete on table public.godrej_nest_pooja_2027_registrations to service_role;
 grant usage, select on sequence public.godrej_nest_pooja_2027_registrations_id_seq to service_role;
 
 notify pgrst, 'reload schema';

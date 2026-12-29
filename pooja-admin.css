@@ -63,6 +63,22 @@ td strong { color: var(--ink); font-size: 11px; }
 .coupon-code { color: #6d2839; font: 700 12px/1.5 ui-monospace,Consolas,monospace; letter-spacing: .06em; }
 .empty-row { padding: 28px; color: var(--muted); text-align: center; }
 .privacy-note { margin: 18px 0 0; color: var(--muted); font-size: 10px; line-height: 1.7; }
+.edit-registration-dialog { width: min(620px,calc(100% - 28px)); max-height: min(88vh,760px); padding: 0; overflow: auto; border: 1px solid #e4d2bd; border-radius: 8px; color: var(--ink); background: #fffdf8; box-shadow: 0 26px 90px #160c105c; }
+.edit-registration-dialog::backdrop { background: #24151dcc; backdrop-filter: blur(3px); }
+.edit-registration-form { padding: 28px; }
+.edit-dialog-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 21px; }
+.edit-dialog-heading .eyebrow { margin-bottom: 5px; }
+.edit-dialog-heading h2 { margin: 0; font: 600 30px/1.1 var(--serif); }
+.dialog-close { width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 50%; color: var(--wine); background: #fff; font-size: 22px; line-height: 1; cursor: pointer; }
+.edit-fields-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; }
+.edit-fields-grid label { display: grid; gap: 6px; color: #5d4d50; font-size: 10px; font-weight: 700; }
+.edit-fields-grid .edit-field-wide { grid-column: 1 / -1; }
+.edit-fields-grid input { width: 100%; min-width: 0; height: 40px; padding: 0 10px; border: 1px solid #dfd4c7; border-radius: 3px; color: var(--ink); background: #fff; font-size: 12px; }
+.edit-fields-grid input:focus { outline: 2px solid #d5a86266; border-color: #ba8c4e; }
+.edit-amount-preview { margin: 16px 0 0; padding: 11px 12px; border: 1px solid var(--line); color: #6d2839; background: #fcf8f0; font-size: 11px; font-weight: 700; }
+.edit-dialog-status { min-height: 16px; margin: 10px 0 0; color: #a33e36; font-size: 10px; }
+.edit-dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 13px; }
+.button-danger { border-color: #e7c9c2; color: #a12f2c; background: #fff; }
 footer { display: flex; justify-content: space-between; gap: 12px; padding: 17px 5%; color: #d7c6bb; background: #29151e; font-size: 9px; }
 footer .site-credit { flex-basis: 100%; color: #bba99e; text-align: center; }
 
@@ -74,5 +90,8 @@ footer .site-credit { flex-basis: 100%; color: #bba99e; text-align: center; }
   .dashboard-actions .button { flex: 1; }
   .login-row { flex-direction: column; }
   .login-row .button { width: 100%; }
+  .edit-registration-form { padding: 21px 17px; }
+  .edit-fields-grid { grid-template-columns: 1fr; }
+  .edit-fields-grid .edit-field-wide { grid-column: auto; }
   footer { flex-direction: column; }
 }

@@ -4,7 +4,7 @@ The homepage is the English Godrej Nest Satyanarayan Pooja event page for 26 Jan
 
 Pooja registrations are stored separately from the prior Christmas data in `public.godrej_nest_pooja_2027_registrations`. The form collects the primary registrant's full name, wing, flat number, one family WhatsApp number, four included members plus any additional members, and either a transaction/reference ID or the payment date and time. The server calculates the amount; the browser cannot set it. No registration or Christmas data is deleted by the Pooja migration.
 
-Open `/pooja-admin.html` and sign in with `ADMIN_PASSWORD` to review payments. Approving a payment issues one unique family dinner coupon and a private view link. Preview the animated coupon, copy its link, or open a prefilled WhatsApp message containing the link; return to the dashboard and mark it sent after sharing.
+Open `/pooja-admin.html` and sign in with `ADMIN_PASSWORD` to review payments. Admins can edit or delete family registration details; edits update the Supabase row and recalculate the contribution, while deleting a family also revokes its coupon link. Approving a payment issues one unique family dinner coupon and a private view link. Preview the animated coupon, copy its link, or open a prefilled WhatsApp message containing the link; return to the dashboard and mark it sent after sharing.
 
 ## Run locally
 

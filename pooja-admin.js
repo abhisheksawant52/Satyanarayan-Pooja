@@ -4,6 +4,12 @@ const loginStatus = document.getElementById('loginStatus');
 const dashboardStatus = document.getElementById('dashboardStatus');
 const registrationRows = document.getElementById('registrationRows');
 const registrationSummary = document.getElementById('registrationSummary');
+const editRegistrationDialog = document.getElementById('editRegistrationDialog');
+const editRegistrationForm = document.getElementById('editRegistrationForm');
+const editRegistrationStatus = document.getElementById('editRegistrationStatus');
+const editFamilyMemberCount = document.getElementById('editFamilyMemberCount');
+const editAmountPreview = document.getElementById('editAmountPreview');
+const saveRegistrationEdit = document.getElementById('saveRegistrationEdit');
 const rupees = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 });
 let registrations = [];
 
@@ -62,6 +68,51 @@ function formatPaymentAt(value) {
     timeStyle: 'short',
     timeZone: 'Asia/Kolkata'
   }).format(date);
+}
+
+function paymentDateTimeInput(value) {
+  if (!value) return '';
+  const date = new Date(value);
+  if (!Number.isFinite(date.getTime())) return '';
+  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Kolkata',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23'
+  }).formatToParts(date).map(part => [part.type, part.value]));
+  return `${parts.year}-${parts.month}-${parts.day}T${parts.hour}:${parts.minute}`;
+}
+
+function updateEditAmountPreview() {
+  const memberCount = Number(editFamilyMemberCount.value);
+  if (!Number.isInteger(memberCount) || memberCount < 1 || memberCount > 50) {
+    editAmountPreview.textContent = 'Enter between 1 and 50 family members.';
+    return;
+  }
+  const amount = 1200 + Math.max(0, memberCount - 4) * 200;
+  editAmountPreview.textContent = `Updated contribution: ${rupees.format(amount)} (recalculated when saved)`;
+}
+
+function openEditRegistration(registration) {
+  document.getElementById('editRegistrationId').value = registration.id;
+  document.getElementById('editFullName').value = registration.fullName || '';
+  document.getElementById('editWing').value = registration.wing || '';
+  document.getElementById('editFlatNumber').value = registration.flatNumber || '';
+  editFamilyMemberCount.value = String(registration.familyMemberCount || 1);
+  document.getElementById('editContactWhatsapp').value = registration.contactWhatsapp || '';
+  document.getElementById('editPaymentReference').value = registration.paymentReference || '';
+  document.getElementById('editPaymentAt').value = paymentDateTimeInput(registration.paymentAt);
+  editRegistrationStatus.textContent = '';
+  updateEditAmountPreview();
+  editRegistrationDialog.showModal();
+  document.getElementById('editFullName').focus();
+}
+
+function closeEditRegistration() {
+  if (editRegistrationDialog.open) editRegistrationDialog.close();
 }
 
 function buildCouponUrl(registration) {
@@ -196,9 +247,11 @@ function makeActions(registration) {
     if (!registration.couponSentAt && registration.couponToken) {
       actions.append(makeButton('Mark link sent', 'button-primary', () => updateRegistration(registration.id, 'mark-sent')));
     }
-  } else {
-    actions.textContent = 'No action';
   }
+  actions.append(
+    makeButton('Edit', 'button-outline', () => openEditRegistration(registration)),
+    makeButton('Delete', 'button-danger', () => deleteRegistration(registration))
+  );
   cell.append(actions);
   return cell;
 }
@@ -271,6 +324,88 @@ async function updateRegistration(id, action) {
     dashboardStatus.textContent = error.message || 'Could not update this registration.';
   }
 }
+
+async function deleteRegistration(registration) {
+  const confirmText = `Permanently delete the registration for ${registration.fullName}?${registration.couponToken ? ' Its private coupon link will stop working.' : ''}`;
+  if (!window.confirm(confirmText)) return;
+
+  dashboardStatus.classList.remove('is-success');
+  dashboardStatus.textContent = 'Deleting family registration…';
+  try {
+    const response = await fetch('/api/admin/pooja-registrations', {
+      method: 'DELETE',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id: registration.id })
+    });
+    const result = await readApiResponse(response);
+    if (response.status === 401) {
+      showLogin('Your admin session expired. Please sign in again.');
+      return;
+    }
+    if (!response.ok) throw new Error(result.error || 'Could not delete this registration.');
+    await loadRegistrations();
+    dashboardStatus.classList.add('is-success');
+    dashboardStatus.textContent = `Deleted the registration for ${registration.fullName}.`;
+  } catch (error) {
+    dashboardStatus.classList.remove('is-success');
+    dashboardStatus.textContent = error.message || 'Could not delete this registration.';
+  }
+}
+
+editFamilyMemberCount.addEventListener('input', updateEditAmountPreview);
+document.getElementById('cancelEditRegistration').addEventListener('click', closeEditRegistration);
+document.getElementById('cancelEditRegistrationFooter').addEventListener('click', closeEditRegistration);
+
+editRegistrationForm.addEventListener('submit', async event => {
+  event.preventDefault();
+  editRegistrationStatus.textContent = '';
+  if (!editRegistrationForm.reportValidity()) return;
+
+  const paymentReference = document.getElementById('editPaymentReference').value.trim();
+  const paymentAt = document.getElementById('editPaymentAt').value;
+  if (!paymentReference && !paymentAt) {
+    editRegistrationStatus.textContent = 'Keep a transaction/reference ID or the transaction date and time.';
+    document.getElementById('editPaymentReference').focus();
+    return;
+  }
+
+  saveRegistrationEdit.disabled = true;
+  saveRegistrationEdit.textContent = 'Saving…';
+  try {
+    const response = await fetch('/api/admin/pooja-registrations', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        id: Number(document.getElementById('editRegistrationId').value),
+        action: 'edit',
+        fullName: document.getElementById('editFullName').value.trim(),
+        wing: document.getElementById('editWing').value.trim(),
+        flatNumber: document.getElementById('editFlatNumber').value.trim(),
+        familyMemberCount: Number(editFamilyMemberCount.value),
+        contactWhatsapp: document.getElementById('editContactWhatsapp').value.trim(),
+        paymentReference,
+        paymentAt
+      })
+    });
+    const result = await readApiResponse(response);
+    if (response.status === 401) {
+      closeEditRegistration();
+      showLogin('Your admin session expired. Please sign in again.');
+      return;
+    }
+    if (!response.ok) throw new Error(result.error || 'Could not save these changes.');
+    const updatedName = result.registration.fullName;
+    closeEditRegistration();
+    await loadRegistrations();
+    dashboardStatus.classList.add('is-success');
+    dashboardStatus.textContent = `Updated the registration for ${updatedName}.`;
+  } catch (error) {
+    editRegistrationStatus.textContent = error.message || 'Could not save these changes.';
+  } finally {
+    saveRegistrationEdit.disabled = false;
+    saveRegistrationEdit.textContent = 'Save changes';
+  }
+});
 
 loginForm.addEventListener('submit', async event => {
   event.preventDefault();

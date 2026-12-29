@@ -2,6 +2,8 @@ const crypto = require('node:crypto');
 const {
   getPoojaRegistrations,
   getPoojaRegistration,
+  updatePoojaRegistration,
+  deletePoojaRegistration,
   reviewPendingPoojaRegistration,
   markPoojaCouponSent
 } = require('../../lib/supabase');
@@ -31,6 +33,12 @@ function couponCode() {
   return crypto.randomBytes(8).toString('hex').toUpperCase();
 }
 
+function isValidPaymentDateTime(value) {
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(value)) return false;
+  const utcDate = new Date(`${value}:00Z`);
+  return Number.isFinite(utcDate.getTime()) && utcDate.toISOString().slice(0, 16) === value;
+}
+
 module.exports = async function handler(req, res) {
   if (!validSession(req)) return res.status(401).json({ error: 'Please sign in again.' });
 
@@ -39,12 +47,67 @@ module.exports = async function handler(req, res) {
       const registrations = await getPoojaRegistrations();
       return res.status(200).json({ registrations: registrations.map(toClientRegistration) });
     }
-    if (req.method !== 'PATCH') return res.status(405).json({ error: 'Method not allowed.' });
+    if (!['PATCH', 'DELETE'].includes(req.method)) return res.status(405).json({ error: 'Method not allowed.' });
 
     const id = Number(req.body?.id);
-    const action = req.body?.action;
     if (!Number.isSafeInteger(id) || id < 1) {
       return res.status(400).json({ error: 'Choose a valid family registration.' });
+    }
+
+    if (req.method === 'DELETE') {
+      const deleted = await deletePoojaRegistration(id);
+      if (!deleted) return res.status(404).json({ error: 'This family registration was not found. Refresh and try again.' });
+      return res.status(200).json({ deleted: true });
+    }
+
+    const action = req.body?.action;
+    if (action === 'edit') {
+      const fullName = String(req.body?.fullName || '').trim();
+      const wing = String(req.body?.wing || '').trim();
+      const flatNumber = String(req.body?.flatNumber || '').trim();
+      const familyMemberCount = Number(req.body?.familyMemberCount);
+      const contactWhatsapp = String(req.body?.contactWhatsapp || '').trim();
+      const paymentReference = String(req.body?.paymentReference || '').trim();
+      const paymentAtInput = String(req.body?.paymentAt || '').trim();
+
+      if (!fullName || fullName.length > 100 || /[\u0000-\u001f\u007f]/.test(fullName)) {
+        return res.status(400).json({ error: 'Enter a full name of 1 to 100 characters.' });
+      }
+      if (!wing || wing.length > 20 || /[\u0000-\u001f\u007f]/.test(wing)) {
+        return res.status(400).json({ error: 'Enter a wing name of 1 to 20 characters.' });
+      }
+      if (!flatNumber || flatNumber.length > 20 || /[\u0000-\u001f\u007f]/.test(flatNumber)) {
+        return res.status(400).json({ error: 'Enter a flat number of 1 to 20 characters.' });
+      }
+      if (!Number.isSafeInteger(familyMemberCount) || familyMemberCount < 1 || familyMemberCount > 50) {
+        return res.status(400).json({ error: 'Family member count must be between 1 and 50.' });
+      }
+      if (!/^[6-9]\d{9}$/.test(contactWhatsapp)) {
+        return res.status(400).json({ error: 'Enter a valid 10-digit Indian WhatsApp number.' });
+      }
+      if (paymentReference.length > 100 || /[\u0000-\u001f\u007f]/.test(paymentReference)) {
+        return res.status(400).json({ error: 'Enter a valid transaction/reference ID of up to 100 characters.' });
+      }
+      if (paymentAtInput && !isValidPaymentDateTime(paymentAtInput)) {
+        return res.status(400).json({ error: 'Enter a valid transaction date and time.' });
+      }
+      if (!paymentReference && !paymentAtInput) {
+        return res.status(400).json({ error: 'Keep either a transaction/reference ID or the transaction date and time.' });
+      }
+
+      const totalAmountRupees = 1200 + Math.max(0, familyMemberCount - 4) * 200;
+      const registration = await updatePoojaRegistration(id, {
+        fullName,
+        wing,
+        flatNumber,
+        familyMemberCount,
+        contactWhatsapp,
+        totalAmountRupees,
+        paymentReference: paymentReference || null,
+        paymentAt: paymentAtInput ? new Date(`${paymentAtInput}:00+05:30`).toISOString() : null
+      });
+      if (!registration) return res.status(404).json({ error: 'This family registration was not found. Refresh and try again.' });
+      return res.status(200).json({ registration: toClientRegistration(registration) });
     }
 
     let updated;

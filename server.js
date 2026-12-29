@@ -13,6 +13,7 @@ const routes = {
   'POST /api/admin/logout': require('./api/admin/logout'),
   'GET /api/admin/pooja-registrations': require('./api/admin/pooja-registrations'),
   'PATCH /api/admin/pooja-registrations': require('./api/admin/pooja-registrations'),
+  'DELETE /api/admin/pooja-registrations': require('./api/admin/pooja-registrations'),
   'GET /api/admin/registrations': require('./api/admin/registrations'),
   'POST /api/admin/registrations': require('./api/admin/registrations'),
   'DELETE /api/admin/registrations': require('./api/admin/registrations'),
@@ -46,7 +47,7 @@ const server = http.createServer(async (req, res) => {
   if (handler) {
     try {
       req.query = Object.fromEntries(url.searchParams);
-      req.body = ['POST', 'PATCH'].includes(req.method) ? await readJson(req) : undefined;
+      req.body = ['POST', 'PATCH', 'DELETE'].includes(req.method) ? await readJson(req) : undefined;
       res.status = status => { res.statusCode = status; return res; };
       res.json = data => {
         res.setHeader('Content-Type', 'application/json; charset=utf-8');
