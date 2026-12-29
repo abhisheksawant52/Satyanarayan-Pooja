@@ -2,13 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#6b2526">
-  <title>Registration Admin · Godrej Nest Christmas</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="pooja.css"><link rel="stylesheet" href="admin.css"><link rel="stylesheet" href="site-ui-guard.css">
+  <title>Registration Admin · Godrej Nest Christmas</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="pooja.css"><link rel="stylesheet" href="admin.css"><link rel="stylesheet" href="site-3d.css"><link rel="stylesheet" href="site-ui-guard.css">
 </head>
 <body class="admin-page">
+  <div class="site-3d-atmosphere" aria-hidden="true"><span class="site-3d-shape site-3d-orb-one"></span><span class="site-3d-shape site-3d-orb-two"></span><span class="site-3d-shape site-3d-orb-three"></span><span class="site-3d-shape site-3d-ring"></span></div>
   <header class="topbar"><a class="brand" href="/"><span class="brand-mark">✦</span> GODREJ NEST <span class="brand-divider">/</span> COMMUNITY</a><a class="nav-cta" href="/">← Event page</a></header>
   <main class="admin-main">
     <section class="admin-heading"><p class="eyebrow dark">GODREJ NEST · CHRISTMAS 2026</p><h1>Little Santas <em>guest list.</em></h1><p>Registrations are saved to the event database and appear here as families sign up.</p></section>
-    <section class="admin-panel">
+    <section class="admin-panel" data-site-3d-card>
       <form id="loginForm" class="admin-login" hidden><label for="adminPassword">Admin password</label><div class="login-row"><input id="adminPassword" type="password" autocomplete="current-password" required placeholder="Enter admin password"><button class="button button-green" type="submit">Sign in</button></div><p id="loginMessage" role="status"></p></form>
       <div id="dashboard" hidden>
         <section class="print-header" aria-label="Print header"><div class="print-brand"><span>✦</span> GODREJ NEST <i>·</i> CULTURAL TEAM</div><div class="print-title-row"><div><p>CHRISTMAS CELEBRATION · 2026</p><h1>Little Santas <em>guest list</em></h1></div><div class="print-event-date">SUNDAY<br><strong>27 DECEMBER 2026</strong><br>4:00 PM · PODIUM, 7TH FLOOR</div></div><div class="print-meta"><strong id="printCount">0 children registered</strong><span>Prepared <time id="printPrepared"></time></span></div></section>
@@ -55,6 +56,7 @@
   <audio id="siteMusic" src="satyanarayan-pooja-background-raga.mp3" preload="auto" autoplay playsinline></audio>
   <script src="admin.js"></script>
   <script src="site-music.js"></script>
+  <script src="site-3d.js"></script>
   <script src="site-ui-guard.js"></script>
 </body>
 </html>

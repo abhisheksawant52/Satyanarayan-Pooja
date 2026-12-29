@@ -10,9 +10,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="pooja-admin.css">
+  <link rel="stylesheet" href="site-3d.css">
   <link rel="stylesheet" href="site-ui-guard.css">
 </head>
 <body>
+  <div class="site-3d-atmosphere" aria-hidden="true"><span class="site-3d-shape site-3d-orb-one"></span><span class="site-3d-shape site-3d-orb-two"></span><span class="site-3d-shape site-3d-orb-three"></span><span class="site-3d-shape site-3d-ring"></span></div>
   <header class="admin-header">
     <a class="admin-brand" href="/">GODREJ NEST <span>· POOJA 2027</span></a>
     <a href="/">← Event page</a>
@@ -24,7 +26,7 @@
       <p>Verify each family’s payment. Approving a payment issues one unique coupon for that family.</p>
     </section>
 
-    <section class="admin-panel">
+    <section class="admin-panel" data-site-3d-card>
       <form class="login-form" id="adminLoginForm" hidden>
         <label for="adminPassword">Admin password</label>
         <div class="login-row">
@@ -127,6 +129,7 @@
   <audio id="siteMusic" src="satyanarayan-pooja-background-raga.mp3" preload="auto" autoplay playsinline></audio>
   <script src="pooja-admin.js"></script>
   <script src="site-music.js"></script>
+  <script src="site-3d.js"></script>
   <script src="site-ui-guard.js"></script>
 </body>
 </html>

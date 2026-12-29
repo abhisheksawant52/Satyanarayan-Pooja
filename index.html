@@ -10,9 +10,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="pooja.css">
+  <link rel="stylesheet" href="site-3d.css">
   <link rel="stylesheet" href="site-ui-guard.css">
 </head>
 <body class="pooja-home-page">
+  <div class="site-3d-atmosphere" aria-hidden="true"><span class="site-3d-shape site-3d-orb-one"></span><span class="site-3d-shape site-3d-orb-two"></span><span class="site-3d-shape site-3d-orb-three"></span><span class="site-3d-shape site-3d-ring"></span></div>
   <header class="site-header">
     <a class="brand" href="#home" aria-label="Godrej Nest Pooja home">
       <img src="pooja-kalash.svg" alt="" width="42" height="42">
@@ -51,7 +53,7 @@
         <h2 id="communityTitle">Families coming <em>together.</em></h2>
         <p class="community-intro">Find your family in the live roster and check its payment verification and dinner coupon sharing status.</p>
       </div>
-      <div class="community-panel" id="communityPanel">
+      <div class="community-panel" id="communityPanel" data-site-3d-card>
         <div class="community-stats" id="communityStats" aria-live="polite">
           <div class="community-stat"><strong>—</strong><span>Families registered</span></div>
           <div class="community-stat"><strong>—</strong><span>People count</span></div>
@@ -134,6 +136,7 @@
   <script src="pooja-home.js"></script>
   <script src="pooja-public-status.js"></script>
   <script src="site-music.js"></script>
+  <script src="site-3d.js"></script>
   <script src="site-ui-guard.js"></script>
 </body>
 </html>
