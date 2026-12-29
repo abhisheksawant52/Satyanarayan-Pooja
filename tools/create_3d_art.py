@@ -46,11 +46,11 @@ def material(name, color, roughness=0.5, metallic=0.0, emission=None):
         bsdf.inputs["Emission Strength"].default_value = emission
     return mat
 
-concrete = material("Warm ivory concrete", (0.76, 0.74, 0.69), 0.78)
-core_mat = material("Pearl white vertical cores", (0.9, 0.88, 0.82), 0.5)
+concrete = material("Warm ivory concrete", (0.83, 0.81, 0.77), 0.78)
+core_mat = material("Pearl white vertical cores", (0.94, 0.92, 0.87), 0.5)
 balcony = material("Bronze balcony fascias", (0.22, 0.105, 0.07), 0.35, 0.35)
 balcony_lit = material("Seventh floor gold highlight", (0.94, 0.55, 0.16), 0.3, 0.2, 0.45)
-glass = material("Smoky blue glass", (0.12, 0.22, 0.27), 0.2, 0.3)
+glass = material("Smoky balcony glazing", (0.24, 0.3, 0.32), 0.28, 0.2)
 window_warm = material("Warm apartment windows", (0.96, 0.62, 0.29), 0.3, 0.05, 1.4)
 window_cool = material("Cool apartment windows", (0.34, 0.48, 0.52), 0.3, 0.08)
 podium_mat = material("Podium stone", (0.73, 0.68, 0.57), 0.65)
@@ -102,6 +102,7 @@ def add_rod(name, a, b, radius, mat, vertices=8):
     obj.rotation_mode = "QUATERNION"
     obj.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(delta.normalized())
     obj.data.materials.append(mat)
+    bpy.ops.object.shade_smooth()
     return obj
 
 def add_tree(x, y, z, scale=1):
@@ -113,9 +114,6 @@ def create_tower(name, center_x, center_y, width, depth, floors, floor_h, base_z
     height = floors * floor_h
     body = add_cube(name + " ivory tower mass", (center_x, center_y, base_z + height / 2), (width, depth, height), concrete, 0.07)
     building_objects.append(body)
-    core_width = width * 0.19
-    core = add_cube(name + " broad pale vertical core", (center_x + width * 0.13, center_y - depth / 2 - 0.025, base_z + height / 2), (core_width, 0.09, height + 0.08), core_mat, 0.025)
-    building_objects.append(core)
     for floor in range(floors):
         z = base_z + floor * floor_h
         is_highlight = floor == highlight_floor
@@ -124,10 +122,14 @@ def create_tower(name, center_x, center_y, width, depth, floors, floor_h, base_z
         building_objects.append(slab)
         rail_z = z + floor_h * 0.61
         front_y = center_y - depth / 2 - 0.49
-        rail = add_cube(name + " balcony rail", (center_x, front_y, rail_z), (width + 0.35, 0.045, 0.29), fascia_mat if is_highlight else glass, 0.015)
+        rail = add_cube(name + " balcony rail", (center_x, front_y, rail_z), (width + 0.35, 0.045, 0.12), fascia_mat if is_highlight else glass, 0.015)
         building_objects.append(rail)
-        top = add_cube(name + " bronze balcony top rail", (center_x, front_y - 0.025, rail_z + 0.15), (width + 0.38, 0.055, 0.045), fascia_mat, 0.012)
+        top = add_cube(name + " bronze balcony top rail", (center_x, front_y - 0.025, rail_z + 0.075), (width + 0.38, 0.055, 0.04), fascia_mat, 0.012)
         building_objects.append(top)
+        for post in range(13):
+            x_post = center_x - (width + 0.3) / 2 + post * (width + 0.3) / 12
+            post_obj = add_cube(name + " bronze balcony post", (x_post, front_y - 0.025, rail_z), (0.024, 0.04, 0.15), fascia_mat, 0.008)
+            building_objects.append(post_obj)
         for bay in range(5):
             x = center_x - width / 2 + width * (bay + 0.5) / 5
             wx = add_cube(name + " lit window", (x, center_y - depth / 2 - 0.02, z + floor_h * 0.42), (width / 7.0, 0.045, floor_h * 0.39), window_warm if random.random() < 0.28 else window_cool, 0.012)
@@ -135,8 +137,11 @@ def create_tower(name, center_x, center_y, width, depth, floors, floor_h, base_z
         # Repeating deep side balconies give the towers the stepped profile in the reference.
         side = add_cube(name + " side balcony", (center_x + width / 2 + 0.12, center_y, z + 0.02), (0.42, depth + 0.28, 0.065), fascia_mat, 0.02)
         building_objects.append(side)
-        side_rail = add_cube(name + " side balcony rail", (center_x + width / 2 + 0.3, center_y, rail_z), (0.04, depth + 0.25, 0.25), glass, 0.012)
+        side_rail = add_cube(name + " side balcony rail", (center_x + width / 2 + 0.3, center_y, rail_z), (0.04, depth + 0.25, 0.11), glass, 0.012)
         building_objects.append(side_rail)
+    core_width = width * 0.2
+    core = add_cube(name + " broad pale vertical core", (center_x + width * 0.13, center_y - depth / 2 - 0.095, base_z + height / 2), (core_width, 0.1, height + 0.08), core_mat, 0.025)
+    building_objects.append(core)
     roof = add_cube(name + " roof cap", (center_x, center_y, base_z + height + 0.11), (width + 0.38, depth + 0.28, 0.18), core_mat, 0.04)
     building_objects.append(roof)
 
@@ -145,7 +150,7 @@ podium = add_cube("Broad Godrej Nest podium", (0.55, 0.75, 1.0), (12.4, 6.1, 0.6
 lawn = add_cube("Landscaped podium garden", (0.55, 0.72, 1.34), (11.5, 5.42, 0.12), grass, 0.1)
 building_objects.extend((podium, lawn))
 create_tower("Main Godrej Nest tower", -1.2, 0.2, 4.25, 2.65, 26, 0.49, 1.65, highlight_floor=6)
-create_tower("Second Godrej Nest tower", 3.75, 1.85, 3.15, 2.35, 19, 0.48, 1.65)
+create_tower("Second Godrej Nest tower", 3.75, 1.85, 3.15, 2.35, 17, 0.48, 1.65)
 for x, y, s in [(-5.0, -1.2, 0.85), (-3.6, 2.5, 0.72), (0.2, -1.25, 0.7), (1.35, 2.9, 0.8), (5.4, 0.2, 0.68), (5.0, 2.75, 0.72)]:
     add_tree(x, y, 1.43, s)
 for x, y in [(-4.4, 0.9), (-2.5, -1.0), (0.0, 1.95), (2.1, -1.3), (4.6, 1.35)]:
@@ -183,19 +188,19 @@ for sign in (-1, 1):
     character_objects.extend((hip, shoe))
 
 neck = add_rod("Neck", (0, 0, 2.26), (0, 0, 2.58), 0.16, skin)
-head = add_sphere("Face", (0, 0, 2.78), (0.32, 0.29, 0.39), skin_light, 24, 16)
+head = add_sphere("Face", (0, 0, 2.78), (0.33, 0.29, 0.4), skin_light, 24, 16)
 character_objects.extend((neck, head))
 for sign in (-1, 1):
     ear = add_sphere("Ear", (sign * 0.31, -0.005, 2.78), (0.07, 0.08, 0.11), skin_light)
-    cheek_beard = add_sphere("Beard around jaw", (sign * 0.13, -0.19, 2.57), (0.2, 0.14, 0.17), hair)
+    cheek_beard = add_sphere("Beard around jaw", (sign * 0.13, -0.19, 2.57), (0.16, 0.13, 0.13), hair)
     character_objects.extend((ear, cheek_beard))
-beard = add_sphere("Trimmed beard", (0, -0.18, 2.52), (0.24, 0.17, 0.14), hair, 20, 12)
-hair_cap = add_sphere("Short black hair", (0, 0.01, 3.04), (0.325, 0.285, 0.19), hair, 24, 12)
+beard = add_sphere("Trimmed beard", (0, -0.18, 2.52), (0.21, 0.15, 0.12), hair, 20, 12)
+hair_cap = add_sphere("Short black hair", (0, 0.01, 3.06), (0.325, 0.285, 0.14), hair, 24, 12)
 character_objects.extend((beard, hair_cap))
 for sign in (-1, 1):
     eye = add_sphere("Eye", (sign * 0.105, -0.273, 2.81), (0.027, 0.022, 0.035), eyes, 12, 8)
     brow = add_rod("Eyebrow", (sign * 0.06, -0.286, 2.87), (sign * 0.16, -0.27, 2.86), 0.018, hair)
-    moustache = add_sphere("Moustache", (sign * 0.09, -0.285, 2.68), (0.13, 0.06, 0.055), hair, 14, 8)
+    moustache = add_sphere("Moustache", (sign * 0.085, -0.285, 2.68), (0.105, 0.05, 0.045), hair, 14, 8)
     character_objects.extend((eye, brow, moustache))
 nose = add_sphere("Nose", (0, -0.3, 2.73), (0.055, 0.08, 0.1), skin_light)
 tilak = add_sphere("Red tilak", (0, -0.285, 2.98), (0.025, 0.02, 0.085), tilak_mat)
@@ -206,17 +211,17 @@ character_objects.extend((nose, tilak, smile))
 for sign in (-1, 1):
     shoulder = (sign * 0.43, -0.015, 2.26)
     elbow = (sign * 0.62, -0.12, 1.79)
-    wrist = (sign * 0.12, -0.37, 1.94)
+    wrist = (sign * 0.1, -0.37, 1.99)
     upper = add_rod("Kurta sleeve upper", shoulder, elbow, 0.19, kurta, 12)
     lower = add_rod("Kurta sleeve forearm", elbow, wrist, 0.145, kurta, 12)
-    cuff = add_rod("Kurta cuff", (sign * 0.12, -0.37, 1.93), (sign * 0.1, -0.39, 2.02), 0.13, kurta_light, 12)
-    palm = add_sphere("Joined namaste palm", (sign * 0.055, -0.42, 2.13), (0.105, 0.075, 0.23), skin_light, 16, 10)
+    cuff = add_rod("Kurta cuff", (sign * 0.12, -0.37, 1.94), (sign * 0.09, -0.39, 2.04), 0.115, kurta_light, 12)
+    palm = add_sphere("Joined namaste palm", (sign * 0.045, -0.43, 2.14), (0.085, 0.06, 0.19), skin_light, 16, 10)
     character_objects.extend((upper, lower, cuff, palm))
     for finger in range(4):
-        x = sign * (0.02 + finger * 0.027)
-        f = add_rod("Namaste fingers", (x, -0.46, 2.18), (x + sign * 0.004, -0.46, 2.35 - (finger % 2) * 0.035), 0.026, skin_light, 8)
+        x = sign * (0.012 + finger * 0.021)
+        f = add_rod("Namaste fingers", (x, -0.477, 2.18), (x + sign * 0.003, -0.477, 2.32 - (finger % 2) * 0.025), 0.019, skin_light, 10)
         character_objects.append(f)
-    thumb = add_rod("Namaste thumb", (sign * 0.12, -0.47, 2.06), (sign * 0.02, -0.47, 2.16), 0.035, skin_light, 8)
+    thumb = add_rod("Namaste thumb", (sign * 0.1, -0.47, 2.06), (sign * 0.02, -0.48, 2.14), 0.027, skin_light, 10)
     character_objects.append(thumb)
 
 # Diagonal cross-body strap, visible in the reference photograph.
@@ -241,8 +246,13 @@ for row, z in enumerate([1.25, 1.43, 1.61, 1.79, 1.97, 2.15]):
         x = -half_w + col * (2 * half_w / 4)
         if abs(x) < 0.13 and 1.82 < z < 2.2:
             continue
-        dot = add_sphere("Small kurta embroidery", (x, -0.264, z), (0.025, 0.022, 0.025), kurta_light, 8, 6)
+        dot = add_sphere("Small kurta embroidery", (x, -0.264, z), (0.02, 0.018, 0.02), kurta_light, 8, 6)
         character_objects.append(dot)
+        if row % 2 == col % 2:
+            petals = [(-0.035, 0), (0.035, 0), (0, -0.035), (0, 0.035)]
+            for dx, dz in petals:
+                petal = add_sphere("Kurta embroidered flower", (x + dx, -0.266, z + dz), (0.012, 0.012, 0.018), kurta_light, 8, 6)
+                character_objects.append(petal)
 
 for sign in (-1, 1):
     # Collar and short front placket.
@@ -279,7 +289,7 @@ def setup_camera(name, location, target, ortho_scale):
     camera.data.ortho_scale = ortho_scale
     return camera
 
-building_camera = setup_camera("Building portrait camera", (18, -31, 19), (0.35, 0.7, 7.9), 18.0)
+building_camera = setup_camera("Building portrait camera", (18, -31, 5.2), (0.35, 0.7, 7.9), 18.0)
 character_camera = setup_camera("Namaste character camera", (0, -11, 2.0), (0, 0, 1.8), 4.15)
 
 # Render the architectural scene by hiding the character.
