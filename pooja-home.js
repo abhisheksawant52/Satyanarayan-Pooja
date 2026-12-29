@@ -16,14 +16,16 @@ if (!reducedMotion && 'IntersectionObserver' in window) {
   });
 }
 
-const invitationSection = document.querySelector('.invitation');
-if (invitationSection && 'IntersectionObserver' in window) {
+const glowingSections = document.querySelectorAll('.invitation, .closing-invitation');
+if (glowingSections.length && 'IntersectionObserver' in window) {
   const diyaGlowObserver = new IntersectionObserver(entries => {
-    if (!entries.some(entry => entry.isIntersecting)) return;
-    invitationSection.classList.add('is-lit');
-    diyaGlowObserver.disconnect();
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('is-lit');
+      diyaGlowObserver.unobserve(entry.target);
+    }
   }, { threshold: 0.3 });
-  diyaGlowObserver.observe(invitationSection);
-} else if (invitationSection) {
-  invitationSection.classList.add('is-lit');
+  glowingSections.forEach(section => diyaGlowObserver.observe(section));
+} else {
+  glowingSections.forEach(section => section.classList.add('is-lit'));
 }

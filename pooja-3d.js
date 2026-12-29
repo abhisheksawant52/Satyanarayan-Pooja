@@ -8,7 +8,8 @@ if (finePointer && !reducedMotion) {
       const x = (event.clientX - bounds.left) / bounds.width * 2 - 1;
       const y = (event.clientY - bounds.top) / bounds.height * 2 - 1;
       const distance = Math.hypot(x, y);
-      const angle = Math.min(distance, 1) * (element.matches('.hero-art, .invitation-art') ? 5 : 3.5);
+      const maxAngle = element.matches('.hero-art, .invitation-art') ? 5 : element.matches('.detail-card') ? 4.5 : 3.5;
+      const angle = Math.min(distance, 1) * maxAngle;
 
       element.style.setProperty('--tilt-axis', `${-y} ${x} 0`);
       element.style.setProperty('--tilt-angle', `${angle}deg`);
@@ -52,5 +53,31 @@ if (finePointer && !reducedMotion) {
         petal.style.setProperty('--petal-shift-y', '0px');
       });
     });
+  }
+}
+
+if (!reducedMotion) {
+  const hero = document.querySelector('.hero');
+  const petals = [...document.querySelectorAll('.hero-petal')];
+  let scrollFrame = 0;
+
+  if (hero && petals.length) {
+    const updatePetalDepth = () => {
+      if (scrollFrame) return;
+      scrollFrame = requestAnimationFrame(() => {
+        const heroTop = hero.getBoundingClientRect().top + window.scrollY;
+        const scrollThroughHero = Math.max(0, Math.min(1, (window.scrollY + window.innerHeight - heroTop) / (hero.offsetHeight + window.innerHeight)));
+        petals.forEach((petal, index) => {
+          const depth = index + 1;
+          petal.style.setProperty('--petal-scroll-y', `${(-scrollThroughHero * depth * 12).toFixed(1)}px`);
+          petal.style.setProperty('--petal-scroll-x', `${(Math.sin(scrollThroughHero * 3 + index) * depth * 3).toFixed(1)}px`);
+        });
+        scrollFrame = 0;
+      });
+    };
+
+    updatePetalDepth();
+    window.addEventListener('scroll', updatePetalDepth, { passive: true });
+    window.addEventListener('resize', updatePetalDepth, { passive: true });
   }
 }

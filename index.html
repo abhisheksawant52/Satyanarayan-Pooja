@@ -31,6 +31,7 @@
 
   <main>
     <section class="hero" id="home">
+      <span class="hero-mandala" aria-hidden="true"></span>
       <img class="hero-art" src="pooja-satyanarayan-hero-3d.svg" alt="Original three-dimensional style Satyanarayan Pooja shrine with a brass kalash, marigolds, offerings, and lamps">
       <div class="hero-content">
         <p class="eyebrow"><span></span> WITH DEVOTION AND TOGETHERNESS</p>
@@ -43,7 +44,7 @@
         <p class="hero-description">Let us gather in prayer, gratitude, and community. All Godrej Nest families are warmly invited.</p>
         <a class="button button-gold" href="/pooja-register.html">Register your family <span aria-hidden="true">↗</span></a>
       </div>
-      <div class="hero-petals" aria-hidden="true"><span class="hero-petal petal-one"></span><span class="hero-petal petal-two"></span><span class="hero-petal petal-three"></span></div>
+      <div class="hero-petals" aria-hidden="true"><span class="hero-petal petal-one"></span><span class="hero-petal petal-two"></span><span class="hero-petal petal-three"></span><span class="hero-petal petal-four"></span><span class="hero-petal petal-five"></span><span class="hero-petal petal-six"></span><span class="hero-petal petal-seven"></span></div>
       <div class="hero-bottom"><span>GODREJ NEST COMMUNITY POOJA</span><span class="bottom-rule"></span><span>2027</span></div>
     </section>
 
@@ -177,13 +178,22 @@
       const eventEnd = new Date('2027-01-27T00:00:00+05:30').getTime();
       const pad = value => String(value).padStart(2, '0');
 
+      const setCountdownValue = (element, value) => {
+        const nextValue = String(value);
+        if (element.textContent === nextValue) return;
+        element.classList.remove('is-flipping');
+        void element.offsetWidth;
+        element.textContent = nextValue;
+        element.classList.add('is-flipping');
+      };
+
       const updateEventCountdown = () => {
         const now = Date.now();
         if (now >= eventEnd) {
-          countdownDays.textContent = '00';
-          countdownHours.textContent = '00';
-          countdownMinutes.textContent = '00';
-          countdownSeconds.textContent = '00';
+          setCountdownValue(countdownDays, '00');
+          setCountdownValue(countdownHours, '00');
+          setCountdownValue(countdownMinutes, '00');
+          setCountdownValue(countdownSeconds, '00');
           countdownLabel.textContent = 'Event date has passed.';
           return;
         }
@@ -193,10 +203,10 @@
         const hours = Math.floor((remaining % 86400000) / 3600000);
         const minutes = Math.floor((remaining % 3600000) / 60000);
         const seconds = Math.floor((remaining % 60000) / 1000);
-        countdownDays.textContent = pad(days);
-        countdownHours.textContent = pad(hours);
-        countdownMinutes.textContent = pad(minutes);
-        countdownSeconds.textContent = pad(seconds);
+        setCountdownValue(countdownDays, pad(days));
+        setCountdownValue(countdownHours, pad(hours));
+        setCountdownValue(countdownMinutes, pad(minutes));
+        setCountdownValue(countdownSeconds, pad(seconds));
         countdownLabel.textContent = now >= eventStart
           ? 'Event day today; pooja time to be announced.'
           : 'Counting down to the event date; pooja time to be announced.';
