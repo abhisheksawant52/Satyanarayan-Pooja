@@ -21,6 +21,7 @@ function toClientRegistration(row) {
     paymentStatus: row.payment_status,
     approvedAt: row.approved_at,
     couponCode: row.coupon_code,
+    couponToken: row.coupon_token,
     couponSentAt: row.coupon_sent_at,
     createdAt: row.created_at
   };
@@ -51,7 +52,8 @@ module.exports = async function handler(req, res) {
       updated = await reviewPendingPoojaRegistration(id, {
         payment_status: 'approved',
         approved_at: new Date().toISOString(),
-        coupon_code: couponCode()
+        coupon_code: couponCode(),
+        coupon_token: crypto.randomBytes(32).toString('hex')
       });
     } else if (action === 'reject') {
       updated = await reviewPendingPoojaRegistration(id, { payment_status: 'rejected' });

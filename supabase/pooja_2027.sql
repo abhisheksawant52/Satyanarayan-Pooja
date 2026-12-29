@@ -16,6 +16,7 @@ create table if not exists public.godrej_nest_pooja_2027_registrations (
   payment_status text not null default 'pending' check (payment_status in ('pending', 'approved', 'rejected')),
   approved_at timestamptz,
   coupon_code text,
+  coupon_token text,
   coupon_sent_at timestamptz,
   created_at timestamptz not null default now(),
   constraint pooja_2027_payment_proof_required
@@ -36,13 +37,24 @@ alter table public.godrej_nest_pooja_2027_registrations
   add column if not exists payment_status text not null default 'pending',
   add column if not exists approved_at timestamptz,
   add column if not exists coupon_code text,
+  add column if not exists coupon_token text,
   add column if not exists coupon_sent_at timestamptz;
+
+-- Give existing approved coupons private view links too.
+update public.godrej_nest_pooja_2027_registrations
+set coupon_token = replace(gen_random_uuid()::text, '-', '')
+where payment_status = 'approved'
+  and coupon_code is not null
+  and coupon_token is null;
 
 create index if not exists godrej_nest_pooja_2027_created_at_idx
   on public.godrej_nest_pooja_2027_registrations (created_at desc, id desc);
 create unique index if not exists godrej_nest_pooja_2027_coupon_code_idx
   on public.godrej_nest_pooja_2027_registrations (coupon_code)
   where coupon_code is not null;
+create unique index if not exists godrej_nest_pooja_2027_coupon_token_idx
+  on public.godrej_nest_pooja_2027_registrations (coupon_token)
+  where coupon_token is not null;
 
 alter table public.godrej_nest_pooja_2027_registrations enable row level security;
 

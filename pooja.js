@@ -7,6 +7,8 @@ const paymentReference = document.getElementById('paymentReference');
 const paymentAt = document.getElementById('paymentAt');
 const submitButton = document.getElementById('submitRegistration');
 const formStatus = document.getElementById('formStatus');
+const successDialog = document.getElementById('registrationSuccessDialog');
+const successDialogMessage = document.getElementById('registrationSuccessMessage');
 
 const BASE_AMOUNT_RUPEES = 1200;
 const INCLUDED_MEMBERS = 4;
@@ -84,7 +86,10 @@ form.addEventListener('submit', async event => {
       throw new Error('The registration service returned an unexpected response. Please try again later.');
     }
     if (!response.ok) throw new Error(result.error || 'Could not submit your registration.');
-    formStatus.textContent = `Thank you, ${result.fullName}. Your registration is received for ${result.familyMemberCount} people. Contribution: ${rupees.format(result.totalAmountRupees)}. The Cultural Team will verify your payment.`;
+    const successMessage = `Thank you, ${result.fullName}. Your registration is received for ${result.familyMemberCount} people. Contribution: ${rupees.format(result.totalAmountRupees)}. The Cultural Team will verify your payment.`;
+    formStatus.textContent = successMessage;
+    successDialogMessage.textContent = successMessage;
+    successDialog.showModal();
     form.reset();
     additionalMemberCountInput.value = '0';
     updateAmount();
@@ -95,4 +100,8 @@ form.addEventListener('submit', async event => {
     submitButton.disabled = false;
     submitButton.innerHTML = 'Submit family registration <span aria-hidden="true">↗</span>';
   }
+});
+
+document.getElementById('closeRegistrationSuccess').addEventListener('click', () => {
+  successDialog.close();
 });
