@@ -53,9 +53,17 @@
       <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
   </defs>
+  <style>
+    @keyframes aura-pulse { 0%,100% { opacity: .45; } 50% { opacity: .9; } }
+    @keyframes flame-flicker { 0%,100% { transform: scale(.94) rotate(-2deg); } 50% { transform: scale(1.08) rotate(2deg); } }
+    .aura { animation: aura-pulse 4.5s ease-in-out infinite; }
+    .flame { transform-box: fill-box; transform-origin: center bottom; animation: flame-flicker 1.5s ease-in-out infinite; }
+    .flame-late { animation-delay: -.7s; }
+    @media (prefers-reduced-motion: reduce) { .aura,.flame { animation: none; } }
+  </style>
 
   <ellipse cx="450" cy="916" rx="342" ry="38" fill="#573421" opacity=".14"/>
-  <circle cx="450" cy="438" r="318" fill="url(#halo)"/>
+  <circle class="aura" cx="450" cy="438" r="318" fill="url(#halo)"/>
   <circle cx="450" cy="438" r="238" stroke="#d7a24e" stroke-opacity=".22" stroke-width="2"/>
   <circle cx="450" cy="438" r="216" stroke="#d7a24e" stroke-opacity=".3" stroke-width="1.5" stroke-dasharray="3 12"/>
 
@@ -154,9 +162,9 @@
 
   <g filter="url(#smallShadow)">
     <path d="M177 829c20-17 50-17 70 0l-8 22h-54Z" fill="url(#brass)" stroke="#8d4a22" stroke-width="4"/>
-    <path d="M193 826c-6-30 20-40 19-70 25 27 30 51 9 70Z" fill="url(#flame)"/>
+    <path class="flame" d="M193 826c-6-30 20-40 19-70 25 27 30 51 9 70Z" fill="url(#flame)"/>
     <path d="M665 829c20-17 50-17 70 0l-8 22h-54Z" fill="url(#brass)" stroke="#8d4a22" stroke-width="4"/>
-    <path d="M681 826c-6-30 20-40 19-70 25 27 30 51 9 70Z" fill="url(#flame)"/>
+    <path class="flame flame-late" d="M681 826c-6-30 20-40 19-70 25 27 30 51 9 70Z" fill="url(#flame)"/>
   </g>
 
   <g fill="#da8e32">
