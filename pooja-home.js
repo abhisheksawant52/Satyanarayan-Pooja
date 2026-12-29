@@ -1,5 +1,5 @@
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const animatedSections = document.querySelectorAll('.section-heading, .detail-card, .invitation > div, .invitation-art, .contribution-copy, .price-card, .countdown-copy, .closing-copy');
+const animatedSections = document.querySelectorAll('.section-heading, .detail-card, .contribution-copy, .price-card, .countdown-copy, .closing-copy');
 
 if (!reducedMotion && 'IntersectionObserver' in window) {
   const revealObserver = new IntersectionObserver(entries => {
@@ -28,7 +28,7 @@ if (rangoli && 'IntersectionObserver' in window) {
   rangoli.classList.add('is-rangoli-visible');
 }
 
-const glowingSections = document.querySelectorAll('.invitation, .closing-invitation');
+const glowingSections = document.querySelectorAll('.closing-invitation');
 if (glowingSections.length && 'IntersectionObserver' in window) {
   const diyaGlowObserver = new IntersectionObserver(entries => {
     for (const entry of entries) {
