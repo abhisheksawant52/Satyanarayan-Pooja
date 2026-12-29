@@ -95,3 +95,36 @@ footer .site-credit { flex-basis: 100%; color: #bba99e; text-align: center; }
   .edit-fields-grid .edit-field-wide { grid-column: auto; }
   footer { flex-direction: column; }
 }
+
+@media (max-width: 900px) {
+  .admin-main { width: 100%; padding: 38px 18px 54px; }
+  .admin-panel { padding: 22px 18px; }
+  .table-wrap { overflow: visible; margin: 16px 0 0; }
+  table { display: block; width: 100%; min-width: 0; }
+  thead { display: none; }
+  tbody { display: grid; gap: 14px; }
+  tbody tr { display: grid; min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: #fff; box-shadow: 0 5px 18px #321b2409; }
+  tbody td { display: grid; grid-template-columns: minmax(92px, 29%) minmax(0, 1fr); align-items: start; gap: 12px; min-width: 0; padding: 11px 13px; border-bottom: 1px solid #f0e9df; font-size: 12px; overflow-wrap: anywhere; }
+  tbody td::before { content: attr(data-label); color: #806344; font-size: 9px; font-weight: 700; letter-spacing: .04em; line-height: 1.5; text-transform: uppercase; }
+  tbody td:last-child { border-bottom: 0; }
+  tbody td strong { font-size: 12px; }
+  tbody td .cell-detail { margin-top: 4px; font-size: 10px; }
+  tbody td .status-badge { justify-self: start; }
+  tbody td .coupon-code { overflow-wrap: anywhere; }
+  tbody td[data-label="Actions"] { display: block; padding: 13px; background: #fcf8f0; }
+  tbody td[data-label="Actions"]::before { display: block; margin-bottom: 9px; }
+  .row-actions { min-width: 0; gap: 7px; }
+  .row-actions .button { min-height: 40px; padding: 0 11px; font-size: 10px; }
+  .empty-row-wrap { padding: 18px; }
+  .empty-row { display: block; padding: 6px; border: 0; text-align: left; }
+  .empty-row::before { display: none; }
+}
+
+@media (max-width: 420px) {
+  .admin-main { padding: 30px 12px 42px; }
+  .admin-panel { padding: 15px 11px; }
+  .dashboard-head h2 { font-size: 25px; }
+  .summary-pill { padding: 7px 8px; font-size: 9px; }
+  tbody td { grid-template-columns: 78px minmax(0, 1fr); gap: 8px; padding: 10px; }
+  .row-actions .button { flex: 1 1 auto; }
+}

@@ -25,8 +25,9 @@ function showDashboard() {
   loginStatus.textContent = '';
 }
 
-function makeCell(value, detail) {
+function makeCell(value, detail, label) {
   const cell = document.createElement('td');
+  if (label) cell.dataset.label = label;
   if (value instanceof Node) {
     cell.append(value);
   } else {
@@ -128,10 +129,8 @@ function buildCouponUrl(registration) {
 function buildCouponMessage(registration) {
   return [
     `Namaste ${registration.fullName},`,
-    'Here is your dinner coupon for the Godrej Nest Satyanarayan Pooja.',
-    'Dinner is a lovely chance to share a meal with our community.',
-    `Serial number: ${registration.couponCode}`,
-    `View your dinner coupon: ${buildCouponUrl(registration)}`,
+    'Your Godrej Nest Satyanarayan Pooja dinner coupon is ready.',
+    `View your family coupon: ${buildCouponUrl(registration)}`,
     'Please show the coupon when you arrive for dinner on 26 January 2027.'
   ].join('\n');
 }
@@ -162,6 +161,7 @@ function renderRows() {
   registrationRows.replaceChildren();
   if (registrations.length === 0) {
     const row = document.createElement('tr');
+    row.className = 'empty-row-wrap';
     const cell = document.createElement('td');
     cell.colSpan = 9;
     cell.className = 'empty-row';
@@ -174,23 +174,25 @@ function renderRows() {
   registrations.forEach(registration => {
     const row = document.createElement('tr');
     row.append(
-      makeCell(registration.fullName, `Submitted ${formatPaymentAt(registration.createdAt)}`),
-      makeCell(registration.wing || '—', `Flat ${registration.flatNumber || '—'}`),
-      makeCell(`${registration.familyMemberCount} people`, rupees.format(registration.totalAmountRupees)),
-      makeCell(registration.contactWhatsapp ? `+91 ${registration.contactWhatsapp}` : 'No number supplied'),
-      makeCell(registration.paymentReference || 'No reference ID', formatPaymentAt(registration.paymentAt)),
-      makeCell(makeBadge(paymentStatusLabel(registration.paymentStatus), registration.paymentStatus)),
-      makeCell(registration.couponCode ? makeCouponCode(registration.couponCode) : '—'),
+      makeCell(registration.fullName, `Submitted ${formatPaymentAt(registration.createdAt)}`, 'Family'),
+      makeCell(registration.wing || '—', `Flat ${registration.flatNumber || '—'}`, 'Wing / flat'),
+      makeCell(`${registration.familyMemberCount} people`, rupees.format(registration.totalAmountRupees), 'People / amount'),
+      makeCell(registration.contactWhatsapp ? `+91 ${registration.contactWhatsapp}` : 'No number supplied', '', 'WhatsApp'),
+      makeCell(registration.paymentReference || 'No reference ID', formatPaymentAt(registration.paymentAt), 'Payment proof'),
+      makeCell(makeBadge(paymentStatusLabel(registration.paymentStatus), registration.paymentStatus), '', 'Payment status'),
+      makeCell(registration.couponCode ? makeCouponCode(registration.couponCode) : '—', '', 'Dinner coupon serial'),
       makeCell(
         registration.couponSentAt ? makeBadge('Sent', 'approved') : registration.couponCode ? makeBadge('Not sent', 'pending') : '—',
-        registration.couponSentAt ? `Marked sent ${formatPaymentAt(registration.couponSentAt)}` : ''
+        registration.couponSentAt
+          ? `Serial ${registration.couponCode} · sent ${formatPaymentAt(registration.couponSentAt)}`
+          : registration.couponCode ? `Serial ${registration.couponCode} has not been shared yet` : '',
+        'Coupon sent status'
       ),
       makeActions(registration)
     );
     registrationRows.append(row);
   });
 }
-
 function makeCouponCode(code) {
   const element = document.createElement('span');
   element.className = 'coupon-code';
@@ -200,6 +202,7 @@ function makeCouponCode(code) {
 
 function makeActions(registration) {
   const cell = document.createElement('td');
+  cell.dataset.label = 'Actions';
   const actions = document.createElement('div');
   actions.className = 'row-actions';
   if (registration.paymentStatus === 'pending') {
@@ -253,7 +256,7 @@ function makeActions(registration) {
       actions.append(warning);
     }
     if (!registration.couponSentAt && registration.couponToken) {
-      actions.append(makeButton('Mark link sent', 'button-primary', () => updateRegistration(registration.id, 'mark-sent')));
+      actions.append(makeButton('Mark serial sent', 'button-primary', () => updateRegistration(registration.id, 'mark-sent')));
     }
   }
   actions.append(
@@ -302,7 +305,7 @@ async function updateRegistration(id, action) {
     ? 'Approve this payment and issue a unique dinner coupon for this family?'
     : action === 'reject'
       ? 'Reject this payment? The family will not receive a dinner coupon.'
-      : 'Confirm that you shared this family’s private coupon link?';
+      : `Confirm that you shared dinner coupon serial ${registrations.find(item => item.id === id)?.couponCode || 'unknown'}?`;
   if (!window.confirm(confirmText)) return;
 
   dashboardStatus.classList.remove('is-success');
@@ -323,7 +326,7 @@ async function updateRegistration(id, action) {
       ? `Payment verified. Dinner coupon ${result.registration.couponCode} issued.`
       : action === 'reject'
         ? 'Payment rejected.'
-        : 'Coupon link marked sent.';
+        : `Serial ${result.registration.couponCode} marked sent.`;
     await loadRegistrations();
     dashboardStatus.classList.add('is-success');
     dashboardStatus.textContent = successMessage;

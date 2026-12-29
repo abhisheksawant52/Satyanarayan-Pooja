@@ -43,7 +43,7 @@
 .approved-stamp span { font-size: 10px; }
 .ticket-hero { padding: 28px 38px 19px; text-align: center; }
 .ticket-hero .coupon-eyebrow { margin-bottom: 10px; }
-.ticket-hero h1 { margin: 0; color: #432630; font: 500 clamp(38px,7vw,57px)/.94 var(--serif); letter-spacing: -.035em; }
+.ticket-hero h1 { margin: 0; color: #432630; font: 600 clamp(40px,7.5vw,68px)/.9 var(--serif); letter-spacing: -.045em; text-transform: uppercase; }
 .ticket-hero h1 em { color: #833c4b; }
 .ticket-welcome { max-width: 370px; margin: 13px auto 0; color: #76625d; font-size: 11px; line-height: 1.6; }
 .ticket-greeting { margin: 16px 0 0; color: #76625d; font-size: 12px; }
@@ -71,7 +71,6 @@
 .coupon-action-primary { border-color: #f0cf8e; color: #3d252d; background: #f0cf8e; }
 .coupon-action-flip { border-color: #f0cf8e8c; color: #ffe6bb; background: #ffffff12; }
 .coupon-action-primary:hover { background: #f7dba5; }
-.coupon-note { min-height: 15px; margin: 10px 0 0; color: #eddecf; font-size: 10px; text-align: center; }
 .coupon-page-footer { position: relative; z-index: 1; display: flex; justify-content: space-between; padding: 17px max(5%,calc((100vw - 980px)/2)); border-top: 1px solid #ffffff1b; color: #d7c6bb; font-size: 9px; }
 .coupon-page-footer a { color: #edc786; text-decoration: none; }
 @keyframes coupon-enter { from { opacity: 0; transform: translateY(22px) scale(.975); } to { opacity: 1; transform: translateY(0) scale(1); } }
@@ -90,14 +89,14 @@
   .ticket-code { margin: 0 17px 17px; padding: 15px 10px; }
   .ticket-front-note { margin: 0 17px 17px; }
   .ticket-footer { flex-direction: column; align-items: center; text-align: center; padding: 11px; font-size: 6px; }
-  .coupon-actions { display: grid; grid-template-columns: 1fr 1fr; }
+  .coupon-actions { display: flex; }
   .coupon-actions .coupon-action-primary { grid-column: 1 / -1; }
   .coupon-page-footer { padding: 15px 18px; }
 }
 @media print {
   @page { margin: 12mm; }
   .coupon-page { display: block; min-height: 0; color: #34232a; background: #fff; }
-  .coupon-header,.coupon-page-footer,.coupon-sky,.coupon-actions,.coupon-note { display: none !important; }
+  .coupon-header,.coupon-page-footer,.coupon-sky,.coupon-actions { display: none !important; }
   .coupon-main { display: block; min-height: 0; padding: 0; }
   .dinner-coupon { width: 100%; opacity: 1; transform: none; }
   .coupon-halo { display: none; }
