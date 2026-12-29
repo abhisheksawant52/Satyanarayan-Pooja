@@ -1,10 +1,50 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
   <title id="title">Kalash with mango leaves and coconut</title>
-  <defs><linearGradient id="gold" x2="1" y2="1"><stop stop-color="#fff0b0"/><stop offset=".45" stop-color="#d89a40"/><stop offset="1" stop-color="#f2cc70"/></linearGradient></defs>
-  <circle cx="64" cy="64" r="60" fill="#6c2b3b"/><circle cx="64" cy="64" r="52" fill="none" stroke="#e7be70" stroke-opacity=".6"/>
-  <path d="M63 47C38 38 38 20 48 13c14 10 18 21 15 34Zm2 0c25-9 25-27 15-34-14 10-18 21-15 34Z" fill="#91aa65"/>
-  <path d="M64 49c-12-19-4-34 1-41 12 14 13 27 5 41" fill="#dfa346"/>
-  <path d="M45 51c2-9 9-14 19-14s17 5 19 14l-2 7H47z" fill="url(#gold)" stroke="#8d5528" stroke-width="2"/>
-  <path d="M42 59c3 7 3 12 5 24 2 13 6 22 17 22s15-9 17-22c2-12 2-17 5-24z" fill="url(#gold)" stroke="#8d5528" stroke-width="2"/>
-  <path d="M47 70h34M51 88h26" stroke="#9b5b28" stroke-width="2"/><path d="M38 107h52" stroke="#edc16d" stroke-width="4" stroke-linecap="round"/>
+  <defs>
+    <radialGradient id="medallion" cx=".28" cy=".2" r=".9">
+      <stop stop-color="#9a4a4b"/>
+      <stop offset=".55" stop-color="#6c2b3b"/>
+      <stop offset="1" stop-color="#351723"/>
+    </radialGradient>
+    <linearGradient id="goldMetal" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#fff5c8"/>
+      <stop offset=".2" stop-color="#d99a40"/>
+      <stop offset=".4" stop-color="#fff1aa"/>
+      <stop offset=".7" stop-color="#a96029"/>
+      <stop offset="1" stop-color="#f4cf77"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#d5e894"/>
+      <stop offset=".48" stop-color="#709451"/>
+      <stop offset="1" stop-color="#315539"/>
+    </linearGradient>
+    <radialGradient id="coconut" cx=".3" cy=".2" r=".8">
+      <stop stop-color="#fff2bc"/>
+      <stop offset=".45" stop-color="#d9a64f"/>
+      <stop offset="1" stop-color="#7e4627"/>
+    </radialGradient>
+    <filter id="depth" x="-30%" y="-30%" width="160%" height="180%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="2.5"/>
+      <feOffset dy="3"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".35"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <circle cx="64" cy="64" r="60" fill="#28151e"/>
+  <circle cx="64" cy="62" r="58" fill="url(#medallion)" stroke="#f4d184" stroke-width="2.5"/>
+  <circle cx="64" cy="62" r="51" fill="none" stroke="#ffe8aa" stroke-opacity=".56"/>
+  <circle cx="64" cy="62" r="47" fill="none" stroke="#2f1722" stroke-opacity=".4" stroke-width="2"/>
+  <g filter="url(#depth)">
+    <path d="M62 47C39 39 36 23 46 16c13 7 19 19 17 31Zm4 0c23-8 26-24 16-31-13 7-19 19-17 31Z" fill="url(#leaf)" stroke="#315539" stroke-width="1.5"/>
+    <path d="M63 47c-6-20-2-34 2-41 12 12 14 26 6 41" fill="url(#goldMetal)" stroke="#9a612e" stroke-width="1.5"/>
+    <path d="M46 52c2-9 9-14 18-14s16 5 18 14l-2 7H48z" fill="url(#goldMetal)" stroke="#80502b" stroke-width="2"/>
+    <ellipse cx="64" cy="52" rx="18" ry="5" fill="#fff0b3" stroke="#94602d" stroke-width="1.5"/>
+    <path d="M43 60c4 7 4 13 6 24 2 13 6 20 15 20s13-7 15-20c2-11 2-17 6-24z" fill="url(#goldMetal)" stroke="#80502b" stroke-width="2"/>
+    <path d="M49 69c7 4 23 4 30 0M51 86c8 4 18 4 26 0" fill="none" stroke="#fff0b3" stroke-width="2" opacity=".8"/>
+    <path d="M53 74c5 3 17 3 22 0m-20 8c5 3 13 3 18 0" fill="none" stroke="#8d5228" stroke-width="1.5"/>
+    <path d="M39 105h50l5 5H34z" fill="url(#goldMetal)" stroke="#80502b" stroke-width="1.5"/>
+    <path d="M43 108h42" stroke="#fff2bd" stroke-width="1.5" opacity=".8"/>
+    <circle cx="64" cy="78" r="3" fill="#a64038" stroke="#f6d582" stroke-width="1"/>
+  </g>
+  <path d="M47 57c4 2 10 3 17 3s13-1 17-3" stroke="#fff5cb" stroke-opacity=".9" stroke-width="1.5"/>
 </svg>
