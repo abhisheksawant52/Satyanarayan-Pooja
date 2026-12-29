@@ -1033,3 +1033,14 @@ footer .site-credit { flex-basis: 100%; margin: 0; color: #ddc9bc; font-size: 11
 @media (prefers-reduced-motion:reduce) {
   .pooja-home-page .hero-initiative { animation:none; background-position:0 50%; filter:none; }
 }
+@media (max-width:520px) {
+  .pooja-home-page .event-countdown { padding:16px 12px 12px; }
+  .pooja-home-page .event-countdown-card { gap:12px; padding:16px 14px; }
+  .pooja-home-page .countdown-copy { min-height:120px; padding-right:58px; }
+  .pooja-home-page .countdown-calendar { width:50px; }
+  .pooja-home-page .countdown-copy .eyebrow { margin-bottom:7px; font-size:10px; letter-spacing:.13em; }
+  .pooja-home-page .countdown-copy h2 { max-width:100%; font-size:clamp(29px,7.4vw,36px); line-height:1.05; }
+  .pooja-home-page .countdown-when { margin:9px 0 5px; font-size:15px; line-height:1.35; }
+  .pooja-home-page .countdown-where { font-size:13px; line-height:1.45; }
+  .pooja-home-page .countdown-note { margin-top:7px; font-size:11px; line-height:1.45; }
+}
