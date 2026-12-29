@@ -43,6 +43,11 @@
 
       <form class="registration-form" id="poojaRegistrationForm">
         <div class="form-heading"><span>FAMILY RSVP</span><span aria-hidden="true">✦</span></div>
+        <ol class="registration-progress" id="registrationProgress" aria-label="Registration progress">
+          <li class="registration-progress-step is-current" data-registration-step="1" aria-current="step"><span class="progress-marker">1</span><span class="progress-label">Family details</span></li>
+          <li class="registration-progress-step" data-registration-step="2"><span class="progress-marker">2</span><span class="progress-label">Payment</span></li>
+          <li class="registration-progress-step" data-registration-step="3"><span class="progress-marker">3</span><span class="progress-label">Confirmation</span></li>
+        </ol>
         <label for="fullName">Full name <b>*</b></label>
         <input id="fullName" name="fullName" autocomplete="name" maxlength="100" placeholder="e.g. Abhishek Sawant" required>
 

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 340" fill="none">
+  <defs>
+    <linearGradient id="front" x1="210" y1="110" x2="410" y2="290" gradientUnits="userSpaceOnUse"><stop stop-color="#fff8e8"/><stop offset="1" stop-color="#d7c5a5"/></linearGradient>
+    <linearGradient id="side" x1="95" y1="72" x2="220" y2="315" gradientUnits="userSpaceOnUse"><stop stop-color="#f5e8ce"/><stop offset="1" stop-color="#bba887"/></linearGradient>
+    <linearGradient id="highlight" x1="210" y1="125" x2="410" y2="156" gradientUnits="userSpaceOnUse"><stop stop-color="#f9d989"/><stop offset="1" stop-color="#d99c4e"/></linearGradient>
+    <linearGradient id="lawn" x1="125" y1="67" x2="368" y2="80" gradientUnits="userSpaceOnUse"><stop stop-color="#8aba83"/><stop offset="1" stop-color="#4d8c69"/></linearGradient>
+    <filter id="shadow" x="24" y="0" width="490" height="344" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="10"/></filter>
+  </defs>
+  <ellipse cx="260" cy="310" rx="206" ry="19" fill="#3b2630" opacity=".16" filter="url(#shadow)"/>
+  <!-- Isometric building mass -->
+  <path d="M94 78 294 25l119 48-202 57L94 78Z" fill="#fff5df" stroke="#997a54" stroke-width="2"/>
+  <path d="m94 78 117 52v178L94 256V78Z" fill="url(#side)" stroke="#80694e" stroke-width="2"/>
+  <path d="m211 130 202-57v177l-202 58V130Z" fill="url(#front)" stroke="#80694e" stroke-width="2"/>
+  <!-- Side face windows -->
+  <g fill="#748f8d" opacity=".72">
+    <path d="m112 98 21 9v20l-21-9V98Zm38 17 21 9v20l-21-9v-20Zm38 17 14 6v20l-14-6v-20Zm-76 21 21 9v20l-21-9v-20Zm38 17 21 9v20l-21-9v-20Zm38 17 14 6v20l-14-6v-20Zm-76 21 21 9v20l-21-9v-20Zm38 17 21 9v20l-21-9v-20Zm38 17 14 6v20l-14-6v-20Z"/>
+  </g>
+  <!-- Front face floors -->
+  <g stroke="#b8a383" stroke-width="1.4" opacity=".8">
+    <path d="m211 151 202-57M211 173l202-57M211 195l202-57M211 217l202-57M211 239l202-57M211 261l202-57M211 283l202-57"/>
+  </g>
+  <g fill="#6e8788" opacity=".77">
+    <path d="m230 135 25-7v11l-25 7v-11Zm47-13 25-7v11l-25 7v-11Zm47-13 25-7v11l-25 7v-11Zm47-13 25-7v11l-25 7v-11Z"/>
+    <path d="m230 179 25-7v11l-25 7v-11Zm47-13 25-7v11l-25 7v-11Zm47-13 25-7v11l-25 7v-11Zm47-13 25-7v11l-25 7v-11Z"/>
+    <path d="m230 223 25-7v11l-25 7v-11Zm47-13 25-7v11l-25 7v-11Zm47-13 25-7v11l-25 7v-11Zm47-13 25-7v11l-25 7v-11Z"/>
+    <path d="m230 267 25-7v11l-25 7v-11Zm47-13 25-7v11l-25 7v-11Zm47-13 25-7v11l-25 7v-11Zm47-13 25-7v11l-25 7v-11Z"/>
+  </g>
+  <!-- Highlighted seventh-floor podium -->
+  <path d="m211 130 202-57v24l-202 57v-24Z" fill="url(#highlight)" stroke="#9e683d" stroke-width="2"/>
+  <path d="m230 127 25-7v11l-25 7v-11Zm47-13 25-7v11l-25 7v-11Zm47-13 25-7v11l-25 7v-11Zm47-13 25-7v11l-25 7v-11Z" fill="#fff5d7"/>
+  <!-- Landscaped podium on the roof -->
+  <path d="m121 70 173-46 99 40-181 51-91-40Z" fill="url(#lawn)" stroke="#476d51" stroke-width="2"/>
+  <path d="m137 68 157-41 76 31-160 46-73-36Z" fill="#91b986" opacity=".9"/>
+  <path d="m154 69 42-11 34 14-43 12-33-15Z" fill="#e5c879"/>
+  <path d="m239 54 38-10 33 13-39 11-32-14Z" fill="#e5c879"/>
+  <g stroke="#6e814f" stroke-width="2" stroke-linecap="round">
+    <path d="m176 49-2-15m-6 13-4-11m12 10 5-10m126 11-1-15m-6 14-4-10m12 8 5-10"/>
+  </g>
+  <g fill="#d88553"><circle cx="171" cy="33" r="5"/><circle cx="309" cy="30" r="5"/></g>
+  <g fill="#fff4d4"><circle cx="168" cy="32" r="1.5"/><circle cx="306" cy="29" r="1.5"/></g>
+  <path d="m112 269 99 43 202-58" stroke="#6c533e" stroke-width="3" stroke-linecap="round" opacity=".4"/>
+</svg>
