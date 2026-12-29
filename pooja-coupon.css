@@ -27,10 +27,14 @@
 .dinner-coupon { position: relative; width: min(100%,590px); opacity: 0; transform: translateY(22px) scale(.975); }
 .dinner-coupon.is-visible { animation: coupon-enter .75s cubic-bezier(.2,.8,.2,1) forwards; }
 .coupon-halo { position: absolute; inset: 8% 2% 18%; border-radius: 50%; background: #f2c87930; filter: blur(55px); pointer-events: none; }
-.coupon-ticket { position: relative; overflow: hidden; border: 1px solid #d8bc8b; border-radius: 18px; color: #34232a; background: linear-gradient(145deg,#fffdf7,#f8edda 65%,#f1dfc1); box-shadow: 0 30px 90px #13090e78, inset 0 0 0 6px #fff8eb; rotate: var(--tilt-axis,0 0 1) var(--tilt-angle,0deg); transform-style: preserve-3d; transition: rotate .42s cubic-bezier(.2,.7,.25,1),box-shadow .35s ease; }
-.coupon-ticket::before,.coupon-ticket::after { position: absolute; z-index: 2; top: 57%; width: 28px; height: 28px; border: 1px solid #d8bc8b; border-radius: 50%; background: #52303a; content: ''; }
-.coupon-ticket::before { left: -15px; }
-.coupon-ticket::after { right: -15px; }
+.coupon-ticket { position: relative; perspective: 1400px; color: #34232a; rotate: var(--tilt-axis,0 0 1) var(--tilt-angle,0deg); transform-style: preserve-3d; transition: rotate .42s cubic-bezier(.2,.7,.25,1); }
+.coupon-flip-inner { display: grid; width: 100%; transform-style: preserve-3d; transition: transform .82s cubic-bezier(.2,.72,.18,1); }
+.coupon-ticket.is-flipped .coupon-flip-inner { transform: rotateY(180deg); }
+.ticket-face { position: relative; grid-area: 1 / 1; min-width: 0; overflow: hidden; border: 1px solid #d8bc8b; border-radius: 18px; color: #34232a; background: linear-gradient(145deg,#fffdf7,#f8edda 65%,#f1dfc1); box-shadow: 0 30px 90px #13090e78,inset 0 0 0 6px #fff8eb; backface-visibility: hidden; transform-style: preserve-3d; }
+.ticket-face::before,.ticket-face::after { position: absolute; z-index: 2; top: 57%; width: 28px; height: 28px; border: 1px solid #d8bc8b; border-radius: 50%; background: #52303a; content: ''; }
+.ticket-face::before { left: -15px; }
+.ticket-face::after { right: -15px; }
+.ticket-back { transform: rotateY(180deg); }
 .ticket-header { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 24px 32px 20px; border-bottom: 1px solid #eadcc5; }
 .ticket-brand { display: flex; align-items: center; gap: 10px; color: #42252f; font-size: 10px; font-weight: 700; letter-spacing: .12em; }
 .ticket-brand small { display: block; margin-top: 4px; color: #937456; font-size: 7px; letter-spacing: .16em; }
@@ -47,6 +51,9 @@
 .ticket-divider { display: flex; align-items: center; gap: 13px; padding: 0 32px; color: #b4874d; }
 .ticket-divider span { height: 1px; flex: 1; background: repeating-linear-gradient(90deg,#d5bd98 0 5px,transparent 5px 9px); }
 .ticket-divider i { font-size: 13px; font-style: normal; }
+.ticket-front-note { display: grid; gap: 8px; margin: 0 30px 22px; padding: 15px; border: 1px solid #e6d4b4; border-radius: 10px; background: #fff9ed; text-align: center; }
+.ticket-front-note span { color: #947448; font-size: 7px; font-weight: 700; letter-spacing: .14em; }
+.ticket-front-note strong { color: #68534d; font-size: 10px; font-weight: 500; line-height: 1.5; }
 .ticket-details { display: grid; grid-template-columns: 1fr 1fr; gap: 17px 22px; padding: 24px 38px 21px; }
 .ticket-detail { min-width: 0; }
 .ticket-detail span,.ticket-code > span { display: block; margin-bottom: 5px; color: #92744f; font-size: 7px; font-weight: 700; letter-spacing: .16em; }
@@ -57,11 +64,12 @@
 .ticket-code small { display: block; margin-top: 7px; color: #86766d; font-size: 9px; }
 .ticket-footer { display: flex; justify-content: space-between; gap: 10px; padding: 12px 28px; color: #8e7455; background: #f0e2c9; font-size: 7px; font-weight: 700; letter-spacing: .13em; }
 .ticket-header,.ticket-hero,.ticket-divider,.ticket-details,.ticket-code,.ticket-footer { transform: translateZ(10px); }
-.coupon-ticket:hover { box-shadow: 0 36px 100px #13090e8c,inset 0 0 0 6px #fff8eb; }
+.coupon-ticket:hover .ticket-face { box-shadow: 0 36px 100px #13090e8c,inset 0 0 0 6px #fff8eb; }
 .coupon-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 9px; margin: 18px 0 0; animation: coupon-enter .45s .2s both; }
 .coupon-action { min-height: 42px; padding: 0 15px; border: 1px solid #dfc899; border-radius: 4px; color: #f8eddf; background: #ffffff12; font: 600 10px var(--sans); text-decoration: none; cursor: pointer; }
 .coupon-action:hover { background: #ffffff22; }
 .coupon-action-primary { border-color: #f0cf8e; color: #3d252d; background: #f0cf8e; }
+.coupon-action-flip { border-color: #f0cf8e8c; color: #ffe6bb; background: #ffffff12; }
 .coupon-action-primary:hover { background: #f7dba5; }
 .coupon-note { min-height: 15px; margin: 10px 0 0; color: #eddecf; font-size: 10px; text-align: center; }
 .coupon-page-footer { position: relative; z-index: 1; display: flex; justify-content: space-between; padding: 17px max(5%,calc((100vw - 980px)/2)); border-top: 1px solid #ffffff1b; color: #d7c6bb; font-size: 9px; }
@@ -72,7 +80,7 @@
 @media (max-width: 520px) {
   .coupon-header { padding: 15px 17px; }
   .coupon-main { min-height: calc(100vh - 100px); padding: 34px 12px 44px; }
-  .coupon-ticket { border-radius: 14px; }
+  .ticket-face { border-radius: 14px; }
   .ticket-header { align-items: flex-start; padding: 18px 18px 15px; }
   .approved-stamp { margin-top: 3px; font-size: 6px; }
   .ticket-hero { padding: 23px 19px 17px; }
@@ -80,6 +88,7 @@
   .ticket-detail strong { font-size: 10px; }
   .ticket-divider { padding: 0 19px; }
   .ticket-code { margin: 0 17px 17px; padding: 15px 10px; }
+  .ticket-front-note { margin: 0 17px 17px; }
   .ticket-footer { flex-direction: column; align-items: center; text-align: center; padding: 11px; font-size: 6px; }
   .coupon-actions { display: grid; grid-template-columns: 1fr 1fr; }
   .coupon-actions .coupon-action-primary { grid-column: 1 / -1; }
@@ -92,8 +101,12 @@
   .coupon-main { display: block; min-height: 0; padding: 0; }
   .dinner-coupon { width: 100%; opacity: 1; transform: none; }
   .coupon-halo { display: none; }
-  .coupon-ticket { box-shadow: none; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .coupon-ticket { perspective: none; rotate: none; }
+  .coupon-flip-inner { display: block; transform: none !important; }
+  .ticket-face { display: none; border-radius: 0; box-shadow: none; backface-visibility: visible; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .ticket-back { display: block; transform: none; }
+  .ticket-header,.ticket-divider,.ticket-details,.ticket-code,.ticket-footer { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  *,*::before,*::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+  *,*::before,*::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }

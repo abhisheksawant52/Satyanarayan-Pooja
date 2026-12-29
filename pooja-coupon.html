@@ -36,9 +36,11 @@
     <article class="dinner-coupon" id="dinnerCoupon" aria-labelledby="couponHeading" hidden>
       <div class="coupon-halo" aria-hidden="true"></div>
       <div class="coupon-ticket">
+        <div class="coupon-flip-inner" id="couponFlipInner">
+        <section class="ticket-face ticket-front" aria-label="Dinner coupon cover">
         <header class="ticket-header">
           <div class="ticket-brand"><span class="ticket-seal" aria-hidden="true">ॐ</span><span>GODREJ NEST<small>CULTURAL TEAM INVITES YOU</small></span></div>
-          <span class="approved-stamp"><span aria-hidden="true">✓</span> PAYMENT APPROVED</span>
+          <span class="approved-stamp"><span aria-hidden="true">✓</span> PAYMENT VERIFIED</span>
         </header>
         <div class="ticket-hero">
           <p class="coupon-eyebrow">HERE IS YOUR DINNER COUPON</p>
@@ -47,6 +49,13 @@
           <p class="ticket-greeting">Welcome, <strong id="couponFullName">Family</strong></p>
         </div>
         <div class="ticket-divider" aria-hidden="true"><span></span><i>✦</i><span></span></div>
+        <div class="ticket-front-note"><span>ONE FAMILY · ONE COUPON</span><strong>Turn your coupon over for its serial number and event details.</strong></div>
+        </section>
+        <section class="ticket-face ticket-back" id="couponBack" aria-label="Dinner coupon serial number and event details" aria-hidden="true" inert>
+        <header class="ticket-header">
+          <div class="ticket-brand"><span class="ticket-seal" aria-hidden="true">ॐ</span><span>GODREJ NEST<small>YOUR FAMILY COUPON DETAILS</small></span></div>
+          <span class="approved-stamp"><span aria-hidden="true">✓</span> PAYMENT VERIFIED</span>
+        </header>
         <section class="ticket-details" aria-label="Dinner coupon details">
           <div class="ticket-detail"><span>EVENT</span><strong>Satyanarayan Pooja</strong></div>
           <div class="ticket-detail"><span>DATE</span><strong>26 January 2027</strong></div>
@@ -61,8 +70,11 @@
           <small>Show this coupon to the Cultural Team at dinner.</small>
         </div>
         <footer class="ticket-footer"><span>ONE FAMILY · ONE COUPON</span><span>WITH DEVOTION &amp; TOGETHERNESS</span></footer>
+        </section>
+        </div>
       </div>
       <div class="coupon-actions" id="couponActions" hidden>
+        <button class="coupon-action coupon-action-flip" id="flipCoupon" type="button" aria-pressed="false">See serial &amp; event details <span aria-hidden="true">↻</span></button>
         <button class="coupon-action coupon-action-primary" id="shareCoupon" type="button">Share coupon <span aria-hidden="true">↗</span></button>
         <button class="coupon-action" id="copyCouponCode" type="button">Copy serial number</button>
         <button class="coupon-action" id="printCoupon" type="button">Print coupon</button>

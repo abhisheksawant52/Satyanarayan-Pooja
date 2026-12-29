@@ -45,8 +45,8 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 .registration-page h1 em { color: var(--gold); }
 
 .hero { position: relative; display: grid; grid-template-columns: minmax(0,1.05fr) minmax(300px,.9fr); align-items: center; gap: clamp(28px,5vw,76px); min-height: 760px; overflow: hidden; padding: 132px max(7%,calc((100vw - 1300px)/2)) 106px; color: #fff8eb; background: radial-gradient(circle at 83% 18%,#f4b95935,transparent 25%),radial-gradient(circle at 12% 8%,#cf5c8226,transparent 34%),linear-gradient(135deg,#7b3948 0%,#682f40 52%,#57283a 100%); }
-.hero::before { position: absolute; z-index: 0; top: 50%; right: 5%; width: min(48vw,620px); aspect-ratio: 1; border-radius: 50%; content: ""; pointer-events: none; background: radial-gradient(circle,#ffd47742 0%,#f0b95a1c 42%,transparent 72%); transform: translateY(-50%); animation: altar-glow 5s ease-in-out infinite alternate; }
-.hero-art { position: relative; z-index: 1; grid-column: 2; grid-row: 1; justify-self: end; display: block; width: min(100%,500px); max-height: 630px; height: auto; object-fit: contain; object-position: center; transform-style: preserve-3d; transform-origin: center 60%; filter: drop-shadow(0 26px 52px #100a18a6); animation: altar-reveal 1.8s ease-out both, pooja-float 8s 1.8s ease-in-out infinite; }
+.hero::before { position: absolute; z-index: 0; top: 50%; right: 5%; width: min(48vw,620px); aspect-ratio: 1; border-radius: 50%; content: ""; pointer-events: none; background: radial-gradient(circle,#ffd47742 0%,#f0b95a1c 42%,transparent 72%); translate: var(--hero-glow-x,0px) var(--hero-glow-y,0px); transition: translate .36s ease; transform: translateY(-50%); animation: altar-glow 5s ease-in-out infinite alternate; }
+.hero-art { position: relative; z-index: 1; grid-column: 2; grid-row: 1; justify-self: end; display: block; width: min(100%,500px); max-height: 630px; height: auto; object-fit: contain; object-position: center; transform-style: preserve-3d; transform-origin: center 60%; translate: var(--art-shift-x,0px) var(--art-shift-y,0px); transition: translate .28s ease; filter: drop-shadow(0 26px 52px #100a18a6); animation: altar-reveal 1.8s ease-out both, pooja-float 8s 1.8s ease-in-out infinite; }
 .hero-content { position: relative; z-index: 2; grid-column: 1; grid-row: 1; width: min(610px,100%); margin-left: 0; padding: 0; }
 .hero-content { animation: content-arrive .85s .12s both; }
 .eyebrow { margin: 0 0 19px; color: #f0c77e; font-size: 11px; font-weight: 700; letter-spacing: .17em; }
@@ -66,7 +66,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 .hero-bottom { position: absolute; z-index: 4; right: 6.2%; bottom: 27px; left: 6.2%; display: flex; align-items: center; gap: 17px; color: #f0dfd1; font-size: 9px; letter-spacing: .17em; }
 .bottom-rule { flex: 1; height: 1px; background: #e3c88a65; }
 .hero-petals { position: absolute; z-index: 3; inset: 0; overflow: hidden; pointer-events: none; }
-.hero-petal { position: absolute; top: -30px; width: 12px; height: 18px; border-radius: 85% 15% 75% 20%; background: linear-gradient(145deg,#ffd888,#c86e35); opacity: 0; animation: petal-drift 12s linear infinite; }
+.hero-petal { position: absolute; top: -30px; width: 12px; height: 18px; border-radius: 85% 15% 75% 20%; background: linear-gradient(145deg,#ffd888,#c86e35); opacity: 0; translate: var(--petal-shift-x,0px) var(--petal-shift-y,0px); transition: translate .3s ease; animation: petal-drift 12s linear infinite; }
 .petal-one { left: 66%; animation-delay: -2s; }
 .petal-two { left: 82%; width: 9px; height: 14px; animation-delay: -7s; animation-duration: 15s; }
 .petal-three { left: 57%; width: 8px; height: 12px; animation-delay: -10s; animation-duration: 14s; }
@@ -92,9 +92,11 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 .detail-card p:last-child { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
 
 .invitation { position: relative; display: grid; grid-template-columns: minmax(0,1.05fr) minmax(300px,.95fr); align-items: center; gap: clamp(28px,5vw,76px); min-height: 610px; overflow: hidden; padding: 70px max(8%,calc((100vw - 1050px)/2)); color: var(--ink); background: linear-gradient(135deg,#fffaf0,#f6e5c4); }
-.invitation::before { position: absolute; z-index: 0; top: 50%; right: 3%; width: min(48vw,560px); aspect-ratio: 1; border-radius: 50%; content: ""; pointer-events: none; background: radial-gradient(circle,#e9ad4b35 0%,#e9ad4b13 46%,transparent 72%); transform: translateY(-50%); animation: altar-glow 6s ease-in-out infinite alternate; }
+.invitation::before { position: absolute; z-index: 0; top: 50%; right: 3%; width: min(48vw,560px); aspect-ratio: 1; border-radius: 50%; content: ""; pointer-events: none; background: radial-gradient(circle,#e9ad4b35 0%,#e9ad4b13 46%,transparent 72%); transform: translateY(-50%); opacity: .35; }
+.invitation.is-lit::before { animation: altar-glow 6s ease-in-out infinite alternate; }
 .invitation > div { position: relative; z-index: 1; max-width: 540px; }
-.invitation-art { position: relative; z-index: 1; justify-self: end; display: block; width: min(100%,480px); max-height: 560px; height: auto; object-fit: contain; transform-style: preserve-3d; transform-origin: center 60%; filter: drop-shadow(0 22px 34px #4a1f2c24); animation: pooja-float 9s ease-in-out infinite; }
+.invitation-art { position: relative; z-index: 1; justify-self: end; display: block; width: min(100%,480px); max-height: 560px; height: auto; object-fit: contain; transform-style: preserve-3d; transform-origin: center 60%; filter: drop-shadow(0 22px 34px #4a1f2c24); transition: filter .8s ease; animation: pooja-float 9s ease-in-out infinite; }
+.invitation.is-lit .invitation-art { filter: drop-shadow(0 30px 42px #9b612959) saturate(1.13) brightness(1.035); }
 .invitation .eyebrow { margin-bottom: 13px; color: #93643a; }
 .invitation h2 { margin: 0; font: 500 clamp(33px,4vw,48px)/1.15 var(--serif); }
 .invitation h2 em { color: var(--wine); }
@@ -423,6 +425,7 @@ footer .site-credit { flex-basis: 100%; margin: 0; color: #ddc9bc; font-size: 11
 .pooja-home-page .invitation h2 { font-size: clamp(42px,5vw,62px); line-height: 1.03; }
 .pooja-home-page .invitation > div > p:last-child { font-size: 14px; }
 .pooja-home-page .invitation-art { filter: drop-shadow(0 26px 34px #5a362122); }
+.pooja-home-page .invitation.is-lit .invitation-art { filter: drop-shadow(0 30px 44px #a35d3255) saturate(1.13) brightness(1.04); }
 .pooja-home-page .contribution h2 { font-size: clamp(44px,5.2vw,66px); line-height: .98; }
 .pooja-home-page .price-card {
   max-width: 620px;
@@ -520,6 +523,7 @@ footer .site-credit { flex-basis: 100%; margin: 0; color: #ddc9bc; font-size: 11
 .community-stats { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px; padding: 12px; background: linear-gradient(135deg,#fbf2e5,#fffdf8); }
 .community-stat { display: grid; min-height: 108px; align-content: center; gap: 7px; padding: 14px 18px; border: 1px solid #efe3d1; border-radius: 13px; background: #fffdf9; }
 .community-stat strong { color: var(--wine); font: 700 34px/1 "Cormorant Garamond",var(--serif); }
+.community-stat strong.is-counting { animation: count-roll .65s ease both; }
 .community-stat span { color: #77666a; font-size: 10px; font-weight: 600; letter-spacing: .025em; }
 .community-list-heading { display: grid; grid-template-columns: 1fr auto; padding: 15px 24px 10px; color: #98724d; font-size: 8px; font-weight: 700; letter-spacing: .16em; }
 .community-list { display: grid; gap: 0; margin: 0; padding: 0 14px 12px; list-style: none; }
@@ -529,6 +533,11 @@ footer .site-credit { flex-basis: 100%; margin: 0; color: #ddc9bc; font-size: 11
 .community-count { padding: 7px 11px; border: 1px solid #e7dccb; border-radius: 999px; color: #675650; background: #fffaf1; font-size: 9px; font-weight: 600; }
 .community-empty { padding: 25px 15px; color: #76666a; font-size: 12px; text-align: center; }
 .community-status { min-height: 14px; margin: 0; padding: 0 25px 17px; color: #88777a; font-size: 9px; text-align: right; }
+@keyframes count-roll {
+  0% { opacity: .5; transform: perspective(280px) rotateX(-30deg) translateY(7px); }
+  60% { opacity: 1; transform: perspective(280px) rotateX(8deg) translateY(-2px); }
+  100% { opacity: 1; transform: perspective(280px) rotateX(0) translateY(0); }
+}
 @media (max-width: 800px) {
   .pooja-home-page .community-board { padding-top: 78px; padding-bottom: 82px; }
 }

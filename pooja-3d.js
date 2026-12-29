@@ -19,4 +19,38 @@ if (finePointer && !reducedMotion) {
       element.style.setProperty('--tilt-angle', '0deg');
     });
   });
+
+  const hero = document.querySelector('.hero');
+  if (hero) {
+    const shrine = hero.querySelector('.hero-art');
+    const petals = [...hero.querySelectorAll('.hero-petal')];
+    hero.addEventListener('pointermove', event => {
+      const bounds = hero.getBoundingClientRect();
+      const x = (event.clientX - bounds.left) / bounds.width * 2 - 1;
+      const y = (event.clientY - bounds.top) / bounds.height * 2 - 1;
+      hero.style.setProperty('--hero-glow-x', `${x * 12}px`);
+      hero.style.setProperty('--hero-glow-y', `${y * 10}px`);
+      if (shrine) {
+        shrine.style.setProperty('--art-shift-x', `${-x * 9}px`);
+        shrine.style.setProperty('--art-shift-y', `${-y * 8}px`);
+      }
+      petals.forEach((petal, index) => {
+        const depth = index + 1;
+        petal.style.setProperty('--petal-shift-x', `${x * depth * 2}px`);
+        petal.style.setProperty('--petal-shift-y', `${y * depth * 1.5}px`);
+      });
+    });
+    hero.addEventListener('pointerleave', () => {
+      hero.style.setProperty('--hero-glow-x', '0px');
+      hero.style.setProperty('--hero-glow-y', '0px');
+      if (shrine) {
+        shrine.style.setProperty('--art-shift-x', '0px');
+        shrine.style.setProperty('--art-shift-y', '0px');
+      }
+      petals.forEach(petal => {
+        petal.style.setProperty('--petal-shift-x', '0px');
+        petal.style.setProperty('--petal-shift-y', '0px');
+      });
+    });
+  }
 }

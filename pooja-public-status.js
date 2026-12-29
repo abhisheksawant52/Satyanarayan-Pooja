@@ -8,20 +8,50 @@ function addStat(id, label, value) {
   const number = document.createElement('strong');
   number.id = id;
   number.textContent = String(value);
+  number.dataset.count = String(value);
   const caption = document.createElement('span');
   caption.textContent = label;
   card.append(number, caption);
   return card;
 }
 
+function animateCount(element, nextValue) {
+  const currentValue = Number(element.dataset.count);
+  element.dataset.count = String(nextValue);
+  if (!Number.isFinite(currentValue)) {
+    element.textContent = String(nextValue);
+    element.classList.add('is-loaded');
+    return;
+  }
+  if (currentValue === nextValue) return;
+
+  const startedAt = performance.now();
+  const duration = 650;
+  element.classList.add('is-counting');
+  function step(now) {
+    const progress = Math.min((now - startedAt) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    element.textContent = String(Math.round(currentValue + (nextValue - currentValue) * eased));
+    if (progress < 1) requestAnimationFrame(step);
+    else element.classList.remove('is-counting');
+  }
+  requestAnimationFrame(step);
+}
+
 function renderCommunity(data) {
   const stats = document.getElementById('communityStats');
-  stats.replaceChildren(
-    addStat('communityFamiliesTotal', 'Families registered', data.totals.families),
-    addStat('communityPeopleTotal', 'People registered', data.totals.people),
-    addStat('communityPaymentsApproved', 'Payments verified', data.totals.paymentsApproved),
-    addStat('communityCouponsSent', 'Dinner coupons sent', data.totals.couponsSent)
-  );
+  const values = [
+    ['communityFamiliesTotal', 'Families registered', data.totals.families],
+    ['communityPeopleTotal', 'People registered', data.totals.people],
+    ['communityPaymentsApproved', 'Payment verified', data.totals.paymentsApproved],
+    ['communityCouponsSent', 'Dinner coupons sent', data.totals.couponsSent]
+  ];
+  if (!stats.dataset.loaded) {
+    stats.replaceChildren(...values.map(([id, label, value]) => addStat(id, label, value)));
+    stats.dataset.loaded = 'true';
+  } else {
+    values.forEach(([id, , value]) => animateCount(document.getElementById(id), value));
+  }
 
   communityList.replaceChildren();
   if (!data.families.length) {

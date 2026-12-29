@@ -16,6 +16,18 @@ if (!reducedMotion && 'IntersectionObserver' in window) {
   });
 }
 
+const invitationSection = document.querySelector('.invitation');
+if (invitationSection && 'IntersectionObserver' in window) {
+  const diyaGlowObserver = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    invitationSection.classList.add('is-lit');
+    diyaGlowObserver.disconnect();
+  }, { threshold: 0.3 });
+  diyaGlowObserver.observe(invitationSection);
+} else if (invitationSection) {
+  invitationSection.classList.add('is-lit');
+}
+
 const poojaMusic = document.getElementById('poojaMusic');
 const MUSIC_START_SECONDS = 27;
 

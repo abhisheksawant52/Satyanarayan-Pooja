@@ -50,6 +50,12 @@ function makeBadge(text, status) {
   return badge;
 }
 
+function paymentStatusLabel(status) {
+  if (status === 'approved') return 'Payment Verified';
+  if (status === 'pending') return 'Awaiting Review';
+  return 'Rejected';
+}
+
 function makeButton(text, className, handler) {
   const button = document.createElement('button');
   button.type = 'button';
@@ -139,7 +145,7 @@ function renderSummary() {
   [
     ['Families', registrations.length],
     ['Awaiting review', pending],
-    ['Approved', approved],
+    ['Payment verified', approved],
     ['Rejected', rejected],
     ['Coupons sent', sent]
   ].forEach(([label, count]) => {
@@ -173,7 +179,7 @@ function renderRows() {
       makeCell(`${registration.familyMemberCount} people`, rupees.format(registration.totalAmountRupees)),
       makeCell(registration.contactWhatsapp ? `+91 ${registration.contactWhatsapp}` : 'No number supplied'),
       makeCell(registration.paymentReference || 'No reference ID', formatPaymentAt(registration.paymentAt)),
-      makeCell(makeBadge(registration.paymentStatus, registration.paymentStatus)),
+      makeCell(makeBadge(paymentStatusLabel(registration.paymentStatus), registration.paymentStatus)),
       makeCell(registration.couponCode ? makeCouponCode(registration.couponCode) : '—'),
       makeCell(
         registration.couponSentAt ? makeBadge('Sent', 'approved') : registration.couponCode ? makeBadge('Not sent', 'pending') : '—',
@@ -314,7 +320,7 @@ async function updateRegistration(id, action) {
     }
     if (!response.ok) throw new Error(result.error || 'Could not update this registration.');
     const successMessage = action === 'approve'
-      ? `Payment approved. Dinner coupon ${result.registration.couponCode} issued.`
+      ? `Payment verified. Dinner coupon ${result.registration.couponCode} issued.`
       : action === 'reject'
         ? 'Payment rejected.'
         : 'Coupon link marked sent.';

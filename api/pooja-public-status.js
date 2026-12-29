@@ -15,9 +15,7 @@ module.exports = async function handler(req, res) {
       totals: {
         families: registrations.length,
         people: registrations.reduce((total, registration) => total + registration.family_member_count, 0),
-        paymentsAwaitingReview: registrations.filter(registration => registration.payment_status === 'pending').length,
         paymentsApproved: registrations.filter(registration => registration.payment_status === 'approved').length,
-        paymentsRejected: registrations.filter(registration => registration.payment_status === 'rejected').length,
         couponsSent: registrations.filter(registration => registration.coupon_sent_at).length
       },
       families: listedFamilies
