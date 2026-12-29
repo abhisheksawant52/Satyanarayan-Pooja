@@ -178,12 +178,24 @@ function makeActions(registration) {
   return cell;
 }
 
+async function readApiResponse(response) {
+  const text = await response.text();
+  try {
+    return text ? JSON.parse(text) : {};
+  } catch {
+    if (response.status === 404) {
+      throw new Error('The admin service is not available on this deployment. Please contact the Cultural Team.');
+    }
+    throw new Error('The admin service returned an unexpected response. Please try again later.');
+  }
+}
+
 async function loadRegistrations() {
   dashboardStatus.classList.remove('is-success');
   dashboardStatus.textContent = 'Loading family registrations…';
   try {
     const response = await fetch('/api/admin/pooja-registrations', { cache: 'no-store' });
-    const result = await response.json();
+    const result = await readApiResponse(response);
     if (response.status === 401) {
       showLogin('Please sign in to continue.');
       return;
@@ -195,7 +207,7 @@ async function loadRegistrations() {
     renderRows();
     dashboardStatus.textContent = '';
   } catch (error) {
-    dashboardStatus.textContent = error.message || 'Could not load registrations.';
+    showLogin(error.message || 'Could not load registrations.');
   }
 }
 
@@ -215,7 +227,7 @@ async function updateRegistration(id, action) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ id, action })
     });
-    const result = await response.json();
+    const result = await readApiResponse(response);
     if (response.status === 401) {
       showLogin('Your admin session expired. Please sign in again.');
       return;
@@ -244,7 +256,7 @@ loginForm.addEventListener('submit', async event => {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ password: document.getElementById('adminPassword').value })
     });
-    const result = await response.json();
+    const result = await readApiResponse(response);
     if (!response.ok) throw new Error(result.error || 'Could not sign in.');
     document.getElementById('adminPassword').value = '';
     await loadRegistrations();
@@ -265,4 +277,5 @@ document.getElementById('logoutAdmin').addEventListener('click', async () => {
   }
 });
 
+showLogin();
 loadRegistrations();

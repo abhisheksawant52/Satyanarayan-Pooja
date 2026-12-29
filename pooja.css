@@ -133,7 +133,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 .registration-intro > p:not(.eyebrow) { max-width: 390px; margin: 20px 0; color: #f2e2d8; font-size: 14px; line-height: 1.8; }
 .registration-note { display: flex; align-items: center; gap: 14px; max-width: 390px; margin-top: 40px; padding-top: 20px; border-top: 1px solid #ffffff2e; }
 .registration-note img { flex: 0 0 auto; }
-.registration-note p { color: #f2e3da; font-size: 12px; line-height: 1.7; }
+.registration-note p { color: #f2e3da; font-size: 13px; line-height: 1.7; }
 .registration-form { padding: 31px; border-radius: 16px; color: var(--ink); background: linear-gradient(145deg,#fffdf8,#fff8eb); box-shadow: 0 22px 56px #321b2426; }
 .form-heading { display: flex; justify-content: space-between; margin-bottom: 26px; padding-bottom: 15px; border-bottom: 1px solid var(--line); color: #765235; font-size: 11px; font-weight: 700; letter-spacing: .15em; }
 .form-heading span:last-child { color: #c99a59; font-size: 15px; }
@@ -143,14 +143,14 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 .registration-form input::placeholder { color: #716267; opacity: 1; }
 .registration-form input[readonly] { color: #66585a; background: #f6f0e5; }
 .registration-form input:focus { outline: 2px solid #d5a86266; border-color: #ba8c4e; }
-.field-hint { margin: 7px 0 0; color: #5e5154; font-size: 12px; line-height: 1.55; }
+.field-hint { margin: 7px 0 0; color: #5e5154; font-size: 13px; line-height: 1.55; }
 .amount-summary { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 5px 12px; margin: 20px 0; padding: 16px; border: 1px solid #ebd7b6; background: #fbf3e5; }
 .amount-summary span { font-size: 12px; font-weight: 700; }
 .amount-summary strong { grid-row: span 2; color: var(--wine); font: 600 26px var(--serif); }
 .amount-summary small { color: #5e5154; font-size: 12px; }
 .payment-proof { margin: 0; padding: 16px; border: 1px solid var(--line); border-radius: 10px; background: linear-gradient(145deg,#fffdf8,#fffaf1); }
 .payment-proof legend { padding: 0 7px; font-size: 12px; font-weight: 700; }
-.payment-proof > p { margin: 1px 0 12px; color: #5e5154; font-size: 12px; line-height: 1.6; }
+.payment-proof > p { margin: 1px 0 12px; color: #5e5154; font-size: 13px; line-height: 1.6; }
 .payment-proof > label { margin-top: 12px; font-size: 12px; }
 .or-divider { display: block; margin: 12px 0; color: #765e50; font-size: 11px; font-weight: 700; text-align: center; }
 .confirmation-check { display: flex; align-items: flex-start; gap: 10px; margin: 17px 0; color: #51454a; font-size: 12px; line-height: 1.6; }
@@ -159,12 +159,12 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 .button-submit:disabled { opacity: .65; cursor: wait; }
 .form-status { min-height: 18px; margin: 12px 0 0; color: #385b3d; font-size: 12px; line-height: 1.6; }
 .form-status.is-error { color: #a33e36; }
-.form-foot { margin: 8px 0 0; color: #5e5154; font-size: 11px; line-height: 1.5; }
+.form-foot { margin: 8px 0 0; color: #5e5154; font-size: 12px; line-height: 1.5; }
 
 footer { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 24px 6.2%; color: #f4e3d6; background: #482831; }
 .footer-brand { font-size: 11px; }
 footer p, footer > a:last-child { margin: 0; color: #e0cfc4; font-size: 11px; text-decoration: none; }
-footer .site-credit { flex-basis: 100%; margin: 0; color: #ddc9bc; font-size: 10px; text-align: center; }
+footer .site-credit { flex-basis: 100%; margin: 0; color: #ddc9bc; font-size: 11px; text-align: center; }
 
 @media (max-width: 800px) {
   .site-header { padding: 17px 5%; }
@@ -188,7 +188,7 @@ footer .site-credit { flex-basis: 100%; margin: 0; color: #ddc9bc; font-size: 10
 @media (max-width: 520px) {
   .brand { gap: 7px; font-size: 10px; }
   .brand img { width: 34px; height: 34px; }
-  .brand small { color: #eee0d5; font-size: 8px; letter-spacing: .12em; }
+  .brand small { color: #eee0d5; font-size: 8.5px; letter-spacing: .11em; }
   .nav-cta { padding: 10px 12px; font-size: 11px; }
   .hero { min-height: 0; padding: 118px 6% 82px; }
   .hero-content { width: 100%; padding: 0; }
