@@ -4,6 +4,11 @@ const loginStatus = document.getElementById('loginStatus');
 const dashboardStatus = document.getElementById('dashboardStatus');
 const registrationRows = document.getElementById('registrationRows');
 const registrationSummary = document.getElementById('registrationSummary');
+const registrationSearch = document.getElementById('registrationSearch');
+const registrationWingFilter = document.getElementById('registrationWingFilter');
+const registrationPaymentFilter = document.getElementById('registrationPaymentFilter');
+const registrationCouponFilter = document.getElementById('registrationCouponFilter');
+const registrationFilterResults = document.getElementById('registrationFilterResults');
 const editRegistrationDialog = document.getElementById('editRegistrationDialog');
 const editRegistrationForm = document.getElementById('editRegistrationForm');
 const editRegistrationStatus = document.getElementById('editRegistrationStatus');
@@ -157,9 +162,46 @@ function renderSummary() {
   });
 }
 
+function populateWingFilter() {
+  const selectedWing = registrationWingFilter.value;
+  const wings = [...new Set(registrations.map(item => String(item.wing || '').trim()).filter(Boolean))]
+    .sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }));
+  registrationWingFilter.replaceChildren(new Option('All wings', ''));
+  wings.forEach(wing => registrationWingFilter.add(new Option(wing, wing)));
+  registrationWingFilter.value = wings.some(wing => wing.toLowerCase() === selectedWing.toLowerCase()) ? selectedWing : '';
+}
+
+function getFilteredRegistrations() {
+  const searchTerm = registrationSearch.value.trim().toLowerCase();
+  const selectedWing = registrationWingFilter.value.toLowerCase();
+  const selectedPaymentStatus = registrationPaymentFilter.value;
+  const selectedCouponStatus = registrationCouponFilter.value;
+
+  return registrations.filter(registration => {
+    const matchesSearch = !searchTerm || [
+      registration.fullName,
+      registration.wing,
+      registration.flatNumber,
+      registration.contactWhatsapp,
+      registration.paymentReference,
+      registration.couponCode
+    ].some(value => String(value || '').toLowerCase().includes(searchTerm));
+    const matchesWing = !selectedWing || String(registration.wing || '').toLowerCase() === selectedWing;
+    const matchesPayment = !selectedPaymentStatus || registration.paymentStatus === selectedPaymentStatus;
+    const hasCoupon = Boolean(registration.couponCode);
+    const isShared = Boolean(registration.couponSentAt);
+    const matchesCoupon = !selectedCouponStatus ||
+      (selectedCouponStatus === 'shared' && isShared) ||
+      (selectedCouponStatus === 'not-shared' && hasCoupon && !isShared) ||
+      (selectedCouponStatus === 'not-issued' && !hasCoupon);
+    return matchesSearch && matchesWing && matchesPayment && matchesCoupon;
+  });
+}
+
 function renderRows() {
   registrationRows.replaceChildren();
   if (registrations.length === 0) {
+    registrationFilterResults.textContent = '';
     const row = document.createElement('tr');
     row.className = 'empty-row-wrap';
     const cell = document.createElement('td');
@@ -171,7 +213,21 @@ function renderRows() {
     return;
   }
 
-  registrations.forEach(registration => {
+  const filteredRegistrations = getFilteredRegistrations();
+  registrationFilterResults.textContent = `Showing ${filteredRegistrations.length} of ${registrations.length} families.`;
+  if (filteredRegistrations.length === 0) {
+    const row = document.createElement('tr');
+    row.className = 'empty-row-wrap';
+    const cell = document.createElement('td');
+    cell.colSpan = 9;
+    cell.className = 'empty-row';
+    cell.textContent = 'No family registrations match these filters.';
+    row.append(cell);
+    registrationRows.append(row);
+    return;
+  }
+
+  filteredRegistrations.forEach(registration => {
     const row = document.createElement('tr');
     row.append(
       makeCell(registration.fullName, `Submitted ${formatPaymentAt(registration.createdAt)}`, 'Family'),
@@ -293,6 +349,7 @@ async function loadRegistrations() {
     registrations = result.registrations;
     showDashboard();
     renderSummary();
+    populateWingFilter();
     renderRows();
     dashboardStatus.textContent = '';
   } catch (error) {
@@ -446,6 +503,18 @@ document.getElementById('logoutAdmin').addEventListener('click', async () => {
   } catch (error) {
     dashboardStatus.textContent = error.message || 'Could not sign out.';
   }
+});
+
+[registrationSearch, registrationWingFilter, registrationPaymentFilter, registrationCouponFilter].forEach(control => {
+  control.addEventListener(control === registrationSearch ? 'input' : 'change', renderRows);
+});
+document.getElementById('clearRegistrationFilters').addEventListener('click', () => {
+  registrationSearch.value = '';
+  registrationWingFilter.value = '';
+  registrationPaymentFilter.value = '';
+  registrationCouponFilter.value = '';
+  renderRows();
+  registrationSearch.focus();
 });
 
 showLogin();

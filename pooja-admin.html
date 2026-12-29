@@ -47,6 +47,32 @@
         </div>
         <div class="summary-row" id="registrationSummary" aria-live="polite"></div>
         <p class="dashboard-status" id="dashboardStatus" role="status" aria-live="polite"></p>
+        <section class="registration-filters" aria-label="Search and filter family registrations">
+          <label class="registration-search" for="registrationSearch">Search families
+            <input id="registrationSearch" type="search" placeholder="Name, wing, flat, WhatsApp or serial">
+          </label>
+          <label for="registrationWingFilter">Wing
+            <select id="registrationWingFilter"><option value="">All wings</option></select>
+          </label>
+          <label for="registrationPaymentFilter">Payment status
+            <select id="registrationPaymentFilter">
+              <option value="">All payment statuses</option>
+              <option value="pending">Awaiting review</option>
+              <option value="approved">Payment verified</option>
+              <option value="rejected">Rejected</option>
+            </select>
+          </label>
+          <label for="registrationCouponFilter">Coupon status
+            <select id="registrationCouponFilter">
+              <option value="">All coupon statuses</option>
+              <option value="shared">Shared</option>
+              <option value="not-shared">Not shared</option>
+              <option value="not-issued">Not issued</option>
+            </select>
+          </label>
+          <button class="button button-outline filter-clear" id="clearRegistrationFilters" type="button">Clear filters</button>
+        </section>
+        <p class="filter-results" id="registrationFilterResults" role="status" aria-live="polite"></p>
         <div class="table-wrap">
           <table>
             <thead>

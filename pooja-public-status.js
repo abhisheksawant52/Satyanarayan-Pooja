@@ -38,6 +38,31 @@ function animateCount(element, nextValue) {
   requestAnimationFrame(step);
 }
 
+function makeCommunityBadge(label, icon, className) {
+  const badge = document.createElement('span');
+  badge.className = `community-badge ${className}`;
+  const mark = document.createElement('span');
+  mark.className = 'community-badge-icon';
+  mark.setAttribute('aria-hidden', 'true');
+  mark.textContent = icon;
+  badge.append(mark, document.createTextNode(label));
+  return badge;
+}
+
+function makeCommunityProgressStep(label, icon, state) {
+  const step = document.createElement('li');
+  step.className = `community-progress-step ${state}`;
+  const marker = document.createElement('span');
+  marker.className = 'community-progress-marker';
+  marker.setAttribute('aria-hidden', 'true');
+  marker.textContent = icon;
+  const text = document.createElement('span');
+  text.className = 'community-progress-label';
+  text.textContent = label;
+  step.append(marker, text);
+  return step;
+}
+
 function renderCommunity(data) {
   const stats = document.getElementById('communityStats');
   const values = [
@@ -72,16 +97,26 @@ function renderCommunity(data) {
     name.textContent = family.fullName;
     const badges = document.createElement('div');
     badges.className = 'community-badges';
-    const paymentBadge = document.createElement('span');
-    paymentBadge.className = `community-badge community-payment-${family.paymentStatus}`;
-    paymentBadge.textContent = family.paymentStatus === 'approved'
-      ? 'Payment verified'
-      : family.paymentStatus === 'rejected' ? 'Payment not verified' : 'Payment under review';
-    const couponBadge = document.createElement('span');
-    couponBadge.className = `community-badge ${family.couponSent ? 'community-coupon-sent' : 'community-coupon-pending'}`;
-    couponBadge.textContent = family.couponSent ? 'Dinner coupon shared' : 'Dinner coupon not shared yet';
+    const paymentBadge = family.paymentStatus === 'approved'
+      ? makeCommunityBadge('Payment verified', '✓', 'community-payment-approved')
+      : family.paymentStatus === 'rejected'
+        ? makeCommunityBadge('Payment not verified', '!', 'community-payment-rejected')
+        : makeCommunityBadge('Payment under review', '◷', 'community-payment-pending');
+    const couponBadge = family.couponSent
+      ? makeCommunityBadge('Dinner coupon shared', '✓', 'community-coupon-sent')
+      : makeCommunityBadge('Dinner coupon not shared yet', '…', 'community-coupon-pending');
     badges.append(paymentBadge, couponBadge);
-    identity.append(name, badges);
+    const paymentComplete = family.paymentStatus === 'approved';
+    const paymentRejected = family.paymentStatus === 'rejected';
+    const progress = document.createElement('ol');
+    progress.className = 'community-progress';
+    progress.setAttribute('aria-label', `Registration progress for ${family.fullName}`);
+    progress.append(
+      makeCommunityProgressStep('Registered', '✓', 'is-complete'),
+      makeCommunityProgressStep('Payment verified', paymentRejected ? '!' : paymentComplete ? '✓' : '2', paymentRejected ? 'is-rejected' : paymentComplete ? 'is-complete' : 'is-current'),
+      makeCommunityProgressStep('Coupon shared', family.couponSent ? '✓' : '3', family.couponSent ? 'is-complete' : paymentComplete ? 'is-current' : 'is-waiting')
+    );
+    identity.append(name, badges, progress);
     const count = document.createElement('span');
     count.className = 'community-count';
     count.textContent = `${family.familyMemberCount} ${family.familyMemberCount === 1 ? 'person' : 'people'}`;
