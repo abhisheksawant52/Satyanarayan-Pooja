@@ -127,8 +127,11 @@ function closeEditRegistration() {
   if (editRegistrationDialog.open) editRegistrationDialog.close();
 }
 
-function buildCouponUrl(registration) {
-  return new URL(`/pooja-coupon.html?token=${encodeURIComponent(registration.couponToken)}`, window.location.origin).href;
+function buildCouponUrl(registration, refreshSharePreview = false) {
+  const couponUrl = new URL('/pooja-coupon.html', window.location.origin);
+  couponUrl.searchParams.set('token', registration.couponToken);
+  if (refreshSharePreview) couponUrl.searchParams.set('share', 'coupon-title-v2');
+  return couponUrl.href;
 }
 
 function buildCouponMessage(registration) {
@@ -138,7 +141,7 @@ function buildCouponMessage(registration) {
     'Your Godrej Nest Satyanarayan Pooja dinner coupon is ready.',
     '',
     '*View your family coupon:*',
-    buildCouponUrl(registration),
+    buildCouponUrl(registration, true),
     '',
     'Please show your coupon when you arrive for dinner on *26 January 2027*.',
     '',
