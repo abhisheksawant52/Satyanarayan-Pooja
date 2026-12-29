@@ -141,3 +141,7 @@
   .ticket-code small { font-size:11px; }
   .ticket-footer { font-size:8px; }
 }
+.coupon-code-lotus { position:absolute; top:9px; right:10px; display:block; width:39px; height:39px; object-fit:contain; mix-blend-mode:screen; filter:drop-shadow(0 2px 3px #69354228); opacity:.88; transform:translateZ(8px); }
+@media (max-width:520px) {
+  .coupon-code-lotus { top:6px; right:6px; width:28px; height:28px; }
+}

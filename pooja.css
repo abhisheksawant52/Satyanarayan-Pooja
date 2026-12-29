@@ -794,3 +794,35 @@ footer .site-credit { flex-basis: 100%; margin: 0; color: #ddc9bc; font-size: 11
 @media (prefers-reduced-motion:reduce) {
   .countdown-calendar,.contribution-prasadam-art { animation:none; }
 }
+.registration-form { position:relative; }
+.registration { position:relative; }
+.registration-thali-art { position:absolute; top:11px; right:50px; z-index:1; display:block; width:66px; height:48px; object-fit:contain; mix-blend-mode:screen; filter:drop-shadow(0 5px 6px #34202a29); transform-origin:50% 74%; animation:registration-thali-hover 6.5s ease-in-out infinite; pointer-events:none; }
+@keyframes registration-thali-hover { 0%,100% { translate:0 0; rotate:-2deg; } 50% { translate:0 -4px; rotate:2deg; } }
+.registration-progress-step { transform-style:preserve-3d; }
+.progress-marker { position:relative; overflow:hidden; }
+.progress-marker::after { position:absolute; top:2px; left:4px; width:42%; height:25%; border-radius:50%; background:linear-gradient(90deg,#fff9,transparent); content:""; transform:rotate(-28deg); pointer-events:none; }
+.registration-progress-step.is-current .progress-marker { animation:step-marker-lift 3.6s ease-in-out infinite; }
+@keyframes step-marker-lift { 0%,100% { translate:0 0; } 50% { translate:0 -3px; } }
+.venue-floor-marker.is-open .venue-pin-icon { animation:venue-pin-lift .55s cubic-bezier(.2,.8,.25,1) both; }
+@keyframes venue-pin-lift { 0% { translate:0 0; } 55% { translate:0 -8px; } 100% { translate:0 -3px; } }
+.marigold-petals { position:absolute; z-index:0; inset:0; overflow:hidden; pointer-events:none; perspective:600px; }
+.marigold-petals span { position:absolute; top:-18px; display:block; width:10px; height:14px; border:1px solid #ffd18a; border-radius:75% 25% 70% 30%; background:radial-gradient(ellipse at 28% 22%,#ffe7a2,#ed9b3d 62%,#bf552f); box-shadow:inset 1px 1px 2px #fff8,0 4px 7px #46263724; opacity:0; animation:marigold-petal-fall 14s linear infinite; }
+.marigold-petals span:nth-child(1) { left:8%; --petal-depth:-18px; animation-delay:-4s; }
+.marigold-petals span:nth-child(2) { left:91%; --petal-depth:20px; animation-delay:-10s; animation-duration:17s; }
+.marigold-petals span:nth-child(3) { left:18%; --petal-depth:30px; animation-delay:-13s; animation-duration:16s; }
+.marigold-petals span:nth-child(4) { left:83%; --petal-depth:-32px; animation-delay:-7s; animation-duration:18s; }
+@keyframes marigold-petal-fall { 0% { opacity:0; transform:translate3d(0,-12px,var(--petal-depth,0)) rotateX(0) rotateZ(0); } 12% { opacity:.72; } 50% { transform:translate3d(16px,250px,var(--petal-depth,0)) rotateX(150deg) rotateZ(170deg); } 88% { opacity:.58; } 100% { opacity:0; transform:translate3d(-12px,520px,var(--petal-depth,0)) rotateX(320deg) rotateZ(350deg); } }
+.registration > :not(.marigold-petals),.event-details > :not(.marigold-petals) { position:relative; z-index:1; }
+@media (max-width:800px) {
+  .registration-thali-art { right:42px; width:58px; height:42px; }
+  .marigold-petals span { width:8px; height:11px; }
+  .marigold-petals span:nth-child(3),.marigold-petals span:nth-child(4) { display:none; }
+}
+@media (max-width:520px) {
+  .registration-thali-art { top:7px; right:39px; width:48px; height:36px; }
+  .registration-progress-step.is-current .progress-marker { animation:none; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .registration-thali-art,.registration-progress-step.is-current .progress-marker,.marigold-petals span { animation:none; }
+  .marigold-petals span:nth-child(1),.marigold-petals span:nth-child(2) { opacity:.34; }
+}
