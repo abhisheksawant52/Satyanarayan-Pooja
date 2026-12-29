@@ -70,7 +70,18 @@ function renderCommunity(data) {
     identity.className = 'community-identity';
     const name = document.createElement('strong');
     name.textContent = family.fullName;
-    identity.append(name);
+    const badges = document.createElement('div');
+    badges.className = 'community-badges';
+    const paymentBadge = document.createElement('span');
+    paymentBadge.className = `community-badge community-payment-${family.paymentStatus}`;
+    paymentBadge.textContent = family.paymentStatus === 'approved'
+      ? 'Payment verified'
+      : family.paymentStatus === 'rejected' ? 'Payment not verified' : 'Payment under review';
+    const couponBadge = document.createElement('span');
+    couponBadge.className = `community-badge ${family.couponSent ? 'community-coupon-sent' : 'community-coupon-pending'}`;
+    couponBadge.textContent = family.couponSent ? 'Dinner coupon shared' : 'Dinner coupon not shared yet';
+    badges.append(paymentBadge, couponBadge);
+    identity.append(name, badges);
     const count = document.createElement('span');
     count.className = 'community-count';
     count.textContent = `${family.familyMemberCount} ${family.familyMemberCount === 1 ? 'person' : 'people'}`;

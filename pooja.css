@@ -529,7 +529,13 @@ footer .site-credit { flex-basis: 100%; margin: 0; color: #ddc9bc; font-size: 11
 .community-list { display: grid; gap: 0; margin: 0; padding: 0 14px 12px; list-style: none; }
 .community-row { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 13px; padding: 15px 12px; border-top: 1px solid #f0e6d8; }
 .community-identity { display: grid; gap: 4px; min-width: 0; }
-.community-identity strong { overflow: hidden; color: #392630; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.community-identity strong { color: #392630; font-size: 12px; line-height: 1.4; overflow-wrap: anywhere; }
+.community-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+.community-badge { display: inline-flex; align-items: center; min-height: 25px; padding: 4px 9px; border: 1px solid transparent; border-radius: 999px; font-size: 10px; font-weight: 700; line-height: 1.25; }
+.community-payment-approved,.community-coupon-sent { border-color: #b7d5b8; color: #245b35; background: #e7f4e7; }
+.community-payment-pending { border-color: #ead4a7; color: #775514; background: #fff5dd; }
+.community-payment-rejected { border-color: #e5c5be; color: #8d3732; background: #faece9; }
+.community-coupon-pending { border-color: #e7dccb; color: #6e5c53; background: #f8f3eb; }
 .community-count { padding: 7px 11px; border: 1px solid #e7dccb; border-radius: 999px; color: #675650; background: #fffaf1; font-size: 9px; font-weight: 600; }
 .community-empty { padding: 25px 15px; color: #76666a; font-size: 12px; text-align: center; }
 .community-status { min-height: 14px; margin: 0; padding: 0 25px 17px; color: #88777a; font-size: 9px; text-align: right; }

@@ -7,7 +7,9 @@ module.exports = async function handler(req, res) {
     const registrations = await getPoojaPublicStatusRows();
     const listedFamilies = registrations.map(registration => ({
         fullName: registration.family_name,
-        familyMemberCount: registration.family_member_count
+        familyMemberCount: registration.family_member_count,
+        paymentStatus: registration.payment_status,
+        couponSent: Boolean(registration.coupon_sent_at)
     }));
 
     res.setHeader('Cache-Control', 'no-store, private');

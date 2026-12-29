@@ -128,3 +128,44 @@ footer .site-credit { flex-basis: 100%; color: #bba99e; text-align: center; }
   tbody td { grid-template-columns: 78px minmax(0, 1fr); gap: 8px; padding: 10px; }
   .row-actions .button { flex: 1 1 auto; }
 }
+
+/* Keep registration details readable on standard laptop and desktop screens. */
+.summary-pill { font-size: 12px; padding: 9px 12px; }
+.dashboard-status { font-size: 12px; line-height: 1.5; }
+th { padding: 13px 10px; font-size: 10px; letter-spacing: .07em; }
+td { padding: 15px 10px; font-size: 12px; line-height: 1.45; }
+td strong { font-size: 13px; line-height: 1.35; }
+.cell-detail { font-size: 11px; line-height: 1.5; }
+.status-badge { padding: 6px 9px; font-size: 10px; }
+.row-actions { min-width: 0; gap: 7px; }
+.row-actions .button { min-height: 38px; padding: 0 10px; font-size: 10px; }
+
+@media (max-width: 1450px) {
+  .table-wrap { overflow: visible; margin: 18px 0 0; }
+  table { display: block; width: 100%; min-width: 0; }
+  thead { display: none; }
+  tbody { display: grid; gap: 14px; }
+  tbody tr { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: #fff; box-shadow: 0 5px 18px #321b2409; }
+  tbody td { display: grid; grid-template-columns: minmax(100px,34%) minmax(0,1fr); align-items: start; gap: 12px; min-width: 0; padding: 13px 14px; border-bottom: 1px solid #f0e9df; font-size: 13px; overflow-wrap: anywhere; }
+  tbody td::before { content: attr(data-label); color: #806344; font-size: 10px; font-weight: 700; letter-spacing: .04em; line-height: 1.5; text-transform: uppercase; }
+  tbody td strong { font-size: 13px; }
+  tbody td .cell-detail { margin-top: 4px; font-size: 11px; }
+  tbody td[data-label="Actions"] { display: block; grid-column: 1 / -1; padding: 14px; background: #fcf8f0; }
+  tbody td[data-label="Actions"]::before { display: block; margin-bottom: 9px; }
+  .row-actions { gap: 8px; }
+  .row-actions .button { min-height: 42px; padding: 0 12px; font-size: 11px; }
+  .empty-row-wrap { display: block; }
+  .empty-row { display: block; grid-column: 1 / -1; padding: 18px; border: 0; text-align: center; }
+  .empty-row::before { display: none; }
+}
+
+@media (max-width: 700px) {
+  tbody tr { grid-template-columns: minmax(0,1fr); }
+  tbody td { grid-template-columns: minmax(92px,30%) minmax(0,1fr); padding: 12px; }
+  tbody td[data-label="Actions"] { grid-column: auto; }
+  .row-actions .button { flex: 1 1 135px; }
+}
+
+@media (max-width: 420px) {
+  tbody td { grid-template-columns: 82px minmax(0,1fr); gap: 9px; padding: 11px 10px; }
+}

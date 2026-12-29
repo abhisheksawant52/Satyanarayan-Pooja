@@ -14,7 +14,6 @@
   <link rel="stylesheet" href="site-ui-guard.css">
 </head>
 <body class="coupon-page">
-  <div class="coupon-sky" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
   <header class="coupon-header">
     <a href="/" class="coupon-brand"><span class="brand-seal" aria-hidden="true">ॐ</span><span>GODREJ NEST<small>SATYANARAYAN POOJA · 2027</small></span></a>
     <a href="/" class="coupon-home-link">Event details <span aria-hidden="true">↗</span></a>
@@ -35,52 +34,35 @@
     </section>
 
     <article class="dinner-coupon" id="dinnerCoupon" aria-labelledby="couponHeading" hidden>
-      <div class="coupon-halo" aria-hidden="true"></div>
       <div class="coupon-ticket">
-        <div class="coupon-flip-inner" id="couponFlipInner">
-        <section class="ticket-face ticket-front" aria-label="Dinner coupon cover">
         <header class="ticket-header">
           <div class="ticket-brand"><span class="ticket-seal" aria-hidden="true">ॐ</span><span>GODREJ NEST<small>CULTURAL TEAM INVITES YOU</small></span></div>
           <span class="approved-stamp"><span aria-hidden="true">✓</span> PAYMENT VERIFIED</span>
         </header>
-        <div class="ticket-hero">
-          <h1 id="couponHeading">HERE IS YOUR<br><em>DINNER COUPON</em></h1>
-          <p class="ticket-welcome">A warm meal, shared together with our Godrej Nest community.</p>
+        <section class="ticket-body">
+          <p class="coupon-eyebrow">SATYANARAYAN POOJA · 26 JANUARY 2027</p>
+          <h1 id="couponHeading">Your dinner coupon</h1>
           <p class="ticket-greeting">Welcome, <strong id="couponFullName">Family</strong></p>
-        </div>
-        <div class="ticket-divider" aria-hidden="true"><span></span><i>✦</i><span></span></div>
-        <div class="ticket-front-note"><span>ONE FAMILY · ONE COUPON</span><strong>Turn your coupon over for its serial number and event details.</strong></div>
+          <div class="ticket-details" aria-label="Dinner coupon details">
+            <div class="ticket-detail"><span>EVENT</span><strong>Satyanarayan Pooja</strong></div>
+            <div class="ticket-detail"><span>DATE</span><strong>26 January 2027</strong></div>
+            <div class="ticket-detail"><span>FAMILY</span><strong id="couponFamilyInfo">4 people · A Wing · Flat 1101</strong></div>
+            <div class="ticket-detail"><span>DINNER LOCATION</span><strong>Between A and B Wing</strong></div>
+            <div class="ticket-detail"><span>POOJA VENUE</span><strong>7th Floor Podium Lawn</strong></div>
+            <div class="ticket-detail"><span>EVENT TIME</span><strong>To be announced</strong></div>
+          </div>
+          <div class="ticket-code">
+            <span>DINNER COUPON SERIAL NUMBER</span>
+            <strong id="couponCode">GN-2027-000000</strong>
+            <small>Please show this coupon to the Cultural Team at dinner.</small>
+          </div>
         </section>
-        <section class="ticket-face ticket-back" id="couponBack" aria-label="Dinner coupon serial number and event details" aria-hidden="true" inert>
-        <header class="ticket-header">
-          <div class="ticket-brand"><span class="ticket-seal" aria-hidden="true">ॐ</span><span>GODREJ NEST<small>YOUR FAMILY COUPON DETAILS</small></span></div>
-          <span class="approved-stamp"><span aria-hidden="true">✓</span> PAYMENT VERIFIED</span>
-        </header>
-        <section class="ticket-details" aria-label="Dinner coupon details">
-          <div class="ticket-detail"><span>EVENT</span><strong>Satyanarayan Pooja</strong></div>
-          <div class="ticket-detail"><span>DATE</span><strong>26 January 2027</strong></div>
-          <div class="ticket-detail"><span>FAMILY</span><strong id="couponFamilyInfo">4 people · A Wing · Flat 1101</strong></div>
-          <div class="ticket-detail"><span>DINNER LOCATION</span><strong>Between A and B Wing</strong></div>
-          <div class="ticket-detail"><span>POOJA VENUE</span><strong>7th Floor Podium Lawn</strong></div>
-          <div class="ticket-detail"><span>EVENT TIME</span><strong>To be announced</strong></div>
-        </section>
-        <div class="ticket-code">
-          <span>YOUR DINNER COUPON SERIAL NUMBER</span>
-          <strong id="couponCode">────────</strong>
-          <small>Show this coupon to the Cultural Team at dinner.</small>
-        </div>
         <footer class="ticket-footer"><span>ONE FAMILY · ONE COUPON</span><span>WITH DEVOTION &amp; TOGETHERNESS</span></footer>
-        </section>
-        </div>
-      </div>
-      <div class="coupon-actions" id="couponActions" hidden>
-        <button class="coupon-action coupon-action-flip" id="flipCoupon" type="button" aria-pressed="false">See serial &amp; event details <span aria-hidden="true">↻</span></button>
       </div>
     </article>
   </main>
 
   <footer class="coupon-page-footer"><span>Godrej Nest Cultural Team</span><a href="/">Satyanarayan Pooja · 2027</a></footer>
-  <script src="pooja-3d.js"></script>
   <script src="pooja-coupon.js"></script>
   <script src="site-ui-guard.js"></script>
 </body>
