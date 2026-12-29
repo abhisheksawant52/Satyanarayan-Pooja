@@ -133,10 +133,18 @@ function buildCouponUrl(registration) {
 
 function buildCouponMessage(registration) {
   return [
+    '*Your Dinner Coupon \u00b7 Godrej Nest Pooja 2027*',
+    '',
     `Namaste ${registration.fullName},`,
+    '',
     'Your Godrej Nest Satyanarayan Pooja dinner coupon is ready.',
-    `View your family coupon: ${buildCouponUrl(registration)}`,
-    'Please show the coupon when you arrive for dinner on 26 January 2027.'
+    '',
+    '*View your family coupon:*',
+    buildCouponUrl(registration),
+    '',
+    'Please show your coupon when you arrive for dinner on *26 January 2027*.',
+    '',
+    '— Godrej Nest Cultural Team'
   ].join('\n');
 }
 
