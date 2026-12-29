@@ -1,4 +1,5 @@
 const crypto = require('node:crypto');
+const { formatPoojaCouponSerial } = require('../../lib/pooja-coupon');
 const {
   getPoojaRegistrations,
   getPoojaRegistration,
@@ -22,15 +23,11 @@ function toClientRegistration(row) {
     paymentAt: row.payment_at,
     paymentStatus: row.payment_status,
     approvedAt: row.approved_at,
-    couponCode: row.coupon_code,
+    couponCode: row.coupon_code ? formatPoojaCouponSerial(row.id) : null,
     couponToken: row.coupon_token,
     couponSentAt: row.coupon_sent_at,
     createdAt: row.created_at
   };
-}
-
-function couponCode() {
-  return crypto.randomBytes(8).toString('hex').toUpperCase();
 }
 
 function isValidPaymentDateTime(value) {
@@ -115,7 +112,7 @@ module.exports = async function handler(req, res) {
       updated = await reviewPendingPoojaRegistration(id, {
         payment_status: 'approved',
         approved_at: new Date().toISOString(),
-        coupon_code: couponCode(),
+        coupon_code: formatPoojaCouponSerial(id),
         coupon_token: crypto.randomBytes(32).toString('hex')
       });
     } else if (action === 'reject') {

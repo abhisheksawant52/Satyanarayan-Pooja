@@ -47,6 +47,11 @@ where payment_status = 'approved'
   and coupon_code is not null
   and coupon_token is null;
 
+-- Replace long random display codes with a readable family serial number.
+update public.godrej_nest_pooja_2027_registrations
+set coupon_code = 'GN-2027-' || lpad(id::text, 6, '0')
+where coupon_code is not null;
+
 create index if not exists godrej_nest_pooja_2027_created_at_idx
   on public.godrej_nest_pooja_2027_registrations (created_at desc, id desc);
 create unique index if not exists godrej_nest_pooja_2027_coupon_code_idx

@@ -47,7 +47,7 @@ async function loadCoupon() {
 document.getElementById('shareCoupon').addEventListener('click', async () => {
   const shareData = {
     title: 'Godrej Nest Satyanarayan Pooja dinner coupon',
-    text: `Dinner coupon for ${document.getElementById('couponFullName').textContent}`,
+    text: `Here is your dinner coupon for ${document.getElementById('couponFullName').textContent}. Dinner shared with our Godrej Nest community. Serial number: ${couponCode}`,
     url: couponLink
   };
   try {
@@ -66,9 +66,9 @@ document.getElementById('shareCoupon').addEventListener('click', async () => {
 document.getElementById('copyCouponCode').addEventListener('click', async () => {
   try {
     await navigator.clipboard.writeText(couponCode);
-    couponActionStatus.textContent = 'Coupon code copied.';
+    couponActionStatus.textContent = 'Coupon serial number copied.';
   } catch {
-    couponActionStatus.textContent = 'Could not copy the code. Select it on the coupon to copy.';
+    couponActionStatus.textContent = 'Could not copy the serial number. Select it on the coupon to copy.';
   }
 });
 

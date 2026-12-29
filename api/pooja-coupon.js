@@ -1,4 +1,5 @@
 const { getPoojaCoupon } = require('../lib/supabase');
+const { formatPoojaCouponSerial } = require('../lib/pooja-coupon');
 
 module.exports = async function handler(req, res) {
   if (req.method !== 'GET') return res.status(405).json({ error: 'Method not allowed.' });
@@ -18,7 +19,7 @@ module.exports = async function handler(req, res) {
         wing: coupon.wing,
         flatNumber: coupon.flat_number,
         familyMemberCount: coupon.family_member_count,
-        couponCode: coupon.coupon_code
+        couponCode: formatPoojaCouponSerial(coupon.id)
       }
     });
   } catch (error) {

@@ -489,3 +489,26 @@ footer .site-credit { flex-basis: 100%; margin: 0; color: #ddc9bc; font-size: 11
 @media (prefers-reduced-motion: reduce) {
   .pooja-home-page .hero-brand-title { animation: none; }
 }
+
+/* Pointer-led 3D depth, enabled only for a precise pointer by pooja-3d.js. */
+.hero-art,
+.invitation-art,
+.detail-card,
+.price-card,
+.registration-form,
+.coupon-ticket {
+  rotate: var(--tilt-axis,0 0 1) var(--tilt-angle,0deg);
+  transition: rotate .42s cubic-bezier(.2,.7,.25,1);
+  transform-style: preserve-3d;
+}
+.hero-art,.invitation-art { will-change: rotate; }
+.detail-card,.price-card,.registration-form { will-change: rotate; }
+.detail-card > * { transform: translateZ(10px); }
+.price-card div:not(.price-divider) { transition: transform .3s ease,filter .3s ease; }
+.price-card:hover div:first-child { transform: translateZ(12px) rotateY(-2deg); }
+.price-card:hover div:last-child { transform: translateZ(12px) rotateY(2deg); }
+.registration-form { transition: rotate .42s cubic-bezier(.2,.7,.25,1),box-shadow .3s ease; }
+.registration-form:hover { box-shadow: 0 32px 78px #321b2438; }
+.button:active { transform: perspective(700px) translateY(1px) scale(.985); }
+.detail-card:hover .detail-number { transform: translateZ(22px) scale(1.08); }
+.detail-number { transition: transform .3s ease; }

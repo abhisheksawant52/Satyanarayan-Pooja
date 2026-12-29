@@ -122,8 +122,10 @@ function buildCouponUrl(registration) {
 function buildCouponMessage(registration) {
   return [
     `Namaste ${registration.fullName},`,
-    'Your Godrej Nest Satyanarayan Pooja dinner coupon is ready.',
-    `View your family coupon: ${buildCouponUrl(registration)}`,
+    'Here is your dinner coupon for the Godrej Nest Satyanarayan Pooja.',
+    'Dinner is a lovely chance to share a meal with our community.',
+    `Serial number: ${registration.couponCode}`,
+    `View your dinner coupon: ${buildCouponUrl(registration)}`,
     'Please show the coupon when you arrive for dinner on 26 January 2027.'
   ].join('\n');
 }
@@ -312,7 +314,7 @@ async function updateRegistration(id, action) {
     }
     if (!response.ok) throw new Error(result.error || 'Could not update this registration.');
     const successMessage = action === 'approve'
-      ? `Payment approved. Unique coupon ${result.registration.couponCode} issued.`
+      ? `Payment approved. Dinner coupon ${result.registration.couponCode} issued.`
       : action === 'reject'
         ? 'Payment rejected.'
         : 'Coupon link marked sent.';
