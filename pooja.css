@@ -266,3 +266,226 @@ footer .site-credit { flex-basis: 100%; margin: 0; color: #ddc9bc; font-size: 11
   80% { opacity: .62; }
   100% { opacity: 0; transform: translate3d(110px,760px,0) rotate(440deg); }
 }
+
+/* Homepage visual polish */
+.pooja-home-page {
+  --home-ink: #321b24;
+  --home-plum: #512333;
+  --home-wine: #743449;
+  --home-gold: #e9bb69;
+  --home-paper: #fffaf2;
+  color: var(--home-ink);
+  background: var(--home-paper);
+}
+.pooja-home-page .site-header {
+  max-width: none;
+  padding: 20px max(6.2%,calc((100vw - 1300px)/2));
+  border-bottom-color: #fff8eb29;
+  background: linear-gradient(180deg,#29131bc9,#3517232b);
+  box-shadow: 0 8px 30px #20101812;
+}
+.pooja-home-page .brand { letter-spacing: .16em; }
+.pooja-home-page .brand img { filter: drop-shadow(0 3px 8px #f6c66b52); }
+.pooja-home-page .site-header nav { gap: clamp(8px,1.5vw,22px); }
+.pooja-home-page .site-header nav a:not(.nav-cta) { color: #fbf2e8; }
+.pooja-home-page .nav-cta {
+  padding: 12px 19px;
+  border: 1px solid #ffe8b66b;
+  color: #39202a;
+  background: linear-gradient(135deg,#ffe9b2,#e8b456);
+  box-shadow: 0 8px 24px #160c1838,inset 0 1px #fff9df;
+}
+.pooja-home-page .hero {
+  min-height: min(820px,100svh);
+  background:
+    radial-gradient(ellipse at 73% 16%,#d4776929 0%,transparent 33%),
+    radial-gradient(ellipse at 88% 83%,#e6ad5140 0%,transparent 31%),
+    radial-gradient(ellipse at 8% 100%,#351827a8 0%,transparent 53%),
+    linear-gradient(118deg,#7a3c4a 0%,#672f42 48%,#492236 100%);
+  isolation: isolate;
+}
+.pooja-home-page .hero::after {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  opacity: .22;
+  background-image: radial-gradient(#ffe7bd 0.55px,transparent 0.55px);
+  background-size: 8px 8px;
+  mask-image: linear-gradient(110deg,#000,transparent 72%);
+}
+.pooja-home-page .hero::before { z-index: 0; }
+.pooja-home-page .hero-content { max-width: 590px; }
+.pooja-home-page .hero-brand-title {
+  color: #ffe5ae;
+  font-size: clamp(22px,2.2vw,30px);
+  letter-spacing: .2em;
+  text-shadow: 0 2px 18px #f3c87870;
+  animation: home-brand-glow 4.5s ease-in-out infinite alternate;
+}
+.pooja-home-page .hero-initiative {
+  max-width: 410px;
+  color: #f7e6cf;
+  font-size: clamp(15px,1.35vw,18px);
+  font-weight: 500;
+  text-shadow: none;
+  animation: none;
+}
+.pooja-home-page .hero h1 {
+  margin-top: 14px;
+  color: #fff5dc;
+  font-family: "Cormorant Garamond",var(--serif);
+  font-size: clamp(76px,9.2vw,126px);
+  font-weight: 600;
+  line-height: .77;
+  letter-spacing: -.055em;
+  text-shadow: 0 5px 30px #28121e55;
+}
+.pooja-home-page .hero h1 em {
+  color: #f0c572;
+  font-weight: 600;
+  text-shadow: 0 2px 24px #f1c36e37;
+}
+.pooja-home-page .hero-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 29px;
+  padding: 10px 15px;
+  border: 1px solid #f3d9ae42;
+  border-radius: 999px;
+  color: #fff0d9;
+  background: #fff6e90d;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .11em;
+}
+.pooja-home-page .hero-date span { padding: 0; color: #f5cc7d; }
+.pooja-home-page .hero-description {
+  max-width: 435px;
+  color: #f1e3dc;
+  font-size: 15px;
+  line-height: 1.85;
+}
+.pooja-home-page .hero .button-gold {
+  min-height: 56px;
+  padding: 0 22px;
+  border: 1px solid #fff0bf70;
+  border-radius: 999px;
+  color: #3e2430;
+  background: linear-gradient(135deg,#ffebba,#e9b85f);
+  box-shadow: 0 10px 30px #170d183d,inset 0 1px #fff9e8;
+}
+.pooja-home-page .hero-art {
+  width: min(100%,530px);
+  filter: drop-shadow(0 32px 48px #160d19a1) saturate(1.06);
+}
+.pooja-home-page .hero-bottom { color: #f7e8d5; }
+.pooja-home-page .section-wrap { max-width: 1240px; padding-top: 112px; padding-bottom: 112px; }
+.pooja-home-page .section-heading { margin-bottom: 50px; }
+.pooja-home-page .eyebrow-dark { color: #99613c; }
+.pooja-home-page .section-heading h2,
+.pooja-home-page .contribution h2,
+.pooja-home-page .invitation h2 {
+  font-family: "Cormorant Garamond",var(--serif);
+  font-weight: 600;
+  letter-spacing: -.025em;
+}
+.pooja-home-page .section-heading h2 { font-size: clamp(42px,5vw,64px); }
+.pooja-home-page .detail-grid { gap: 20px; }
+.pooja-home-page .detail-card {
+  min-height: 205px;
+  padding: 31px 29px;
+  border-radius: 18px;
+  box-shadow: 0 14px 38px #4922320b;
+  transition: opacity .7s ease,transform .3s cubic-bezier(.2,.75,.25,1),box-shadow .3s ease,border-color .3s ease;
+}
+.pooja-home-page .detail-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 22px 48px #49223218;
+}
+.pooja-home-page .detail-card h3 {
+  max-width: 270px;
+  font-family: "Cormorant Garamond",var(--serif);
+  font-size: 25px;
+  line-height: 1.2;
+}
+.pooja-home-page .detail-number { color: #9c6943; font-size: 18px; }
+.pooja-home-page .invitation {
+  min-height: 640px;
+  background:
+    radial-gradient(ellipse at 77% 48%,#fff7e2 0%,transparent 32%),
+    linear-gradient(120deg,#fbf0dc,#f2dfbb);
+}
+.pooja-home-page .invitation > div { max-width: 580px; }
+.pooja-home-page .invitation h2 { font-size: clamp(42px,5vw,62px); line-height: 1.03; }
+.pooja-home-page .invitation > div > p:last-child { font-size: 14px; }
+.pooja-home-page .invitation-art { filter: drop-shadow(0 26px 34px #5a362122); }
+.pooja-home-page .contribution h2 { font-size: clamp(44px,5.2vw,66px); line-height: .98; }
+.pooja-home-page .price-card {
+  max-width: 620px;
+  padding: 14px;
+  border-color: #ead9c0;
+  border-radius: 18px;
+  box-shadow: 0 18px 48px #4922320d;
+}
+.pooja-home-page .price-card div:not(.price-divider) { padding: 17px; }
+.pooja-home-page .price-card strong {
+  color: var(--home-wine);
+  font-family: "Cormorant Garamond",var(--serif);
+  font-size: 34px;
+  font-weight: 700;
+}
+.pooja-home-page .contribution-cta {
+  min-height: 54px;
+  border-radius: 999px;
+  color: #fff9f0;
+  background: linear-gradient(135deg,#844153,#5b293b);
+  box-shadow: 0 10px 24px #49223224;
+}
+.pooja-home-page footer {
+  position: relative;
+  flex-wrap: wrap;
+  padding: 28px max(6.2%,calc((100vw - 1300px)/2));
+  border-top: 1px solid #ffffff13;
+  background: linear-gradient(115deg,#482831,#351e29);
+}
+.pooja-home-page footer > a:last-of-type { transition: color .2s ease,transform .2s ease; }
+.pooja-home-page footer > a:last-of-type:hover { color: #ffe0a2; transform: translateY(-2px); }
+.pooja-home-page .site-credit { margin-top: 5px; }
+
+@keyframes home-brand-glow {
+  from { text-shadow: 0 2px 14px #f3c8784a; }
+  to { text-shadow: 0 2px 23px #f3c87882; }
+}
+
+@media (max-width: 800px) {
+  .pooja-home-page .hero { min-height: 0; }
+  .pooja-home-page .hero h1 { font-size: clamp(76px,16vw,112px); }
+  .pooja-home-page .hero-art { width: min(78vw,380px); }
+  .pooja-home-page .section-wrap { padding-top: 82px; padding-bottom: 82px; }
+  .pooja-home-page .detail-card { min-height: 155px; }
+  .pooja-home-page .invitation { min-height: 0; }
+}
+@media (max-width: 520px) {
+  .pooja-home-page .site-header { padding: 15px 5%; }
+  .pooja-home-page .site-header nav { gap: 8px; }
+  .pooja-home-page .hero { padding-top: 118px; }
+  .pooja-home-page .hero h1 { margin-top: 12px; font-size: clamp(70px,19vw,94px); }
+  .pooja-home-page .hero-brand-title { font-size: 21px; }
+  .pooja-home-page .hero-initiative { font-size: 14px; }
+  .pooja-home-page .hero-date { margin-top: 22px; font-size: 10px; }
+  .pooja-home-page .hero-description { font-size: 13px; }
+  .pooja-home-page .section-wrap { padding-top: 68px; padding-bottom: 68px; }
+  .pooja-home-page .section-heading { margin-bottom: 28px; }
+  .pooja-home-page .section-heading h2,
+  .pooja-home-page .contribution h2,
+  .pooja-home-page .invitation h2 { font-size: clamp(39px,11vw,52px); }
+  .pooja-home-page .detail-card { min-height: 145px; padding: 24px 22px; }
+  .pooja-home-page .detail-card h3 { font-size: 23px; }
+  .pooja-home-page footer { gap: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pooja-home-page .hero-brand-title { animation: none; }
+}
