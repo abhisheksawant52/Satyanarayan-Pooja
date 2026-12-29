@@ -55,12 +55,6 @@
 
     <section class="event-countdown" aria-labelledby="eventCountdownTitle">
       <div class="event-countdown-card" data-site-3d-card>
-        <div class="countdown-units" role="timer" aria-label="Time remaining until the event date">
-          <div class="countdown-unit"><strong id="eventCountdownDays">28</strong><span>Days</span></div>
-          <div class="countdown-unit"><strong id="eventCountdownHours">--</strong><span>Hours</span></div>
-          <div class="countdown-unit"><strong id="eventCountdownMinutes">--</strong><span>Minutes</span></div>
-          <div class="countdown-unit"><strong id="eventCountdownSeconds">--</strong><span>Seconds</span></div>
-        </div>
         <div class="countdown-copy">
           <div class="countdown-calendar" aria-label="26 January 2027">
             <img src="pooja-calendar-tile-3d.png?v=calendar-1" alt="" aria-hidden="true" width="1536" height="1024">
@@ -72,7 +66,6 @@
           <h2 id="eventCountdownTitle">Satyanarayan Pooja</h2>
           <p class="countdown-when"><time datetime="2027-01-26">Tuesday, 26 January 2027</time></p>
           <p class="countdown-where"><span aria-hidden="true">&#9678;</span> 7th Floor Podium Lawn, Godrej Nest</p>
-          <p class="countdown-note" id="eventCountdownLabel">Counting down to the event date; pooja time to be announced.</p>
         </div>
         <span class="countdown-orbit" aria-hidden="true"></span>
       </div>
@@ -192,61 +185,6 @@
   <audio id="siteMusic" src="satyanarayan-pooja-background-raga.mp3" preload="auto" autoplay playsinline></audio>
   <script src="pooja-3d.js?v=venue-progress-1"></script>
   <script src="pooja-home.js?v=venue-progress-1"></script>
-  <script>
-    (() => {
-      const countdownDays = document.getElementById('eventCountdownDays');
-      const countdownHours = document.getElementById('eventCountdownHours');
-      const countdownMinutes = document.getElementById('eventCountdownMinutes');
-      const countdownSeconds = document.getElementById('eventCountdownSeconds');
-      const countdownLabel = document.getElementById('eventCountdownLabel');
-      if (!countdownDays || !countdownHours || !countdownMinutes || !countdownSeconds || !countdownLabel) return;
-
-      const eventStart = new Date('2027-01-26T00:00:00+05:30').getTime();
-      const eventEnd = new Date('2027-01-27T00:00:00+05:30').getTime();
-      const pad = value => String(value).padStart(2, '0');
-
-      const setCountdownValue = (element, value) => {
-        const nextValue = String(value);
-        if (element.textContent === nextValue) return;
-        element.classList.remove('is-flipping');
-        void element.offsetWidth;
-        element.textContent = nextValue;
-        element.classList.add('is-flipping');
-      };
-
-      const updateEventCountdown = () => {
-        const now = Date.now();
-        if (now >= eventEnd) {
-          setCountdownValue(countdownDays, '00');
-          setCountdownValue(countdownHours, '00');
-          setCountdownValue(countdownMinutes, '00');
-          setCountdownValue(countdownSeconds, '00');
-          countdownLabel.textContent = 'Event date has passed.';
-          return;
-        }
-
-        const remaining = Math.max(0, eventStart - now);
-        const days = Math.floor(remaining / 86400000);
-        const hours = Math.floor((remaining % 86400000) / 3600000);
-        const minutes = Math.floor((remaining % 3600000) / 60000);
-        const seconds = Math.floor((remaining % 60000) / 1000);
-        setCountdownValue(countdownDays, pad(days));
-        setCountdownValue(countdownHours, pad(hours));
-        setCountdownValue(countdownMinutes, pad(minutes));
-        setCountdownValue(countdownSeconds, pad(seconds));
-        countdownLabel.textContent = now >= eventStart
-          ? 'Event day today; pooja time to be announced.'
-          : 'Counting down to the event date; pooja time to be announced.';
-      };
-
-      try {
-        updateEventCountdown();
-        window.setInterval(updateEventCountdown, 1000);
-      } catch (error) {
-        console.error('Event countdown could not be updated.', error);
-      }
-    })();
-  </script>
   <script src="pooja-public-status.js"></script>
   <script src="site-music.js"></script>
   <script src="site-3d.js"></script>
