@@ -1,24 +1,24 @@
 :root {
   color-scheme: light;
-  --ink: #321b24;
-  --plum: #672d3f;
-  --wine: #7b3348;
-  --rose: #cf5c82;
-  --coral: #e67863;
-  --teal: #51a98f;
-  --teal-soft: #eaf6f2;
+  --ink: #30202a;
+  --plum: #633148;
+  --wine: #7b3b50;
+  --rose: #cc7185;
+  --coral: #d77a60;
+  --teal: #478e7d;
+  --teal-soft: #e8f3ef;
   --rose-soft: #fff0f4;
-  --lavender: #706092;
-  --lavender-soft: #f1eff9;
-  --sage-soft: #edf6ed;
-  --sky-soft: #edf5f7;
-  --green: #2a5a3e;
+  --lavender: #6f6790;
+  --lavender-soft: #f0eef6;
+  --sage-soft: #edf4eb;
+  --sky-soft: #edf4f5;
+  --green: #315d43;
   --red: #963a34;
-  --saffron: #d78c37;
-  --gold: #f3cb78;
-  --cream: #fffaf1;
-  --muted: #66575a;
-  --line: #e8dccb;
+  --saffron: #c98036;
+  --gold: #f2c66f;
+  --cream: #fffaf2;
+  --muted: #62575a;
+  --line: #e7dac9;
   --serif: "Playfair Display", Georgia, serif;
   --sans: "DM Sans", Arial, sans-serif;
 }
@@ -389,9 +389,10 @@ footer .site-credit { flex-basis: 100%; margin: 0; color: #ddc9bc; font-size: 11
   min-height: min(820px,100svh);
   background:
     radial-gradient(ellipse at 73% 16%,#d4776929 0%,transparent 33%),
+    radial-gradient(ellipse at 78% 88%,#5caa8c35 0%,transparent 34%),
     radial-gradient(ellipse at 88% 83%,#e6ad5140 0%,transparent 31%),
     radial-gradient(ellipse at 8% 100%,#351827a8 0%,transparent 53%),
-    linear-gradient(118deg,#7a3c4a 0%,#672f42 48%,#492236 100%);
+    linear-gradient(118deg,#794050 0%,#653349 48%,#45293d 100%);
   isolation: isolate;
 }
 .pooja-home-page .hero::after {
@@ -531,7 +532,7 @@ footer .site-credit { flex-basis: 100%; margin: 0; color: #ddc9bc; font-size: 11
   flex-wrap: wrap;
   padding: 28px max(6.2%,calc((100vw - 1300px)/2));
   border-top: 1px solid #ffffff13;
-  background: linear-gradient(115deg,#482831,#351e29);
+  background: linear-gradient(115deg,#46293a,#293c3a);
 }
 .pooja-home-page footer > a:last-of-type { transition: color .2s ease,transform .2s ease; }
 .pooja-home-page footer > a:last-of-type:hover { color: #ffe0a2; transform: translateY(-2px); }
