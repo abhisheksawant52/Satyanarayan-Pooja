@@ -33,14 +33,28 @@ const MUSIC_START_SECONDS = 27;
 
 if (poojaMusic) {
   poojaMusic.volume = 0.35;
+  let startPointSet = false;
+  let playbackRequested = false;
+
+  function removeMusicGestureListeners() {
+    window.removeEventListener('pointerdown', retryMusicFromGesture, true);
+    window.removeEventListener('touchstart', retryMusicFromGesture, true);
+    window.removeEventListener('keydown', retryMusicFromGesture, true);
+  }
 
   function reportPlaybackFailure(error) {
     if (error.name === 'NotAllowedError') {
       console.info('Background music autoplay was blocked by the browser.');
+      playbackRequested = false;
       return;
     }
 
     console.error('Could not play the devotional background music.', error);
+    playbackRequested = false;
+  }
+
+  function retryMusicFromGesture() {
+    startMusic();
   }
 
   function startMusic() {
@@ -49,9 +63,21 @@ if (poojaMusic) {
       return;
     }
 
-    poojaMusic.currentTime = MUSIC_START_SECONDS;
-    poojaMusic.play().catch(reportPlaybackFailure);
+    if (poojaMusic.readyState >= HTMLMediaElement.HAVE_METADATA && !startPointSet) {
+      poojaMusic.currentTime = MUSIC_START_SECONDS;
+      startPointSet = true;
+    }
+    if (playbackRequested && !poojaMusic.paused) return;
+
+    playbackRequested = true;
+    poojaMusic.play().then(() => {
+      removeMusicGestureListeners();
+    }).catch(reportPlaybackFailure);
   }
+
+  window.addEventListener('pointerdown', retryMusicFromGesture, { capture: true, passive: true });
+  window.addEventListener('touchstart', retryMusicFromGesture, { capture: true, passive: true });
+  window.addEventListener('keydown', retryMusicFromGesture, true);
 
   const musicMetadataReady = poojaMusic.readyState >= HTMLMediaElement.HAVE_METADATA;
   if (!musicMetadataReady) {
@@ -63,7 +89,9 @@ if (poojaMusic) {
   });
   poojaMusic.addEventListener('ended', () => {
     poojaMusic.currentTime = MUSIC_START_SECONDS;
-    poojaMusic.play().catch(reportPlaybackFailure);
+    startPointSet = true;
+    playbackRequested = false;
+    startMusic();
   });
 
   if (musicMetadataReady) {
