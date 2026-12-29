@@ -38,8 +38,8 @@ button, input { font: inherit; }
 
 .hero { position: relative; display: flex; min-height: 700px; align-items: center; overflow: hidden; color: #fff8eb; background: #351722; }
 .hero::before { position: absolute; z-index: 1; inset: 4% 5% auto auto; width: min(45vw,540px); aspect-ratio: 1; border-radius: 50%; content: ""; pointer-events: none; background: radial-gradient(circle,#f0b95a22 0%,#f0b95a0b 38%,transparent 72%); animation: altar-glow 5s ease-in-out infinite alternate; }
-.hero::after { position: absolute; inset: 0; content: ""; pointer-events: none; background: linear-gradient(90deg,rgba(44,17,28,.96) 0%,rgba(44,17,28,.88) 33%,rgba(44,17,28,.32) 67%,rgba(44,17,28,.12) 100%),linear-gradient(0deg,rgba(32,13,22,.58),transparent 30%); }
-.hero-art { position: absolute; inset: 0 0 0 auto; width: min(55%,760px); max-width: 55%; height: 100%; object-fit: contain; object-position: right center; animation: altar-reveal 1.8s ease-out both, altar-breathe 24s 1.8s ease-in-out infinite alternate; }
+.hero::after { position: absolute; inset: 0; content: ""; pointer-events: none; background: linear-gradient(90deg,rgba(44,17,28,.2) 0%,rgba(44,17,28,.12) 38%,transparent 72%),linear-gradient(0deg,rgba(32,13,22,.22),transparent 30%); }
+.hero-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; animation: altar-reveal 1.8s ease-out both, altar-breathe 24s 1.8s ease-in-out infinite alternate; }
 .hero-content { position: relative; z-index: 1; width: min(610px, 60%); margin-left: max(8%,calc((100vw - 1300px)/2)); padding: 140px 0 120px; }
 .hero-content { animation: content-arrive .85s .12s both; }
 .eyebrow { margin: 0 0 19px; color: #f0c77e; font-size: 10px; font-weight: 700; letter-spacing: .21em; }
@@ -83,8 +83,7 @@ button, input { font: inherit; }
 .detail-card h3 { margin: 0 0 9px; font: 600 21px/1.35 var(--serif); }
 .detail-card p:last-child { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
 
-.invitation { display: flex; align-items: center; justify-content: center; gap: 36px; padding: 70px max(8%,calc((100vw - 1050px)/2)); color: var(--ink); background: linear-gradient(135deg,#fff8e9,#f2dfbe); }
-.invitation > img { flex: 0 0 auto; width: clamp(210px,28vw,280px); height: auto; border: 1px solid #e8d4b8; box-shadow: 0 16px 38px #4a1f2c1a; }
+.invitation { display: flex; min-height: 610px; align-items: center; justify-content: flex-start; padding: 70px max(8%,calc((100vw - 1050px)/2)); color: var(--ink); background: linear-gradient(90deg,#fcf8f0 0%,#fcf8f0 43%,#fcf8f0d9 57%,#fcf8f044 73%,transparent 100%) left center / 100% 100% no-repeat, url("pooja-invitation-art.png") right center / auto 100% no-repeat, linear-gradient(135deg,#fff8e9,#f2dfbe); }
 .invitation .eyebrow { margin-bottom: 13px; color: #93643a; }
 .invitation h2 { margin: 0; font: 500 clamp(33px,4vw,48px)/1.15 var(--serif); }
 .invitation h2 em { color: var(--wine); }
@@ -159,8 +158,8 @@ footer .site-credit { flex-basis: 100%; margin: 0; color: #bba99e; font-size: 9p
   .site-header nav a[href="#details"], .site-header nav a[href="#contribution"],
   .site-header nav a[href="/#details"], .site-header nav a[href="/#contribution"] { display: none; }
   .hero { min-height: 650px; }
-  .hero-art { width: 68%; max-width: 68%; object-position: right center; opacity: .8; }
-  .hero::after { background: linear-gradient(90deg,rgba(44,17,28,.94),rgba(44,17,28,.72) 58%,rgba(44,17,28,.24)),linear-gradient(0deg,rgba(32,13,22,.58),transparent 32%); }
+  .hero-art { object-position: right center; }
+  .hero::after { background: linear-gradient(90deg,rgba(44,17,28,.3),rgba(44,17,28,.2) 58%,rgba(44,17,28,.08)),linear-gradient(0deg,rgba(32,13,22,.16),transparent 32%); }
   .hero-content { width: 82%; margin-left: 7%; padding-top: 130px; }
   .hero-seal { right: 5%; bottom: 15%; width: 80px; height: 80px; }
   .hero-seal strong { font-size: 22px; }
@@ -187,8 +186,7 @@ footer .site-credit { flex-basis: 100%; margin: 0; color: #bba99e; font-size: 9p
   .section-wrap { padding: 70px 20px; }
   .section-heading { margin-bottom: 30px; }
   .detail-card { padding: 23px 20px; }
-  .invitation { flex-direction: column; align-items: flex-start; gap: 20px; padding: 52px 7%; }
-  .invitation > img { width: 190px; }
+  .invitation { min-height: 720px; flex-direction: column; align-items: flex-start; gap: 20px; padding: 52px 7% 340px; background: linear-gradient(180deg,#fcf8f0 0%,#fcf8f0 37%,#fcf8f0dc 49%,#fcf8f03b 68%,transparent 100%) center top / 100% 100% no-repeat, url("pooja-invitation-art.png") center bottom / auto 70% no-repeat, linear-gradient(135deg,#fff8e9,#f2dfbe); }
   .price-card { grid-template-columns: 1fr; gap: 14px; padding: 18px; }
   .price-divider { width: 100%; height: 1px; }
   .registration-form { padding: 23px 18px; }
