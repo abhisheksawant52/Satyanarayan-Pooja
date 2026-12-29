@@ -52,6 +52,8 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 
 .hero { position: relative; display: grid; grid-template-columns: minmax(0,1.05fr) minmax(300px,.9fr); align-items: center; gap: clamp(28px,5vw,76px); min-height: 760px; overflow: hidden; padding: 132px max(7%,calc((100vw - 1300px)/2)) 106px; color: #fff8eb; background: radial-gradient(circle at 83% 18%,#f4b95935,transparent 25%),radial-gradient(circle at 12% 8%,#cf5c8226,transparent 34%),linear-gradient(135deg,#7b3948 0%,#682f40 52%,#57283a 100%); }
 .hero::before { position: absolute; z-index: 0; top: 50%; right: 5%; width: min(48vw,620px); aspect-ratio: 1; border-radius: 50%; content: ""; pointer-events: none; background: radial-gradient(circle,#ffd47742 0%,#f0b95a1c 42%,transparent 72%); translate: var(--hero-glow-x,0px) var(--hero-glow-y,0px); transition: translate .36s ease; transform: translateY(-50%); animation: altar-glow 5s ease-in-out infinite alternate; }
+.hero::before { translate: var(--hero-glow-x,0px) calc(var(--hero-glow-y,0px) + var(--hero-glow-scroll-y,0px)); }
+.hero-art { translate: var(--art-shift-x,0px) calc(var(--art-shift-y,0px) + var(--art-scroll-y,0px)); }
 .hero-art { position: relative; z-index: 1; grid-column: 2; grid-row: 1; justify-self: end; display: block; width: min(100%,500px); max-height: 630px; height: auto; object-fit: contain; object-position: center; transform-style: preserve-3d; transform-origin: center 60%; translate: var(--art-shift-x,0px) var(--art-shift-y,0px); transition: translate .28s ease; filter: drop-shadow(0 26px 52px #100a18a6); animation: altar-reveal 1.8s ease-out both, pooja-float 8s 1.8s ease-in-out infinite; }
 .hero-mandala { position:absolute; z-index:0; top:50%; right:5%; display:block; width:min(48vw,610px); aspect-ratio:1; border:1px solid #f5d99436; border-radius:50%; background:repeating-conic-gradient(from 0deg,#f5d99418 0deg 1deg,transparent 1deg 15deg),radial-gradient(circle,transparent 0 34%,#f5d99412 35% 36%,transparent 37% 58%,#f5d99415 59% 60%,transparent 61%); box-shadow:inset 0 0 45px #f4c46c0b,0 0 65px #f4c46c0a; opacity:.72; pointer-events:none; transform:translateY(-50%) rotateX(64deg) rotateY(-16deg); animation:mandala-revolve 95s linear infinite; }
 .hero-mandala::before,.hero-mandala::after { position:absolute; inset:11%; border:1px dashed #f4d18b35; border-radius:50%; content:""; }
@@ -104,6 +106,24 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 .detail-card h3 { margin: 0 0 9px; font: 600 21px/1.35 var(--serif); }
 .detail-card p:last-child { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
 
+.event-rangoli { position: relative; display: grid; width: 112px; aspect-ratio: 1; place-items: center; margin: -13px auto 30px; opacity: 0; transform: perspective(500px) rotateX(50deg) scale(.68); transform-style: preserve-3d; }
+.event-rangoli.is-rangoli-visible { animation: rangoli-reveal .85s cubic-bezier(.2,.75,.25,1) forwards; }
+.rangoli-ring { position: absolute; display: block; aspect-ratio: 1; border-radius: 50%; }
+.rangoli-ring-outer { inset: 0; border: 1px solid #ca9a5a; background: repeating-conic-gradient(from 0deg,#cf9c5b 0deg 2deg,transparent 2deg 15deg); mask: radial-gradient(circle,transparent 0 61%,#000 62%); animation: rangoli-turn 24s linear infinite; }
+.rangoli-ring-middle { inset: 17%; border: 1px dashed #b87955; background: repeating-conic-gradient(#d8995b33 0deg 18deg,transparent 18deg 36deg); box-shadow: inset 0 0 0 5px #fff9ef, inset 0 0 0 6px #d9b77e; animation: rangoli-turn-reverse 18s linear infinite; }
+.rangoli-ring-inner { inset: 33%; border: 1px solid #bd8061; background: radial-gradient(circle,#fff6d5 0 13%,#cd9660 14% 19%,transparent 20%),repeating-conic-gradient(#dfb46e 0deg 22deg,#fff6e7 22deg 45deg); box-shadow: 0 4px 10px #78483225; }
+.rangoli-center { position: relative; z-index: 1; color: #7b3348; font-size: 17px; text-shadow: 0 1px #fff; }
+@keyframes rangoli-reveal { to { opacity: 1; transform: perspective(500px) rotateX(0) scale(1); } }
+@keyframes rangoli-turn { to { rotate: 360deg; } }
+@keyframes rangoli-turn-reverse { to { rotate: -360deg; } }
+
+.venue-miniature { display: flex; align-items: center; justify-content: center; gap: 18px; width: fit-content; max-width: min(100%,410px); margin: 25px auto 0; padding: 9px 18px 9px 9px; border: 1px solid #ead9c4; border-radius: 14px; background: linear-gradient(135deg,#fffdf8,#fbf2e5); box-shadow: 0 10px 28px #4922320c; }
+.venue-isometric { display: block; width: 92px; height: 76px; object-fit: contain; filter: drop-shadow(0 5px 5px #3b26301b); transform: perspective(600px) rotateY(-8deg); transition: transform .35s ease; }
+.venue-miniature:hover .venue-isometric { transform: perspective(600px) rotateY(6deg) translateY(-2px); }
+.venue-miniature figcaption { display: grid; gap: 5px; color: var(--ink); }
+.venue-miniature figcaption span { color: #96633b; font-size: 8px; font-weight: 700; letter-spacing: .15em; }
+.venue-miniature figcaption strong { font-size: 12px; }
+
 .pooja-home-page .event-countdown { max-width: 1240px; margin: auto; padding: 34px 34px 20px; }
 .event-countdown-card { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns:minmax(0,1.2fr) minmax(0,.9fr); align-items: center; gap: 27px; min-height: 180px; padding: 24px; border: 1px solid #e8d4b2; border-radius: 22px; background: linear-gradient(125deg,#fffdf8,#fbf1df 70%,#f5e5c8); box-shadow: 0 18px 45px #4922320d,inset 0 1px #fff; }
 .countdown-units { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px; }
@@ -124,6 +144,8 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 .countdown-unit { transition: transform .35s cubic-bezier(.2,.7,.25,1); }
 
 .invitation { position: relative; display: grid; grid-template-columns: minmax(0,1.05fr) minmax(300px,.95fr); align-items: center; gap: clamp(28px,5vw,76px); min-height: 610px; overflow: hidden; padding: 70px max(8%,calc((100vw - 1050px)/2)); color: var(--ink); background: linear-gradient(135deg,#fffaf0,#f6e5c4); }
+.invitation-garland { position: absolute; z-index: 2; top: 13px; left: 50%; display: block; width: min(86%,1120px); height: 78px; object-fit: fill; opacity: .88; pointer-events: none; transform: translateX(-50%); transform-origin: 50% 0; animation: garland-sway 7s ease-in-out infinite; }
+@keyframes garland-sway { 0%,100% { rotate: -1deg; } 50% { rotate: 1deg; } }
 .invitation::before { position: absolute; z-index: 0; top: 50%; right: 3%; width: min(48vw,560px); aspect-ratio: 1; border-radius: 50%; content: ""; pointer-events: none; background: radial-gradient(circle,#e9ad4b35 0%,#e9ad4b13 46%,transparent 72%); transform: translateY(-50%); opacity: .35; }
 .invitation.is-lit::before { animation: altar-glow 6s ease-in-out infinite alternate; }
 .invitation > div { position: relative; z-index: 1; max-width: 540px; }
@@ -434,6 +456,7 @@ footer .site-credit { flex-basis: 100%; margin: 0; color: #ddc9bc; font-size: 11
   width: min(100%,530px);
   filter: drop-shadow(0 32px 48px #160d19a1) saturate(1.06);
 }
+.pooja-home-page .hero-art { translate: var(--art-shift-x,0px) calc(var(--art-shift-y,0px) + var(--art-scroll-y,0px)); }
 .pooja-home-page .hero-bottom { color: #f7e8d5; }
 .pooja-home-page .section-wrap { max-width: 1240px; padding-top: 112px; padding-bottom: 112px; }
 .pooja-home-page .section-heading { margin-bottom: 50px; }
@@ -681,4 +704,35 @@ footer .site-credit { flex-basis: 100%; margin: 0; color: #ddc9bc; font-size: 11
 @keyframes mandala-revolve-mobile {
   from { transform:translateX(50%) rotateX(64deg) rotateY(-16deg) rotateZ(0deg); }
   to { transform:translateX(50%) rotateX(64deg) rotateY(-16deg) rotateZ(360deg); }
+}
+
+.registration-progress { position: relative; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; margin: 7px 0 25px; padding: 0; list-style: none; perspective: 700px; }
+.registration-progress::before { position: absolute; top: 18px; right: 16%; left: 16%; height: 2px; background: #e7d9c5; content: ""; }
+.registration-progress-step { position: relative; z-index: 1; display: grid; justify-items: center; gap: 7px; min-width: 0; padding: 10px 5px; border: 1px solid #ecdfcd; border-radius: 11px; color: #79686b; background: #fffdf8; box-shadow: 0 3px 8px #321b2408; transform: translateZ(0); transition: transform .35s ease,box-shadow .35s ease,border-color .35s ease,background .35s ease,color .35s ease; }
+.registration-progress-step.is-current { border-color: #d6aa67; color: #69402e; background: linear-gradient(145deg,#fff9e9,#fffdf8); transform: translateY(-4px) translateZ(18px); box-shadow: 0 10px 18px #8b653020; }
+.registration-progress-step.is-complete { border-color: #a9c9a8; color: #315d3d; background: linear-gradient(145deg,#eff8ed,#fffdf8); transform: translateY(-2px) translateZ(9px); box-shadow: 0 7px 14px #4d8a5b1c; }
+.progress-marker { display: grid; width: 26px; height: 26px; place-items: center; border: 1px solid #dfd3c3; border-radius: 50%; color: #75666a; background: #fffdf8; font-size: 11px; font-weight: 700; }
+.registration-progress-step.is-current .progress-marker { border-color: #c49753; color: #fff; background: #9b6b3b; box-shadow: 0 3px 9px #9b6b3b38; }
+.registration-progress-step.is-complete .progress-marker { border-color: #4d8a5b; color: #fff; background: #4d8a5b; }
+.progress-label { font-size: 10px; font-weight: 700; line-height: 1.25; text-align: center; }
+
+@media (max-width:800px) {
+  .event-rangoli { width: 92px; margin-bottom: 24px; }
+  .invitation-garland { top: 8px; width: 94%; height: 58px; }
+}
+@media (max-width:520px) {
+  .event-rangoli { width: 76px; margin: -7px auto 19px; }
+  .venue-miniature { gap: 10px; margin-top: 18px; padding: 7px 12px 7px 7px; }
+  .venue-isometric { width: 70px; height: 58px; }
+  .venue-miniature figcaption strong { font-size: 11px; }
+  .invitation-garland { top: 5px; width: 100%; height: 46px; }
+  .registration-progress { gap: 5px; margin-bottom: 20px; }
+  .registration-progress-step { gap: 5px; padding: 8px 2px; }
+  .registration-progress-step.is-current { transform: translateY(-2px) translateZ(8px); }
+  .progress-label { font-size: 8px; }
+  .progress-marker { width: 23px; height: 23px; font-size: 10px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .event-rangoli.is-rangoli-visible { animation:none; opacity:1; transform:none; }
+  .rangoli-ring-outer,.rangoli-ring-middle,.invitation-garland { animation:none; }
 }

@@ -9,6 +9,7 @@ const submitButton = document.getElementById('submitRegistration');
 const formStatus = document.getElementById('formStatus');
 const successDialog = document.getElementById('registrationSuccessDialog');
 const successDialogMessage = document.getElementById('registrationSuccessMessage');
+const registrationProgressSteps = [...document.querySelectorAll('[data-registration-step]')];
 
 const BASE_AMOUNT_RUPEES = 1200;
 const INCLUDED_MEMBERS = 4;
@@ -40,6 +41,35 @@ function updateAmount() {
 
 additionalMemberCountInput.addEventListener('input', updateAmount);
 updateAmount();
+
+const familyProgressFields = ['fullName', 'wing', 'flatNumber', 'contactWhatsapp', 'additionalMemberCount']
+  .map(id => document.getElementById(id))
+  .filter(Boolean);
+const paymentConfirmedInput = document.getElementById('paymentConfirmed');
+
+function updateRegistrationProgress(allComplete = false) {
+  if (!registrationProgressSteps.length) return;
+  const familyComplete = familyProgressFields.length > 0 && familyProgressFields.every(field => field.value.trim() && field.checkValidity());
+  const paymentComplete = familyComplete && Boolean((paymentReference.value.trim() || paymentAt.value) && paymentConfirmedInput?.checked);
+  const currentStep = allComplete ? 4 : paymentComplete ? 3 : familyComplete ? 2 : 1;
+
+  registrationProgressSteps.forEach((step, index) => {
+    const number = index + 1;
+    const marker = step.querySelector('.progress-marker');
+    const complete = allComplete || number < currentStep;
+    step.classList.toggle('is-complete', complete);
+    step.classList.toggle('is-current', number === currentStep && !allComplete);
+    if (number === currentStep && !allComplete) step.setAttribute('aria-current', 'step');
+    else step.removeAttribute('aria-current');
+    if (marker) marker.textContent = complete ? '✓' : String(number);
+  });
+}
+
+[...familyProgressFields, paymentReference, paymentAt, paymentConfirmedInput].filter(Boolean).forEach(field => {
+  field.addEventListener('input', () => updateRegistrationProgress());
+  field.addEventListener('change', () => updateRegistrationProgress());
+});
+updateRegistrationProgress();
 
 form.addEventListener('submit', async event => {
   event.preventDefault();
@@ -89,6 +119,7 @@ form.addEventListener('submit', async event => {
     const successMessage = `Thank you, ${result.fullName}. Your registration is received for ${result.familyMemberCount} people. Contribution: ${rupees.format(result.totalAmountRupees)}. The Cultural Team will verify your payment.`;
     formStatus.textContent = successMessage;
     successDialogMessage.textContent = successMessage;
+    updateRegistrationProgress(true);
     successDialog.showModal();
     form.reset();
     additionalMemberCountInput.value = '0';
@@ -104,4 +135,5 @@ form.addEventListener('submit', async event => {
 
 document.getElementById('closeRegistrationSuccess').addEventListener('click', () => {
   successDialog.close();
+  updateRegistrationProgress();
 });

@@ -1,42 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 340" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 440" fill="none">
   <defs>
-    <linearGradient id="front" x1="210" y1="110" x2="410" y2="290" gradientUnits="userSpaceOnUse"><stop stop-color="#fff8e8"/><stop offset="1" stop-color="#d7c5a5"/></linearGradient>
-    <linearGradient id="side" x1="95" y1="72" x2="220" y2="315" gradientUnits="userSpaceOnUse"><stop stop-color="#f5e8ce"/><stop offset="1" stop-color="#bba887"/></linearGradient>
-    <linearGradient id="highlight" x1="210" y1="125" x2="410" y2="156" gradientUnits="userSpaceOnUse"><stop stop-color="#f9d989"/><stop offset="1" stop-color="#d99c4e"/></linearGradient>
-    <linearGradient id="lawn" x1="125" y1="67" x2="368" y2="80" gradientUnits="userSpaceOnUse"><stop stop-color="#8aba83"/><stop offset="1" stop-color="#4d8c69"/></linearGradient>
-    <filter id="shadow" x="24" y="0" width="490" height="344" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="10"/></filter>
+    <linearGradient id="core" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffdf5"/><stop offset="1" stop-color="#cfcac2"/></linearGradient>
+    <linearGradient id="balcony" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a76b43"/><stop offset="1" stop-color="#583d39"/></linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4c981"/><stop offset="1" stop-color="#9f765a"/></linearGradient>
+    <linearGradient id="podium" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#efc875"/><stop offset="1" stop-color="#bb7b3a"/></linearGradient>
+    <filter id="softShadow" x="-25%" y="-20%" width="150%" height="160%"><feGaussianBlur stdDeviation="10"/></filter>
   </defs>
-  <ellipse cx="260" cy="310" rx="206" ry="19" fill="#3b2630" opacity=".16" filter="url(#shadow)"/>
-  <!-- Isometric building mass -->
-  <path d="M94 78 294 25l119 48-202 57L94 78Z" fill="#fff5df" stroke="#997a54" stroke-width="2"/>
-  <path d="m94 78 117 52v178L94 256V78Z" fill="url(#side)" stroke="#80694e" stroke-width="2"/>
-  <path d="m211 130 202-57v177l-202 58V130Z" fill="url(#front)" stroke="#80694e" stroke-width="2"/>
-  <!-- Side face windows -->
-  <g fill="#748f8d" opacity=".72">
-    <path d="m112 98 21 9v20l-21-9V98Zm38 17 21 9v20l-21-9v-20Zm38 17 14 6v20l-14-6v-20Zm-76 21 21 9v20l-21-9v-20Zm38 17 21 9v20l-21-9v-20Zm38 17 14 6v20l-14-6v-20Zm-76 21 21 9v20l-21-9v-20Zm38 17 21 9v20l-21-9v-20Zm38 17 14 6v20l-14-6v-20Z"/>
+  <ellipse cx="286" cy="408" rx="211" ry="17" fill="#3a2730" opacity=".15" filter="url(#softShadow)"/>
+  <!-- Left tower: stepped balcony profile and white central core -->
+  <path d="M55 381V129l135-76v270L55 381Z" fill="#ddd8cf" stroke="#8b7768" stroke-width="2"/>
+  <path d="M190 323V53l69 37v269l-69-36Z" fill="url(#core)" stroke="#98877a" stroke-width="2"/>
+  <path d="M55 129 190 53v28L55 159v-30Z" fill="url(#balcony)"/>
+  <path d="M55 166 190 90v25L55 191v-25Zm0 39 135-76v25L55 230v-25Zm0 39 135-76v25L55 269v-25Zm0 39 135-76v25L55 308v-25Zm0 39 135-76v25L55 347v-25Z" fill="url(#balcony)"/>
+  <g fill="url(#glass)" stroke="#6b4d40" stroke-width="2">
+    <path d="m75 145 19-11v18l-19 11v-18Zm39-22 19-11v18l-19 11v-18Zm39-22 19-11v18l-19 11v-18Z"/>
+    <path d="m75 184 19-11v18l-19 11v-18Zm39-22 19-11v18l-19 11v-18Zm39-22 19-11v18l-19 11v-18Z"/>
+    <path d="m75 223 19-11v18l-19 11v-18Zm39-22 19-11v18l-19 11v-18Zm39-22 19-11v18l-19 11v-18Z"/>
+    <path d="m75 262 19-11v18l-19 11v-18Zm39-22 19-11v18l-19 11v-18Zm39-22 19-11v18l-19 11v-18Z"/>
+    <path d="m75 301 19-11v18l-19 11v-18Zm39-22 19-11v18l-19 11v-18Zm39-22 19-11v18l-19 11v-18Z"/>
+    <path d="m75 340 19-11v18l-19 11v-18Zm39-22 19-11v18l-19 11v-18Zm39-22 19-11v18l-19 11v-18Z"/>
   </g>
-  <!-- Front face floors -->
-  <g stroke="#b8a383" stroke-width="1.4" opacity=".8">
-    <path d="m211 151 202-57M211 173l202-57M211 195l202-57M211 217l202-57M211 239l202-57M211 261l202-57M211 283l202-57"/>
+  <!-- Right tower set back in perspective -->
+  <path d="M312 376V156l111-63v247l-111 36Z" fill="#e8e3d9" stroke="#98877a" stroke-width="2"/>
+  <path d="m423 340 81-39V73l-81 20v247Z" fill="url(#core)" stroke="#98877a" stroke-width="2"/>
+  <path d="m312 156 111-63v24l-111 65v-26Zm0 36 111-65v23l-111 66v-24Zm0 37 111-65v23l-111 66v-24Zm0 37 111-65v23l-111 66v-24Zm0 37 111-65v23l-111 66v-24Z" fill="url(#balcony)"/>
+  <g fill="url(#glass)" stroke="#765646" stroke-width="1.5">
+    <path d="m326 167 18-10v16l-18 11v-17Zm34-20 18-10v16l-18 11v-17Zm34-19 16-9v16l-16 9v-16Z"/>
+    <path d="m326 204 18-10v16l-18 11v-17Zm34-20 18-10v16l-18 11v-17Zm34-19 16-9v16l-16 9v-16Z"/>
+    <path d="m326 241 18-10v16l-18 11v-17Zm34-20 18-10v16l-18 11v-17Zm34-19 16-9v16l-16 9v-16Z"/>
+    <path d="m326 278 18-10v16l-18 11v-17Zm34-20 18-10v16l-18 11v-17Zm34-19 16-9v16l-16 9v-16Z"/>
   </g>
-  <g fill="#6e8788" opacity=".77">
-    <path d="m230 135 25-7v11l-25 7v-11Zm47-13 25-7v11l-25 7v-11Zm47-13 25-7v11l-25 7v-11Zm47-13 25-7v11l-25 7v-11Z"/>
-    <path d="m230 179 25-7v11l-25 7v-11Zm47-13 25-7v11l-25 7v-11Zm47-13 25-7v11l-25 7v-11Zm47-13 25-7v11l-25 7v-11Z"/>
-    <path d="m230 223 25-7v11l-25 7v-11Zm47-13 25-7v11l-25 7v-11Zm47-13 25-7v11l-25 7v-11Zm47-13 25-7v11l-25 7v-11Z"/>
-    <path d="m230 267 25-7v11l-25 7v-11Zm47-13 25-7v11l-25 7v-11Zm47-13 25-7v11l-25 7v-11Zm47-13 25-7v11l-25 7v-11Z"/>
-  </g>
-  <!-- Highlighted seventh-floor podium -->
-  <path d="m211 130 202-57v24l-202 57v-24Z" fill="url(#highlight)" stroke="#9e683d" stroke-width="2"/>
-  <path d="m230 127 25-7v11l-25 7v-11Zm47-13 25-7v11l-25 7v-11Zm47-13 25-7v11l-25 7v-11Zm47-13 25-7v11l-25 7v-11Z" fill="#fff5d7"/>
-  <!-- Landscaped podium on the roof -->
-  <path d="m121 70 173-46 99 40-181 51-91-40Z" fill="url(#lawn)" stroke="#476d51" stroke-width="2"/>
-  <path d="m137 68 157-41 76 31-160 46-73-36Z" fill="#91b986" opacity=".9"/>
-  <path d="m154 69 42-11 34 14-43 12-33-15Z" fill="#e5c879"/>
-  <path d="m239 54 38-10 33 13-39 11-32-14Z" fill="#e5c879"/>
-  <g stroke="#6e814f" stroke-width="2" stroke-linecap="round">
-    <path d="m176 49-2-15m-6 13-4-11m12 10 5-10m126 11-1-15m-6 14-4-10m12 8 5-10"/>
-  </g>
-  <g fill="#d88553"><circle cx="171" cy="33" r="5"/><circle cx="309" cy="30" r="5"/></g>
-  <g fill="#fff4d4"><circle cx="168" cy="32" r="1.5"/><circle cx="306" cy="29" r="1.5"/></g>
-  <path d="m112 269 99 43 202-58" stroke="#6c533e" stroke-width="3" stroke-linecap="round" opacity=".4"/>
+  <!-- Small highlighted podium garden -->
+  <path d="m79 369 200-89 199 48-194 79-205-38Z" fill="url(#podium)" stroke="#99603b" stroke-width="2"/>
+  <path d="m101 364 177-75 175 42-169 69-183-36Z" fill="#73956b"/>
+  <path d="m122 361 148-62 147 34-140 57-155-29Z" fill="#8eae7e"/>
+  <g fill="#487654"><circle cx="156" cy="351" r="8"/><circle cx="177" cy="341" r="7"/><circle cx="368" cy="354" r="8"/><circle cx="390" cy="345" r="7"/></g>
+  <g fill="#ecad48"><circle cx="222" cy="329" r="4"/><circle cx="233" cy="335" r="4"/><circle cx="332" cy="351" r="4"/></g>
+  <path d="m226 355 80-34 76 18-78 33-78-17Z" fill="#f8dfa1" stroke="#fff0c6" stroke-width="2"/>
+  <path d="m239 354 68-29 63 15-67 29-64-15Z" fill="#c57b40" opacity=".45"/>
+  <path d="m53 388 224 41 230-94" stroke="#977d69" stroke-width="3" stroke-linecap="round" opacity=".45"/>
 </svg>

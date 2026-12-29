@@ -62,15 +62,18 @@ if (!reducedMotion) {
   let scrollFrame = 0;
 
   if (hero && petals.length) {
+    const shrine = hero.querySelector('.hero-art');
     const updatePetalDepth = () => {
       if (scrollFrame) return;
       scrollFrame = requestAnimationFrame(() => {
         const heroTop = hero.getBoundingClientRect().top + window.scrollY;
         const scrollThroughHero = Math.max(0, Math.min(1, (window.scrollY + window.innerHeight - heroTop) / (hero.offsetHeight + window.innerHeight)));
+        if (shrine) shrine.style.setProperty('--art-scroll-y', `${(-scrollThroughHero * 30).toFixed(1)}px`);
+        hero.style.setProperty('--hero-glow-scroll-y', `${(scrollThroughHero * 46).toFixed(1)}px`);
         petals.forEach((petal, index) => {
           const depth = index + 1;
-          petal.style.setProperty('--petal-scroll-y', `${(-scrollThroughHero * depth * 12).toFixed(1)}px`);
-          petal.style.setProperty('--petal-scroll-x', `${(Math.sin(scrollThroughHero * 3 + index) * depth * 3).toFixed(1)}px`);
+          petal.style.setProperty('--petal-scroll-y', `${(-scrollThroughHero * depth * 15).toFixed(1)}px`);
+          petal.style.setProperty('--petal-scroll-x', `${(Math.sin(scrollThroughHero * 3 + index) * depth * 4).toFixed(1)}px`);
         });
         scrollFrame = 0;
       });

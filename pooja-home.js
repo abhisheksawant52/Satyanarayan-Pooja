@@ -16,6 +16,18 @@ if (!reducedMotion && 'IntersectionObserver' in window) {
   });
 }
 
+const rangoli = document.querySelector('.event-rangoli');
+if (rangoli && 'IntersectionObserver' in window) {
+  const rangoliObserver = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    rangoli.classList.add('is-rangoli-visible');
+    rangoliObserver.disconnect();
+  }, { threshold: 0.35 });
+  rangoliObserver.observe(rangoli);
+} else if (rangoli) {
+  rangoli.classList.add('is-rangoli-visible');
+}
+
 const glowingSections = document.querySelectorAll('.invitation, .closing-invitation');
 if (glowingSections.length && 'IntersectionObserver' in window) {
   const diyaGlowObserver = new IntersectionObserver(entries => {
