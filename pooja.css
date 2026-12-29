@@ -56,6 +56,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 .hero::before { translate: var(--hero-glow-x,0px) calc(var(--hero-glow-y,0px) + var(--hero-glow-scroll-y,0px)); }
 .hero-art { translate: var(--art-shift-x,0px) calc(var(--art-shift-y,0px) + var(--art-scroll-y,0px)); }
 .hero-art { position: relative; z-index: 1; grid-column: 2; grid-row: 1; justify-self: end; display: block; width: min(100%,500px); max-height: 630px; height: auto; object-fit: contain; object-position: center; transform-style: preserve-3d; transform-origin: center 60%; translate: var(--art-shift-x,0px) var(--art-shift-y,0px); transition: translate .28s ease; filter: drop-shadow(0 26px 52px #100a18a6); animation: altar-reveal 1.8s ease-out both, pooja-float 8s 1.8s ease-in-out infinite; }
+.hero-toran { position:absolute; z-index:0; top:-130px; left:0; display:block; width:100%; height:auto; opacity:.9; pointer-events:none; transform:scaleY(.42); transform-origin:top center; filter:drop-shadow(0 8px 12px #1d101720); }
 .hero-mandala { position:absolute; z-index:0; top:50%; right:5%; display:block; width:min(48vw,610px); aspect-ratio:1; border:1px solid #f5d99436; border-radius:50%; background:repeating-conic-gradient(from 0deg,#f5d99418 0deg 1deg,transparent 1deg 15deg),radial-gradient(circle,transparent 0 34%,#f5d99412 35% 36%,transparent 37% 58%,#f5d99415 59% 60%,transparent 61%); box-shadow:inset 0 0 45px #f4c46c0b,0 0 65px #f4c46c0a; opacity:.72; pointer-events:none; transform:translateY(-50%) rotateX(64deg) rotateY(-16deg); animation:mandala-revolve 95s linear infinite; }
 .hero-mandala::before,.hero-mandala::after { position:absolute; inset:11%; border:1px dashed #f4d18b35; border-radius:50%; content:""; }
 .hero-mandala::after { inset:22%; border-style:solid; opacity:.65; }
@@ -98,6 +99,9 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 .section-heading h2 em { color: var(--wine); }
 .detail-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
 .detail-card { position: relative; min-height: 180px; padding: 27px 26px; border: 1px solid var(--line); border-radius: 14px; background: #fffdf8; transition: transform .24s ease,box-shadow .24s ease; }
+.detail-card:first-child,.detail-card:last-child { padding-right:100px; }
+.detail-pooja-art,.detail-dinner-art { position:absolute; right:8px; bottom:7px; display:block; width:92px; height:auto; pointer-events:none; filter:drop-shadow(0 8px 10px #49304624); transform-origin:50% 70%; animation:pooja-float 8s ease-in-out infinite; }
+.detail-dinner-art { width:98px; animation-delay:-2.4s; }
 .detail-card:nth-child(1) { border-color: #eab5c5; background: linear-gradient(145deg,#fff0f5,#fffaf6); box-shadow: inset 4px 0 var(--rose),0 8px 22px #cf5c8210; }
 .detail-card:nth-child(2) { border-color: #e8cc86; background: linear-gradient(145deg,#fff6dc,#fffdf5); box-shadow: inset 4px 0 #dca642,0 8px 22px #dca64210; }
 .detail-card:nth-child(3) { border-color: #a9d8c6; background: linear-gradient(145deg,#e9f8f2,#fffdf8); box-shadow: inset 4px 0 var(--teal),0 8px 22px #51a98f10; }
@@ -106,8 +110,11 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 .detail-label { margin: 0 0 14px; color: #87552f; font-size: 11px; font-weight: 700; letter-spacing: .16em; }
 .detail-card h3 { margin: 0 0 9px; font: 600 21px/1.35 var(--serif); }
 .detail-card p:last-child { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
-.venue-illustration { display: grid; place-items: center; max-width: 540px; margin: 23px auto -28px; }
+.venue-illustration { position:relative; display: grid; place-items: center; max-width: 540px; margin: 23px auto -28px; }
 .venue-illustration img { display: block; width: min(100%,470px); max-height: 530px; object-fit: contain; filter: drop-shadow(0 18px 24px #4930461a); animation: venue-float 7s ease-in-out infinite; }
+.venue-floor-marker { position:absolute; top:67%; left:8%; display:flex; align-items:center; gap:7px; padding:7px 10px; border:1px solid #f1d08c; border-radius:999px; color:#fff4d7; background:linear-gradient(145deg,#814457,#4b2637); box-shadow:0 8px 16px #321b2438,inset 0 1px #ffffff3b; font-size:12px; font-weight:800; letter-spacing:.04em; transform:perspective(500px) rotateY(-9deg); }
+.venue-floor-marker::after { position:absolute; right:-6px; width:10px; height:10px; border-top:1px solid #f1d08c; border-right:1px solid #f1d08c; background:#612f40; content:""; transform:rotate(45deg); }
+.venue-floor-marker small { font-size:8px; letter-spacing:.12em; }
 @keyframes venue-float { 0%,100% { transform: translateY(0) rotateY(-2deg); } 50% { transform: translateY(-7px) rotateY(2deg); } }
 
 .event-rangoli { position: relative; display: grid; width: 112px; aspect-ratio: 1; place-items: center; margin: -13px auto 30px; opacity: 0; transform: perspective(500px) rotateX(50deg) scale(.68); transform-style: preserve-3d; }
@@ -240,9 +247,13 @@ footer .site-credit { flex-basis: 100%; margin: 0; color: #ddc9bc; font-size: 11
   .hero { display: flex; min-height: 0; flex-direction: column; align-items: stretch; gap: 0; padding: 126px 7% 88px; }
   .hero-content { order: 1; width: 100%; margin: 0; padding: 0; }
   .hero-art { order: 2; align-self: center; width: min(76vw,360px); max-height: none; margin-top: 34px; }
+  .hero-toran { top:-35px; width:115%; left:-7.5%; transform:scaleY(.78); }
   .hero::before { top: auto; right: 50%; bottom: 5%; width: min(88vw,430px); transform: translateX(50%); }
   .detail-grid { grid-template-columns: 1fr; }
   .detail-card { min-height: 140px; }
+  .detail-card:first-child,.detail-card:last-child { padding-right:86px; }
+  .detail-pooja-art { width:78px; }
+  .detail-dinner-art { width:82px; }
   .contribution { grid-template-columns: 1fr; }
   .registration { grid-template-columns: 1fr; gap: 30px; padding: 70px 6%; }
   .registration-pooja-art { width: min(48vw,190px); margin-left: 0; }
@@ -257,6 +268,7 @@ footer .site-credit { flex-basis: 100%; margin: 0; color: #ddc9bc; font-size: 11
   .hero { min-height: 0; padding: 118px 6% 82px; }
   .hero-content { width: 100%; padding: 0; }
   .hero-art { width: min(82vw,340px); margin-top: 28px; }
+  .hero-toran { top:-30px; width:132%; left:-16%; transform:scaleY(.86); }
   .hero h1 { font-size: clamp(39px,10.5vw,58px); }
   .hero-date { font-size: 12px; }
   .hero-description { max-width: 300px; font-size: 13px; }
@@ -264,6 +276,9 @@ footer .site-credit { flex-basis: 100%; margin: 0; color: #ddc9bc; font-size: 11
   .section-wrap { padding: 70px 20px; }
   .section-heading { margin-bottom: 30px; }
   .detail-card { padding: 23px 20px; }
+  .detail-card:first-child,.detail-card:last-child { padding-right:82px; }
+  .detail-pooja-art { right:4px; bottom:6px; width:72px; }
+  .detail-dinner-art { right:4px; bottom:6px; width:76px; }
   .price-card { grid-template-columns: 1fr; gap: 14px; padding: 18px; }
   .price-divider { width: 100%; height: 1px; }
   .registration-form { padding: 23px 18px; }
