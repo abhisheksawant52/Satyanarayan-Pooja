@@ -7,6 +7,7 @@
     { "src": "index.html", "use": "@vercel/static" },
     { "src": "pooja-register.html", "use": "@vercel/static" },
     { "src": "pooja-admin.html", "use": "@vercel/static" },
+    { "src": "pooja-coupon.html", "use": "@vercel/static" },
     { "src": "pooja*.css", "use": "@vercel/static" },
     { "src": "pooja*.js", "use": "@vercel/static" },
     { "src": "satyanarayan-pooja-hero.svg", "use": "@vercel/static" },
@@ -16,6 +17,7 @@
   ],
   "routes": [
     { "src": "/api/pooja-registrations", "dest": "/api/pooja-registrations.js" },
+    { "src": "/api/pooja-coupon", "dest": "/api/pooja-coupon.js" },
     { "src": "/api/registration-summary", "dest": "/api/registration-summary.js" },
     { "src": "/api/registrations", "dest": "/api/registrations.js" },
     { "src": "/api/draw", "dest": "/api/draw.js" },

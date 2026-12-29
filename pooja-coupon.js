@@ -1,0 +1,77 @@
+const couponMain = document.getElementById('couponMain');
+const couponLoading = document.getElementById('couponLoading');
+const couponError = document.getElementById('couponError');
+const couponErrorMessage = document.getElementById('couponErrorMessage');
+const dinnerCoupon = document.getElementById('dinnerCoupon');
+const couponActions = document.getElementById('couponActions');
+const couponActionStatus = document.getElementById('couponActionStatus');
+const token = new URLSearchParams(window.location.search).get('token') || '';
+let couponLink = window.location.href;
+let couponCode = '';
+
+function showCouponError(message) {
+  couponLoading.hidden = true;
+  dinnerCoupon.hidden = true;
+  couponActions.hidden = true;
+  couponErrorMessage.textContent = message;
+  couponError.hidden = false;
+  couponMain.setAttribute('aria-busy', 'false');
+}
+
+async function loadCoupon() {
+  if (!/^[a-f0-9]{32,64}$/.test(token)) {
+    showCouponError('Please ask the Cultural Team to share the private coupon link again.');
+    return;
+  }
+
+  try {
+    const response = await fetch(`/api/pooja-coupon?token=${encodeURIComponent(token)}`, { cache: 'no-store' });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || 'Please ask the Cultural Team to share a current coupon link.');
+
+    const coupon = result.coupon;
+    couponCode = coupon.couponCode;
+    document.getElementById('couponFullName').textContent = coupon.fullName;
+    document.getElementById('couponFamilyInfo').textContent = `${coupon.familyMemberCount} people · ${coupon.wing} Wing · Flat ${coupon.flatNumber}`;
+    document.getElementById('couponCode').textContent = coupon.couponCode;
+    couponLoading.hidden = true;
+    dinnerCoupon.hidden = false;
+    couponActions.hidden = false;
+    couponMain.setAttribute('aria-busy', 'false');
+    requestAnimationFrame(() => dinnerCoupon.classList.add('is-visible'));
+  } catch (error) {
+    showCouponError(error.message || 'Could not load this coupon. Please try again later.');
+  }
+}
+
+document.getElementById('shareCoupon').addEventListener('click', async () => {
+  const shareData = {
+    title: 'Godrej Nest Satyanarayan Pooja dinner coupon',
+    text: `Dinner coupon for ${document.getElementById('couponFullName').textContent}`,
+    url: couponLink
+  };
+  try {
+    if (navigator.share) {
+      await navigator.share(shareData);
+      couponActionStatus.textContent = 'Coupon link shared.';
+    } else {
+      await navigator.clipboard.writeText(couponLink);
+      couponActionStatus.textContent = 'Private coupon link copied. You can paste it into a message.';
+    }
+  } catch (error) {
+    if (error.name !== 'AbortError') couponActionStatus.textContent = 'Could not share the link. Copy it from the address bar.';
+  }
+});
+
+document.getElementById('copyCouponCode').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(couponCode);
+    couponActionStatus.textContent = 'Coupon code copied.';
+  } catch {
+    couponActionStatus.textContent = 'Could not copy the code. Select it on the coupon to copy.';
+  }
+});
+
+document.getElementById('printCoupon').addEventListener('click', () => window.print());
+
+loadCoupon();

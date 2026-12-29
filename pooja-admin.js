@@ -64,17 +64,16 @@ function formatPaymentAt(value) {
   }).format(date);
 }
 
+function buildCouponUrl(registration) {
+  return new URL(`/pooja-coupon.html?token=${encodeURIComponent(registration.couponToken)}`, window.location.origin).href;
+}
+
 function buildCouponMessage(registration) {
   return [
-    `Godrej Nest Satyanarayan Pooja · 26 January 2027`,
-    `Name: ${registration.fullName}`,
-    `Wing: ${registration.wing || 'Not provided'}`,
-    `Flat No: ${registration.flatNumber || 'Not provided'}`,
-    `Your dinner coupon: ${registration.couponCode}`,
-    `Family members: ${registration.familyMemberCount}`,
-    `Pooja: 7th Floor Podium Lawn`,
-    `Dinner: Between A and B Wing`,
-    `Event time: To be announced`
+    `Namaste ${registration.fullName},`,
+    'Your Godrej Nest Satyanarayan Pooja dinner coupon is ready.',
+    `View your family coupon: ${buildCouponUrl(registration)}`,
+    'Please show the coupon when you arrive for dinner on 26 January 2027.'
   ].join('\n');
 }
 
@@ -150,7 +149,33 @@ function makeActions(registration) {
       makeButton('Reject', 'button-reject', () => updateRegistration(registration.id, 'reject'))
     );
   } else if (registration.paymentStatus === 'approved' && registration.couponCode) {
-    if (/^[6-9]\d{9}$/.test(registration.contactWhatsapp || '')) {
+    if (registration.couponToken) {
+      const previewLink = document.createElement('a');
+      previewLink.className = 'button button-outline';
+      previewLink.textContent = 'Preview coupon';
+      previewLink.href = buildCouponUrl(registration);
+      previewLink.target = '_blank';
+      previewLink.rel = 'noopener noreferrer';
+      actions.append(previewLink);
+
+      actions.append(makeButton('Copy link', 'button-outline', async () => {
+        try {
+          await navigator.clipboard.writeText(buildCouponUrl(registration));
+          dashboardStatus.classList.add('is-success');
+          dashboardStatus.textContent = 'Private coupon link copied.';
+        } catch {
+          dashboardStatus.classList.remove('is-success');
+          dashboardStatus.textContent = 'Could not copy the coupon link. Open Preview coupon and copy its address.';
+        }
+      }));
+    } else {
+      const warning = document.createElement('span');
+      warning.className = 'cell-detail';
+      warning.textContent = 'Run the updated Pooja migration to create a private coupon link.';
+      actions.append(warning);
+    }
+
+    if (registration.couponToken && /^[6-9]\d{9}$/.test(registration.contactWhatsapp || '')) {
       const shareLink = document.createElement('a');
       shareLink.className = 'button button-share';
       shareLink.textContent = 'Open WhatsApp';
@@ -159,17 +184,17 @@ function makeActions(registration) {
       shareLink.rel = 'noopener noreferrer';
       shareLink.addEventListener('click', () => {
         dashboardStatus.classList.add('is-success');
-        dashboardStatus.textContent = 'WhatsApp opened. Send the message there, then return and mark the coupon sent.';
+        dashboardStatus.textContent = 'WhatsApp opened. Send the private coupon link, then return and mark it sent.';
       });
       actions.append(shareLink);
-    } else {
+    } else if (!/^[6-9]\d{9}$/.test(registration.contactWhatsapp || '')) {
       const warning = document.createElement('span');
       warning.className = 'cell-detail';
       warning.textContent = 'No valid WhatsApp number; share manually.';
       actions.append(warning);
     }
-    if (!registration.couponSentAt) {
-      actions.append(makeButton('Mark sent', 'button-primary', () => updateRegistration(registration.id, 'mark-sent')));
+    if (!registration.couponSentAt && registration.couponToken) {
+      actions.append(makeButton('Mark link sent', 'button-primary', () => updateRegistration(registration.id, 'mark-sent')));
     }
   } else {
     actions.textContent = 'No action';
@@ -216,7 +241,7 @@ async function updateRegistration(id, action) {
     ? 'Approve this payment and issue a unique dinner coupon for this family?'
     : action === 'reject'
       ? 'Reject this payment? The family will not receive a dinner coupon.'
-      : 'Confirm that you sent this coupon in WhatsApp?';
+      : 'Confirm that you shared this family’s private coupon link?';
   if (!window.confirm(confirmText)) return;
 
   dashboardStatus.classList.remove('is-success');
@@ -237,7 +262,7 @@ async function updateRegistration(id, action) {
       ? `Payment approved. Unique coupon ${result.registration.couponCode} issued.`
       : action === 'reject'
         ? 'Payment rejected.'
-        : 'Coupon marked sent.';
+        : 'Coupon link marked sent.';
     await loadRegistrations();
     dashboardStatus.classList.add('is-success');
     dashboardStatus.textContent = successMessage;

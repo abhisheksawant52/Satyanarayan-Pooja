@@ -7,6 +7,7 @@ const root = __dirname;
 const routes = {
   'POST /api/registrations': require('./api/registrations'),
   'POST /api/pooja-registrations': require('./api/pooja-registrations'),
+  'GET /api/pooja-coupon': require('./api/pooja-coupon'),
   'GET /api/registration-summary': require('./api/registration-summary'),
   'POST /api/admin/login': require('./api/admin/login'),
   'POST /api/admin/logout': require('./api/admin/logout'),
@@ -22,7 +23,7 @@ const routes = {
   'DELETE /api/admin/draw': require('./api/admin/draw'),
   'GET /api/draw': require('./api/draw')
 };
-const publicFiles = new Set(['index.html', 'pooja-register.html', 'admin.html', 'santa.html', 'pooja-admin.html', 'pooja.css', 'pooja.js', 'pooja-home.js', 'pooja-admin.css', 'pooja-admin.js', 'admin.css', 'santa.css', 'santa-animations.css', 'admin.js', 'santa.js', 'satyanarayan-pooja-hero.svg', 'pooja-satyanarayan-hero-3d.svg', 'pooja-kalash.svg', 'pooja-diya.svg', 'pooja-satyanarayan-altar.svg', 'satyanarayan-pooja-payment-qr.jpeg', 'satyanarayan-pooja-background-raga.mp3', 'secret-santa-jingle-bells.mp3']);
+const publicFiles = new Set(['index.html', 'pooja-register.html', 'pooja-admin.html', 'pooja-coupon.html', 'admin.html', 'santa.html', 'pooja.css', 'pooja.js', 'pooja-home.js', 'pooja-admin.css', 'pooja-admin.js', 'pooja-coupon.css', 'pooja-coupon.js', 'admin.css', 'santa.css', 'santa-animations.css', 'admin.js', 'santa.js', 'satyanarayan-pooja-hero.svg', 'pooja-satyanarayan-hero-3d.svg', 'pooja-kalash.svg', 'pooja-diya.svg', 'pooja-satyanarayan-altar.svg', 'satyanarayan-pooja-payment-qr.jpeg', 'satyanarayan-pooja-background-raga.mp3', 'secret-santa-jingle-bells.mp3']);
 const mime = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.png': 'image/png', '.jpeg': 'image/jpeg', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.mp3': 'audio/mpeg' };
 
 function readJson(req) {

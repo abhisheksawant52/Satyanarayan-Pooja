@@ -4,7 +4,7 @@ The homepage is the English Godrej Nest Satyanarayan Pooja event page for 26 Jan
 
 Pooja registrations are stored separately from the prior Christmas data in `public.godrej_nest_pooja_2027_registrations`. The form collects the primary registrant's full name, wing, flat number, one family WhatsApp number, four included members plus any additional members, and either a transaction/reference ID or the payment date and time. The server calculates the amount; the browser cannot set it. No registration or Christmas data is deleted by the Pooja migration.
 
-Open `/pooja-admin.html` and sign in with `ADMIN_PASSWORD` to review payments. Approving a payment issues one unique family dinner coupon; rejecting it does not. Open the prefilled WhatsApp message, send it manually, then return to the dashboard and mark the coupon sent. WhatsApp delivery is not detectable by the site.
+Open `/pooja-admin.html` and sign in with `ADMIN_PASSWORD` to review payments. Approving a payment issues one unique family dinner coupon and a private view link. Preview the animated coupon, copy its link, or open a prefilled WhatsApp message containing the link; return to the dashboard and mark it sent after sharing.
 
 ## Run locally
 
@@ -16,6 +16,6 @@ The payment QR image is `satyanarayan-pooja-payment-qr.jpeg`; keep it flat and u
 
 Existing Christmas registration and Secret Santa tables, APIs, and admin files are retained; they are not used by the new homepage.
 
-On Vercel, configure `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` as private server environment variables before accepting registrations. Run the SQL migration against that same Supabase project first.
+On Vercel, configure `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` (or the integration-provided `SUPABASE_SECRET_KEY`) as private server environment variables before accepting registrations. Set `ADMIN_PASSWORD` separately. Run `supabase/pooja_2027.sql` against that same Supabase project after adding coupon links; the migration backfills secure links for already-approved coupons.
 
 `vercel.json` explicitly builds the `/api` handlers as Node functions and publishes the Pooja pages and their assets as static files. Keep the Vercel project root set to this repository root and redeploy after changing this configuration.
