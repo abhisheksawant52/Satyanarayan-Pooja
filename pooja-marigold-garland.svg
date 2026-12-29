@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" fill="none">
+  <defs>
+    <linearGradient id="thread" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#55714a"/><stop offset=".5" stop-color="#85764b"/><stop offset="1" stop-color="#55714a"/></linearGradient>
+    <radialGradient id="petal"><stop stop-color="#ffcf69"/><stop offset=".74" stop-color="#eb8e2e"/><stop offset="1" stop-color="#b9582d"/></radialGradient>
+    <g id="marigold">
+      <g fill="url(#petal)" stroke="#b65d2e" stroke-width=".8">
+        <ellipse cy="-13" rx="5" ry="9"/><ellipse cy="13" rx="5" ry="9"/>
+        <ellipse cx="-13" rx="9" ry="5"/><ellipse cx="13" rx="9" ry="5"/>
+        <ellipse cx="-9" cy="-9" rx="5" ry="8" transform="rotate(-45 -9 -9)"/>
+        <ellipse cx="9" cy="-9" rx="5" ry="8" transform="rotate(45 9 -9)"/>
+        <ellipse cx="-9" cy="9" rx="5" ry="8" transform="rotate(45 -9 9)"/>
+        <ellipse cx="9" cy="9" rx="5" ry="8" transform="rotate(-45 9 9)"/>
+      </g>
+      <circle r="5" fill="#ffd977" stroke="#bb672e" stroke-width="1"/>
+    </g>
+    <g id="leaf" fill="#6c915e" stroke="#456a4c" stroke-width=".8">
+      <path d="M0 0C-11-13-24-11-24-11-20 2-11 8 0 0Z"/><path d="M0 0C11-13 24-11 24-11 20 2 11 8 0 0Z"/>
+    </g>
+  </defs>
+  <path d="M0 5C130 9 154 74 272 78c130 4 167-54 329-53 157 1 195 54 326 53C1051 77 1081 8 1200 5" stroke="url(#thread)" stroke-width="3"/>
+  <g opacity=".96">
+    <use href="#leaf" x="102" y="33"/><use href="#leaf" x="246" y="73"/><use href="#leaf" x="375" y="54"/>
+    <use href="#leaf" x="516" y="30"/><use href="#leaf" x="671" y="31"/><use href="#leaf" x="816" y="60"/>
+    <use href="#leaf" x="957" y="68"/><use href="#leaf" x="1094" y="25"/>
+  </g>
+  <g>
+    <use href="#marigold" x="52" y="12"/><use href="#marigold" x="168" y="56"/>
+    <use href="#marigold" x="286" y="76"/><use href="#marigold" x="414" y="45"/>
+    <use href="#marigold" x="548" y="26"/><use href="#marigold" x="677" y="26"/>
+    <use href="#marigold" x="811" y="52"/><use href="#marigold" x="938" y="73"/>
+    <use href="#marigold" x="1059" y="49"/><use href="#marigold" x="1150" y="13"/>
+  </g>
+</svg>
