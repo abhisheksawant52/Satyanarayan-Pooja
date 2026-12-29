@@ -987,3 +987,27 @@ footer .site-credit { flex-basis: 100%; margin: 0; color: #ddc9bc; font-size: 11
   .pooja-home-page .hero .button-gold::before { top:-19px; height:126px; }
   .pooja-home-page .hero .button-gold:active::before { top:-19px; height:126px; }
 }
+.pooja-home-page .hero-initiative {
+  color:#ffe7bd;
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:clamp(19px,1.75vw,23px);
+  font-weight:700;
+  letter-spacing:.015em;
+  background:linear-gradient(105deg,#ffe7bd 0%,#ffd16e 25%,#ffc0a2 48%,#a9e0c5 68%,#ffe7bd 88%);
+  background-size:220% 100%;
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  text-shadow:0 0 10px #f4c57855;
+  animation:initiative-3d 5s ease-in-out infinite,initiative-colour-glow 6s ease-in-out infinite alternate;
+}
+@keyframes initiative-colour-glow {
+  0%,100% { background-position:0% 50%; filter:drop-shadow(0 0 5px #f4c57866); }
+  50% { background-position:100% 50%; filter:drop-shadow(0 0 8px #e4a8bd88); }
+}
+@media (max-width:520px) {
+  .pooja-home-page .hero-initiative { font-size:16px; line-height:1.35; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .pooja-home-page .hero-initiative { animation:none; background-position:0 50%; filter:none; }
+}
