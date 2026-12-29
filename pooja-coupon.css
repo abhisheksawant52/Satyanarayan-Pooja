@@ -145,3 +145,10 @@
 @media (max-width:520px) {
   .coupon-code-lotus { top:6px; right:6px; width:28px; height:28px; }
 }
+@media (hover:hover) and (pointer:fine) {
+  .ticket-detail { transition:transform .24s ease,box-shadow .24s ease; }
+  .ticket-detail:hover { z-index:2; box-shadow:0 12px 20px #48263020,inset 0 1px #ffffff; transform:perspective(600px) translateY(-3px) translateZ(16px) rotateX(1deg); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .ticket-detail { transition:none; }
+}
