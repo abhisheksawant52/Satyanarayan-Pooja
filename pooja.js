@@ -69,7 +69,20 @@ form.addEventListener('submit', async event => {
         paymentConfirmed: document.getElementById('paymentConfirmed').checked
       })
     });
-    const result = await response.json();
+    const responseText = await response.text();
+    let result;
+    try {
+      result = JSON.parse(responseText);
+    } catch (error) {
+      console.error('Registration API returned a non-JSON response.', response.status, responseText.slice(0, 200));
+      if (response.status === 404) {
+        throw new Error('The registration service is not available on this deployment. Please contact the Cultural Team.');
+      }
+      if (!response.ok) {
+        throw new Error('The registration service could not process your request. Please try again later.');
+      }
+      throw new Error('The registration service returned an unexpected response. Please try again later.');
+    }
     if (!response.ok) throw new Error(result.error || 'Could not submit your registration.');
     formStatus.textContent = `Thank you, ${result.fullName}. Your registration is received for ${result.familyMemberCount} people. Contribution: ${rupees.format(result.totalAmountRupees)}. The Cultural Team will verify your payment.`;
     form.reset();

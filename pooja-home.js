@@ -1,5 +1,5 @@
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const animatedSections = document.querySelectorAll('.detail-card, .invitation > img, .invitation > div, .contribution-copy');
+const animatedSections = document.querySelectorAll('.detail-card, .invitation > div, .contribution-copy');
 
 if (!reducedMotion && 'IntersectionObserver' in window) {
   const revealObserver = new IntersectionObserver(entries => {
@@ -17,68 +17,46 @@ if (!reducedMotion && 'IntersectionObserver' in window) {
 }
 
 const poojaMusic = document.getElementById('poojaMusic');
-const musicToggle = document.getElementById('poojaMusicToggle');
-const musicLabel = document.getElementById('poojaMusicLabel');
-const musicStatus = document.getElementById('poojaMusicStatus');
 const MUSIC_START_SECONDS = 27;
 
-if (poojaMusic && musicToggle && musicLabel && musicStatus) {
+if (poojaMusic) {
   poojaMusic.volume = 0.35;
 
-  function updateMusicButton() {
-    const isPlaying = !poojaMusic.paused;
-    musicToggle.setAttribute('aria-pressed', String(isPlaying));
-    musicLabel.textContent = isPlaying ? 'Pause devotional music' : 'Play devotional music';
+  function reportPlaybackFailure(error) {
+    if (error.name === 'NotAllowedError') {
+      console.info('Background music autoplay was blocked by the browser.');
+      return;
+    }
+
+    console.error('Could not play the devotional background music.', error);
   }
 
-  function reportAutoplayBlocked() {
-    musicStatus.textContent = 'Autoplay is blocked by this browser. Press the button to start the music.';
-  }
-
-  poojaMusic.addEventListener('loadedmetadata', () => {
+  function startMusic() {
     if (Number.isFinite(poojaMusic.duration) && poojaMusic.duration <= MUSIC_START_SECONDS) {
-      musicStatus.textContent = 'This audio track is too short to play from the selected start point.';
-      musicToggle.disabled = true;
+      console.error('The devotional background music is too short to play from the selected start point.');
       return;
     }
 
     poojaMusic.currentTime = MUSIC_START_SECONDS;
-    poojaMusic.play().catch(reportAutoplayBlocked);
-  }, { once: true });
+    poojaMusic.play().catch(reportPlaybackFailure);
+  }
 
-  poojaMusic.addEventListener('play', updateMusicButton);
-  poojaMusic.addEventListener('pause', updateMusicButton);
+  const musicMetadataReady = poojaMusic.readyState >= HTMLMediaElement.HAVE_METADATA;
+  if (!musicMetadataReady) {
+    poojaMusic.addEventListener('loadedmetadata', startMusic, { once: true });
+  }
+
   poojaMusic.addEventListener('error', () => {
-    musicStatus.textContent = 'The music could not be loaded.';
-    musicToggle.disabled = true;
+    console.error('The devotional background music could not be loaded.', poojaMusic.error);
   });
   poojaMusic.addEventListener('ended', () => {
     poojaMusic.currentTime = MUSIC_START_SECONDS;
-    poojaMusic.play().catch(reportAutoplayBlocked);
+    poojaMusic.play().catch(reportPlaybackFailure);
   });
 
-  musicToggle.addEventListener('click', async () => {
-    if (!poojaMusic.paused) {
-      poojaMusic.pause();
-      return;
-    }
-
-    if (poojaMusic.readyState < HTMLMediaElement.HAVE_METADATA ||
-        (Number.isFinite(poojaMusic.duration) && poojaMusic.duration <= MUSIC_START_SECONDS)) {
-      musicStatus.textContent = 'The music is still loading. Please wait a moment.';
-      return;
-    }
-
-    if (poojaMusic.currentTime < MUSIC_START_SECONDS || poojaMusic.currentTime >= poojaMusic.duration) {
-      poojaMusic.currentTime = MUSIC_START_SECONDS;
-    }
-    try {
-      await poojaMusic.play();
-      musicStatus.textContent = '';
-    } catch {
-      reportAutoplayBlocked();
-    }
-  });
-
-  poojaMusic.load();
+  if (musicMetadataReady) {
+    startMusic();
+  } else {
+    poojaMusic.load();
+  }
 }
