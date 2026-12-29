@@ -27,37 +27,3 @@ if (invitationSection && 'IntersectionObserver' in window) {
 } else if (invitationSection) {
   invitationSection.classList.add('is-lit');
 }
-
-const countdownValue = document.getElementById('eventCountdownValue');
-const countdownLabel = document.getElementById('eventCountdownLabel');
-if (countdownValue && countdownLabel) {
-  const eventDay = Date.UTC(2027, 0, 26);
-  const indiaDate = new Intl.DateTimeFormat('en-CA', {
-    timeZone: 'Asia/Kolkata',
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit'
-  });
-
-  function updateEventCountdown() {
-    const dateParts = Object.fromEntries(indiaDate.formatToParts(new Date())
-      .filter(part => part.type !== 'literal')
-      .map(part => [part.type, Number(part.value)]));
-    const today = Date.UTC(dateParts.year, dateParts.month - 1, dateParts.day);
-    const daysRemaining = Math.round((eventDay - today) / 86400000);
-
-    if (daysRemaining < 0) {
-      countdownValue.textContent = '—';
-      countdownLabel.textContent = 'event day has passed';
-    } else if (daysRemaining === 0) {
-      countdownValue.textContent = 'TODAY';
-      countdownLabel.textContent = 'pooja day';
-    } else {
-      countdownValue.textContent = String(daysRemaining);
-      countdownLabel.textContent = daysRemaining === 1 ? 'day to go' : 'days to go';
-    }
-  }
-
-  updateEventCountdown();
-  window.setInterval(updateEventCountdown, 60000);
-}
