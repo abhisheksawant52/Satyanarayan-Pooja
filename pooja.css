@@ -956,12 +956,14 @@ footer .site-credit { flex-basis: 100%; margin: 0; color: #ddc9bc; font-size: 11
 @media (prefers-reduced-motion:reduce) {
   .pooja-home-page .hero-initiative { animation:none; text-shadow:0 0 7px #f4c57873; }
 }
-.pooja-home-page .hero .button-gold { position:relative; border:1px solid #fff0c685; background:linear-gradient(155deg,#fff0c5 0%,#f4d184 48%,#e7b454 100%); box-shadow:inset 0 2px 0 #fff8d9, inset 0 -3px 0 #c88d3b, 0 6px 0 #914a37, 0 12px 22px #28131e52; transform:perspective(700px) rotateX(7deg); transform-style:preserve-3d; transition:transform .18s ease,box-shadow .18s ease,filter .18s ease; }
+.pooja-home-page .hero .button-gold { position:relative; isolation:isolate; border:1px solid #fff0c685; background:linear-gradient(155deg,#fff0c5 0%,#f4d184 48%,#e7b454 100%); box-shadow:inset 0 2px 0 #fff8d9, inset 0 -3px 0 #c88d3b, 0 7px 0 #914a37, 0 14px 24px #28131e5c; transform:perspective(520px) rotateX(13deg) rotateY(-3deg) translateZ(10px); transform-style:preserve-3d; transition:transform .2s ease,box-shadow .2s ease,filter .2s ease; }
+.pooja-home-page .hero .button-gold::before { position:absolute; z-index:-1; right:4px; bottom:-9px; left:4px; height:14px; border:1px solid #a45d38; border-radius:0 0 15px 15px; background:linear-gradient(180deg,#c9833d,#864733); box-shadow:0 5px 9px #28131e35; content:""; transform:rotateX(-18deg); transform-origin:top center; transition:height .2s ease,bottom .2s ease; }
 .pooja-home-page .hero .button-gold::after { position:absolute; top:5px; left:16px; width:38%; height:2px; border-radius:50%; background:#fffce4c9; content:""; filter:blur(.3px); pointer-events:none; }
 @media (hover:hover) and (pointer:fine) {
-  .pooja-home-page .hero .button-gold:hover { box-shadow:inset 0 2px 0 #fff8d9,inset 0 -3px 0 #c88d3b,0 9px 0 #914a37,0 17px 26px #28131e5c; transform:perspective(700px) translateY(-3px) rotateX(4deg) rotateY(-2deg); }
+  .pooja-home-page .hero .button-gold:hover { box-shadow:inset 0 2px 0 #fff8d9,inset 0 -3px 0 #c88d3b,0 10px 0 #914a37,0 19px 30px #28131e66; transform:perspective(520px) translateY(-4px) rotateX(8deg) rotateY(-6deg) translateZ(14px); }
 }
-.pooja-home-page .hero .button-gold:active { box-shadow:inset 0 2px 0 #fff8d9,inset 0 -1px 0 #c88d3b,0 2px 0 #914a37,0 4px 9px #28131e38; transform:perspective(700px) translateY(4px) rotateX(2deg) scale(.985); }
+.pooja-home-page .hero .button-gold:active { box-shadow:inset 0 2px 0 #fff8d9,inset 0 -1px 0 #c88d3b,0 2px 0 #914a37,0 4px 9px #28131e38; transform:perspective(520px) translateY(5px) rotateX(5deg) scale(.985); }
+.pooja-home-page .hero .button-gold:active::before { bottom:-5px; height:8px; }
 @media (prefers-reduced-motion:reduce) {
   .pooja-home-page .hero .button-gold { transform:none; transition:none; }
 }
