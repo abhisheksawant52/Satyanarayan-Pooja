@@ -898,3 +898,42 @@ footer .site-credit { flex-basis: 100%; margin: 0; color: #ddc9bc; font-size: 11
   .detail-event-diya { animation:none; }
   .amount-summary strong.is-updating { animation:none; }
 }
+@media (max-width:800px) {
+  .pooja-home-page .section-wrap { padding-top:56px; padding-bottom:56px; }
+  .pooja-home-page .section-heading { margin-bottom:22px; }
+  .pooja-home-page .community-board { padding-top:52px; padding-bottom:54px; }
+  .pooja-home-page .detail-grid { gap:14px; }
+  .pooja-home-page .detail-card { min-height:0; padding-top:23px; padding-bottom:23px; }
+  .pooja-home-page .contribution { gap:14px; }
+  .pooja-home-page .contribution-art { width:min(68vw,290px); margin-top:-18px; }
+  .pooja-home-page .contribution-lead { margin:11px 0 17px; }
+  .pooja-home-page .venue-illustration { margin:13px auto -10px; }
+  .pooja-home-page .venue-illustration img { width:min(100%,310px); max-height:330px; }
+  .pooja-home-page .closing-invitation { min-height:0; padding-top:30px; padding-bottom:calc(68px + env(safe-area-inset-bottom)); }
+  .pooja-home-page .closing-character { width:min(100%,132px); max-height:230px; }
+  .pooja-home-page .closing-diya { width:min(100%,110px); }
+  .registration.registration-page { gap:22px; padding-top:46px; padding-bottom:46px; }
+  .registration-page .registration-intro { padding-top:0; }
+  .registration-page .registration-note { margin-top:17px; padding-top:14px; }
+}
+@media (max-width:520px) {
+  .pooja-home-page .section-wrap { padding:44px 18px; }
+  .pooja-home-page .section-heading { margin-bottom:18px; }
+  .pooja-home-page .community-board { padding-top:42px; padding-bottom:44px; }
+  .pooja-home-page .community-board .section-heading { margin-bottom:18px; }
+  .pooja-home-page .event-rangoli { width:58px; margin:-3px auto 12px; }
+  .pooja-home-page .detail-grid { gap:11px; }
+  .pooja-home-page .detail-card { padding-top:19px; padding-bottom:19px; }
+  .pooja-home-page .venue-illustration { margin:9px auto -6px; }
+  .pooja-home-page .venue-illustration img { width:min(100%,270px); max-height:285px; }
+  .pooja-home-page .contribution-lead { margin:9px 0 14px; }
+  .pooja-home-page .price-example { margin:9px 0; }
+  .pooja-home-page .contribution-cta { margin-top:2px; }
+  .pooja-home-page .contribution-art { width:min(62vw,235px); margin-top:-22px; }
+  .pooja-home-page .closing-invitation { padding:23px 18px calc(60px + env(safe-area-inset-bottom)); }
+  .pooja-home-page .closing-character { width:min(100%,112px); max-height:178px; }
+  .pooja-home-page .closing-diya { width:70px; margin:-5px auto 3px; }
+  .pooja-home-page .closing-copy > p:not(.eyebrow) { margin:8px auto 13px; }
+  .registration.registration-page { gap:18px; padding:38px 5% 40px; }
+  .registration-page .registration-note { margin-top:14px; padding-top:12px; }
+}
