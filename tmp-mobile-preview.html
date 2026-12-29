@@ -11,12 +11,10 @@
 <body class="pooja-home-page">
   <section class="event-countdown" aria-labelledby="eventCountdownTitle">
     <div class="event-countdown-card">
-      <div class="countdown-copy-header">
-        <p class="eyebrow eyebrow-dark">OUR COMMUNITY GATHERING</p>
-        <div class="countdown-calendar" aria-label="26 January 2027">
-          <img src="pooja-calendar-tile-3d.png?v=calendar-1" alt="">
-          <span class="countdown-calendar-month">JAN</span><strong>26</strong><span class="countdown-calendar-year">2027</span>
-        </div>
+      <div class="countdown-copy-header"><p class="eyebrow eyebrow-dark">OUR COMMUNITY GATHERING</p></div>
+      <div class="countdown-calendar" aria-label="26 January 2027">
+        <img src="pooja-calendar-tile-3d.png?v=calendar-1" alt="">
+        <span class="countdown-calendar-month">JAN</span><strong>26</strong><span class="countdown-calendar-year">2027</span>
       </div>
       <div class="countdown-copy">
         <h2 id="eventCountdownTitle">Satyanarayan Pooja</h2>
@@ -26,7 +24,4 @@
     </div>
   </section>
 </body>
-<script>
-window.addEventListener('load',()=>{const s=['.event-countdown','.event-countdown-card','.countdown-copy-header','.countdown-copy-header .eyebrow','.countdown-calendar'];document.body.insertAdjacentHTML('beforeend','<pre id="layout-debug">'+s.map(q=>{const e=document.querySelector(q),r=e.getBoundingClientRect();return q+': x='+Math.round(r.x)+' w='+Math.round(r.width)+' right='+Math.round(r.right)}).join('\n')+'</pre>')});
-</script>
 </html>
