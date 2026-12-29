@@ -1,8 +1,9 @@
-const { createPoojaRegistration } = require('../lib/supabase');
+const { createPoojaRegistration, findPoojaRegistrationDuplicate } = require('../lib/supabase');
 
 const BASE_AMOUNT_RUPEES = 1200;
 const INCLUDED_MEMBERS = 4;
 const EXTRA_MEMBER_AMOUNT_RUPEES = 200;
+const DUPLICATE_REGISTRATION_MESSAGE = 'Already registered. This full name or WhatsApp number is already registered. Please contact the Cultural Team if you need to update your details.';
 
 function isValidPaymentDateTime(value) {
   if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(value)) return false;
@@ -56,6 +57,9 @@ module.exports = async function handler(req, res) {
     Math.max(0, familyMemberCount - INCLUDED_MEMBERS) * EXTRA_MEMBER_AMOUNT_RUPEES;
 
   try {
+    if (await findPoojaRegistrationDuplicate({ fullName, contactWhatsapp })) {
+      return res.status(409).json({ error: DUPLICATE_REGISTRATION_MESSAGE, alreadyRegistered: true });
+    }
     await createPoojaRegistration({
       fullName,
       wing,
@@ -76,6 +80,9 @@ module.exports = async function handler(req, res) {
     });
   } catch (error) {
     console.error(error.message);
+    if (/godrej_nest_pooja_2027_(name|whatsapp)_unique_idx/i.test(error.databaseDetail || '')) {
+      return res.status(409).json({ error: DUPLICATE_REGISTRATION_MESSAGE, alreadyRegistered: true });
+    }
     return res.status(503).json({
       error: 'We could not submit your registration. Please try again or contact the Cultural Team.'
     });

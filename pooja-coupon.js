@@ -31,6 +31,7 @@ async function loadCoupon() {
     couponLoading.hidden = true;
     dinnerCoupon.hidden = false;
     couponMain.setAttribute('aria-busy', 'false');
+    requestAnimationFrame(() => dinnerCoupon.classList.add('is-visible'));
   } catch (error) {
     showCouponError(error.message || 'Could not load this coupon. Please try again later.');
   }
