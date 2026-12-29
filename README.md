@@ -17,3 +17,5 @@ The payment QR image is `satyanarayan-pooja-payment-qr.jpeg`. The Pooja illustra
 Existing Christmas registration and Secret Santa tables, APIs, and admin files are retained; they are not used by the new homepage.
 
 On Vercel, configure `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` as private server environment variables before accepting registrations. Run the SQL migration against that same Supabase project first.
+
+`vercel.json` explicitly builds the `/api` handlers as Node functions and publishes the Pooja pages and their assets as static files. Keep the Vercel project root set to this repository root and redeploy after changing this configuration.
