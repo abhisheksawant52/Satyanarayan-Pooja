@@ -570,3 +570,32 @@ footer .site-credit { flex-basis: 100%; margin: 0; color: #ddc9bc; font-size: 11
   .community-row { grid-template-columns: minmax(0,1fr) auto; gap: 10px; padding: 14px 8px; }
   .community-status { padding-right: 16px; padding-left: 16px; text-align: left; }
 }
+
+.heading-icon { display:inline-grid !important; width:25px; height:25px; margin:0 7px 0 0 !important; place-items:center; border:1px solid currentColor; border-radius:50%; font-size:13px; letter-spacing:0; vertical-align:middle; }
+.heading-icon-rose { color:#a84b68; background:#fff0f4; }
+.heading-icon-teal { color:#397680; background:#edf5f7; }
+.heading-icon-gold { color:#94622d; background:#fff5dc; }
+.community-badge-icon { display:inline-grid; width:14px; height:14px; margin-right:5px; place-items:center; font-size:10px; font-weight:800; }
+.community-progress { position:relative; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; margin:5px 0 0; padding:0; list-style:none; }
+.community-progress::before { position:absolute; top:9px; right:10%; left:10%; height:2px; background:linear-gradient(90deg,#8ebc91,#e2bd72,#d9d2c7); content:""; }
+.community-progress-step { position:relative; z-index:1; display:flex; min-width:0; align-items:center; gap:5px; color:#796c6b; font-size:9px; line-height:1.25; }
+.community-progress-marker { display:grid; flex:0 0 19px; width:19px; height:19px; place-items:center; border:1px solid #d9d2c7; border-radius:50%; color:#6e625d; background:#f5f0e8; font-size:9px; font-weight:700; }
+.community-progress-step.is-complete { color:#356844; }
+.community-progress-step.is-complete .community-progress-marker { border-color:#92bd98; color:#fff; background:#4d8a5b; }
+.community-progress-step.is-current { color:#78591c; }
+.community-progress-step.is-current .community-progress-marker { border-color:#d9ae5e; color:#5e4313; background:#fff0c9; }
+.community-progress-step.is-rejected { color:#963a34; }
+.community-progress-step.is-rejected .community-progress-marker { border-color:#d99c92; color:#fff; background:#b94f48; }
+.community-progress-step.is-waiting .community-progress-marker { color:#786b68; background:#f4f0e9; }
+.community-progress-label { min-width:0; overflow-wrap:anywhere; }
+.mobile-shortcuts { display:none; }
+@media (max-width:800px) {
+  .pooja-home-page { padding-bottom:calc(62px + env(safe-area-inset-bottom)); }
+  .mobile-shortcuts { position:fixed; z-index:40; right:0; bottom:0; left:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); padding:7px 10px calc(7px + env(safe-area-inset-bottom)); border-top:1px solid #e7d7c3; background:#fffdf8f5; box-shadow:0 -8px 28px #321b2417; backdrop-filter:blur(14px); }
+  .mobile-shortcuts a { display:grid; min-height:45px; align-content:center; justify-items:center; gap:2px; border-radius:7px; color:#4a1f2c; font-size:10px; font-weight:700; text-decoration:none; }
+  .mobile-shortcuts a:active { background:#f8eee0; }
+  .mobile-shortcuts a span { color:#a76a39; font-size:16px; line-height:1; }
+  .community-progress { gap:3px; }
+  .community-progress-step { gap:4px; font-size:8px; }
+  .community-progress-marker { flex-basis:17px; width:17px; height:17px; }
+}
