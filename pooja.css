@@ -98,19 +98,21 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 .detail-card p:last-child { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
 
 .pooja-home-page .event-countdown { max-width: 1240px; margin: auto; padding: 34px 34px 20px; }
-.event-countdown-card { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: 170px minmax(0,1fr); align-items: center; gap: 27px; min-height: 180px; padding: 18px 24px 18px 18px; border: 1px solid #e8d4b2; border-radius: 22px; background: linear-gradient(125deg,#fffdf8,#fbf1df 70%,#f5e5c8); box-shadow: 0 18px 45px #4922320d,inset 0 1px #fff; }
-.countdown-number { position: relative; z-index: 1; display: grid; min-height: 142px; align-content: center; justify-items: center; border: 1px solid #a56e4a; border-radius: 17px; color: #ffe3a2; background: radial-gradient(circle at 50% 0,#b3685a55,transparent 70%),linear-gradient(145deg,#74384b,#4b2638); box-shadow: 0 12px 24px #48223024,inset 0 1px #ffffff28; }
-.countdown-number strong { font: 700 clamp(55px,7vw,75px)/.95 "Cormorant Garamond",var(--serif); letter-spacing: -.05em; text-shadow: 0 4px 14px #160d1838; }
-.countdown-number span { margin-top: 7px; color: #f8e9d4; font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+.event-countdown-card { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns:minmax(0,1.2fr) minmax(0,.9fr); align-items: center; gap: 27px; min-height: 180px; padding: 24px; border: 1px solid #e8d4b2; border-radius: 22px; background: linear-gradient(125deg,#fffdf8,#fbf1df 70%,#f5e5c8); box-shadow: 0 18px 45px #4922320d,inset 0 1px #fff; }
+.countdown-units { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px; }
+.countdown-unit { display: grid; min-width: 0; min-height: 92px; align-content: center; justify-items: center; padding: 8px 4px; border: 1px solid #a56e4a; border-radius: 13px; color: #ffe3a2; background: radial-gradient(circle at 50% 0,#b3685a55,transparent 70%),linear-gradient(145deg,#74384b,#4b2638); box-shadow: 0 9px 18px #48223020,inset 0 1px #ffffff28; }
+.countdown-unit strong { font: 700 clamp(25px,3.4vw,42px)/1 "Cormorant Garamond",var(--serif); letter-spacing: -.04em; text-shadow: 0 3px 10px #160d1838; font-variant-numeric: tabular-nums; }
+.countdown-unit span { margin-top: 6px; color: #f8e9d4; font-size: 8px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
 .countdown-copy { position: relative; z-index: 1; }
 .countdown-copy .eyebrow { margin: 0 0 7px; font-size: 9px; letter-spacing: .16em; }
 .countdown-copy h2 { margin: 0; color: var(--ink); font: 600 clamp(25px,3vw,36px)/1.12 "Cormorant Garamond",var(--serif); }
 .countdown-when { margin: 10px 0 4px; color: #63394a; font-size: 14px; font-weight: 700; }
 .countdown-where { margin: 0; color: #6a5a56; font-size: 12px; }
 .countdown-where span { margin-right: 5px; color: #bd8749; }
+.countdown-note { margin: 7px 0 0; color: #866e5e; font-size: 9px; line-height: 1.45; }
 .countdown-orbit { position: absolute; z-index: 0; top: -105px; right: -65px; width: 245px; aspect-ratio: 1; border: 1px solid #c1935b30; border-radius: 50%; box-shadow: 0 0 0 18px #c1935b0c,0 0 0 38px #c1935b08; transform: rotateX(68deg) rotateY(-16deg); }
-.event-countdown-card:hover .countdown-number { transform: translateZ(14px) rotateY(-2deg); }
-.countdown-number { transition: transform .35s cubic-bezier(.2,.7,.25,1); }
+.event-countdown-card:hover .countdown-unit { transform: translateZ(12px) rotateY(-1deg); }
+.countdown-unit { transition: transform .35s cubic-bezier(.2,.7,.25,1); }
 
 .invitation { position: relative; display: grid; grid-template-columns: minmax(0,1.05fr) minmax(300px,.95fr); align-items: center; gap: clamp(28px,5vw,76px); min-height: 610px; overflow: hidden; padding: 70px max(8%,calc((100vw - 1050px)/2)); color: var(--ink); background: linear-gradient(135deg,#fffaf0,#f6e5c4); }
 .invitation::before { position: absolute; z-index: 0; top: 50%; right: 3%; width: min(48vw,560px); aspect-ratio: 1; border-radius: 50%; content: ""; pointer-events: none; background: radial-gradient(circle,#e9ad4b35 0%,#e9ad4b13 46%,transparent 72%); transform: translateY(-50%); opacity: .35; }
@@ -626,20 +628,23 @@ footer .site-credit { flex-basis: 100%; margin: 0; color: #ddc9bc; font-size: 11
 }
 
 @media (max-width:800px) {
-  .event-countdown-card { grid-template-columns:138px minmax(0,1fr); gap:20px; }
+  .event-countdown-card { grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:16px; }
   .closing-invitation { grid-template-columns:minmax(0,1fr) 145px; gap:20px; }
   .closing-diya { width:min(100%,140px); }
 }
 @media (max-width:520px) {
   .pooja-home-page .event-countdown { padding:17px 15px 5px; }
-  .event-countdown-card { grid-template-columns:86px minmax(0,1fr); gap:12px; min-height:118px; padding:11px; border-radius:15px; }
-  .countdown-number { min-height:94px; border-radius:12px; }
-  .countdown-number strong { font-size:43px; }
-  .countdown-number span { max-width:72px; margin-top:4px; font-size:7px; letter-spacing:.1em; text-align:center; }
+  .event-countdown-card { grid-template-columns:1fr; gap:12px; min-height:0; padding:13px; border-radius:15px; }
+  .countdown-copy { grid-row:1; }
+  .countdown-units { grid-row:2; gap:6px; }
+  .countdown-unit { min-height:62px; padding:6px 2px; border-radius:9px; }
+  .countdown-unit strong { font-size:clamp(21px,6.2vw,29px); }
+  .countdown-unit span { margin-top:4px; font-size:6.5px; letter-spacing:.05em; }
   .countdown-copy .eyebrow { margin-bottom:5px; font-size:7px; letter-spacing:.11em; }
   .countdown-copy h2 { font-size:20px; }
   .countdown-when { margin:6px 0 3px; font-size:11px; }
   .countdown-where { font-size:10px; line-height:1.45; }
+  .countdown-note { margin-top:5px; font-size:8px; }
   .countdown-orbit { top:-85px; right:-105px; width:190px; }
   .closing-invitation { grid-template-columns:1fr; justify-items:center; gap:2px; min-height:0; padding:40px 22px calc(94px + env(safe-area-inset-bottom)); text-align:center; }
   .closing-diya { grid-row:1; width:112px; margin-bottom:8px; }
