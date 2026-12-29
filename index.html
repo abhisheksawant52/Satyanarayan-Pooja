@@ -33,7 +33,11 @@
     <section class="hero" id="home">
       <span class="hero-mandala" aria-hidden="true"></span>
       <img class="hero-toran" src="pooja-toran-corners-3d.png?v=toran-2" alt="" aria-hidden="true" width="1800" height="900">
-      <img class="hero-art" src="family-pooja-3d.png?v=family-art-2" alt="Three-dimensional Indian family of three praying together in namaste before a decorated Satyanarayan Pooja altar">
+      <div class="hero-art-stage">
+        <img class="hero-art" src="family-pooja-3d.png?v=family-art-2" alt="Three-dimensional Indian family of three praying together in namaste before a decorated Satyanarayan Pooja altar">
+        <img class="hero-flower-trim hero-flower-trim-top" src="pooja-marigold-garland.svg" alt="" aria-hidden="true">
+        <img class="hero-flower-trim hero-flower-trim-bottom" src="pooja-marigold-garland.svg" alt="" aria-hidden="true">
+      </div>
       <div class="hero-content">
         <p class="eyebrow"><span></span> WITH DEVOTION AND TOGETHERNESS</p>
         <div class="hero-organizer">
@@ -58,6 +62,12 @@
           <div class="countdown-unit"><strong id="eventCountdownSeconds">--</strong><span>Seconds</span></div>
         </div>
         <div class="countdown-copy">
+          <div class="countdown-calendar" aria-label="26 January 2027">
+            <img src="pooja-calendar-tile-3d.png?v=calendar-1" alt="" aria-hidden="true" width="1536" height="1024">
+            <span class="countdown-calendar-month">JAN</span>
+            <strong>26</strong>
+            <span class="countdown-calendar-year">2027</span>
+          </div>
           <p class="eyebrow eyebrow-dark">OUR COMMUNITY GATHERING</p>
           <h2 id="eventCountdownTitle">Satyanarayan Pooja</h2>
           <p class="countdown-when"><time datetime="2027-01-26">Tuesday, 26 January 2027</time></p>
@@ -126,7 +136,7 @@
       </div>
       <figure class="venue-illustration">
         <img src="godrej-nest-venue-3d.png?v=3d-art-2" alt="Three-dimensional Godrej Nest residential towers with warm balcony lighting and the seventh-floor podium highlighted">
-        <button class="venue-floor-marker" type="button" aria-expanded="false" aria-controls="venueMapInfo"><span>7F</span><small>PODIUM LAWN</small></button>
+        <button class="venue-floor-marker" type="button" aria-expanded="false" aria-controls="venueMapInfo"><span class="venue-pin-icon" aria-hidden="true"></span><span>7F</span><small>PODIUM LAWN</small></button>
         <div class="venue-map-details" id="venueMapInfo" role="status" hidden>
           <strong>7th Floor Podium Lawn</strong>
           <span>Godrej Nest · Satyanarayan Pooja</span>
@@ -140,10 +150,13 @@
         <p class="eyebrow eyebrow-dark"><span class="heading-icon heading-icon-gold" aria-hidden="true">₹</span>FAMILY CONTRIBUTION</p>
         <h2 id="contributionTitle">A simple way<br>to take part.</h2>
         <p class="contribution-lead">The family contribution includes dinner for up to four people.</p>
-        <div class="price-card">
-          <div><span>Family contribution</span><strong>₹1,200</strong><small>Includes dinner for up to 4 people</small></div>
-          <div class="price-divider"></div>
-          <div><span>Each additional person</span><strong>+ ₹200</strong><small>Per person beyond the first four</small></div>
+        <div class="contribution-price-row">
+          <div class="price-card">
+            <div><span>Family contribution</span><strong>₹1,200</strong><small>Includes dinner for up to 4 people</small></div>
+            <div class="price-divider"></div>
+            <div><span>Each additional person</span><strong>+ ₹200</strong><small>Per person beyond the first four</small></div>
+          </div>
+          <img class="contribution-prasadam-art" src="pooja-prasadam-bowl-3d.png?v=prasadam-1" alt="Three-dimensional brass bowl of prasadam ladoos and fruit" width="1536" height="1024" loading="lazy">
         </div>
         <p class="price-example">For example: 6 family members = ₹1,600</p>
         <a class="button button-gold contribution-cta" href="/pooja-register.html">Continue to registration <span aria-hidden="true">↗</span></a>

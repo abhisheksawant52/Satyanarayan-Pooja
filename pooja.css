@@ -743,3 +743,54 @@ footer .site-credit { flex-basis: 100%; margin: 0; color: #ddc9bc; font-size: 11
   .event-rangoli.is-rangoli-visible { animation:none; opacity:1; transform:none; }
   .rangoli-ring-outer,.rangoli-ring-middle { animation:none; }
 }
+
+/* Small 3D details for the event, contribution panel, and coupon. */
+.hero-art-stage { position:relative; z-index:1; grid-column:2; grid-row:1; justify-self:end; width:min(100%,500px); transform-style:preserve-3d; }
+.hero-art-stage .hero-art { display:block; width:100%; max-height:630px; }
+.hero-flower-trim { position:absolute; z-index:2; width:46%; height:auto; opacity:.86; pointer-events:none; filter:drop-shadow(0 4px 5px #2c15231f); }
+.hero-flower-trim-top { top:1%; right:-1%; transform:rotate(-5deg); }
+.hero-flower-trim-bottom { bottom:0; left:-2%; transform:rotate(175deg); }
+.venue-pin-icon { position:relative; z-index:1; display:inline-block; flex:0 0 17px; width:17px; height:17px; margin-right:1px; border:1px solid #ffe5a3; border-radius:50% 50% 50% 2px; background:linear-gradient(145deg,#ffd77d,#cb7938 70%,#7c3e42); box-shadow:inset 2px 2px 3px #fff8,0 3px 6px #24131b60; transform:rotate(-45deg) translateZ(5px); }
+.venue-pin-icon::after { position:absolute; inset:5px; border:1px solid #fff1c8; border-radius:50%; background:radial-gradient(circle at 35% 30%,#fff9de,#e5b456 72%); content:""; }
+.countdown-copy { min-height:128px; padding-right:82px; }
+.countdown-calendar { position:absolute; top:0; right:0; display:grid; width:70px; aspect-ratio:1; align-content:center; justify-items:center; color:#71374a; filter:drop-shadow(0 5px 5px #38202d23); transform:perspective(420px) rotateY(-8deg) rotateX(2deg); animation:calendar-hover 6s ease-in-out infinite; }
+.countdown-calendar img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; mix-blend-mode:screen; }
+.countdown-calendar-month,.countdown-calendar-year,.countdown-calendar strong { position:relative; z-index:1; }
+.countdown-calendar-month { margin-top:17px; color:#8c5638; font-size:8px; font-weight:800; letter-spacing:.12em; }
+.countdown-calendar strong { margin-top:1px; font:700 24px/.95 "Cormorant Garamond",var(--serif); }
+.countdown-calendar-year { margin-top:2px; color:#815c49; font-size:7px; font-weight:700; letter-spacing:.08em; }
+@keyframes calendar-hover { 0%,100% { translate:0 0; } 50% { translate:0 -4px; } }
+.contribution-price-row { display:flex; align-items:center; gap:9px; max-width:690px; }
+.contribution-price-row .price-card { flex:1 1 auto; min-width:0; }
+.contribution-prasadam-art { display:block; flex:0 0 112px; width:112px; height:92px; object-fit:contain; mix-blend-mode:screen; filter:drop-shadow(0 8px 8px #39202a24); transform-origin:50% 70%; animation:pooja-float 7s ease-in-out infinite; }
+.approved-lotus { display:block; flex:0 0 20px; width:20px; height:20px; object-fit:contain; margin:-4px 0 -4px -3px; mix-blend-mode:screen; filter:drop-shadow(0 1px 2px #70403250); }
+.coupon-flower-trim { display:block; width:min(76%,300px); height:auto; max-height:24px; margin:12px auto; opacity:.83; filter:drop-shadow(0 3px 4px #48263018); }
+.coupon-flower-trim-bottom { margin-top:8px; transform:rotate(180deg); }
+@media (max-width:800px) {
+  .hero-art-stage { order:2; align-self:center; justify-self:center; width:min(76vw,360px); margin-top:34px; }
+  .hero-art-stage .hero-art { width:100%; max-height:none; margin:0; }
+  .pooja-home-page .hero-art-stage { width:min(78vw,380px); }
+  .countdown-copy { min-height:114px; padding-right:72px; }
+  .countdown-calendar { width:62px; }
+  .contribution-price-row { align-items:flex-start; }
+  .contribution-prasadam-art { flex-basis:90px; width:90px; height:82px; }
+}
+@media (max-width:520px) {
+  .hero-art-stage { width:min(82vw,340px); margin-top:28px; }
+  .pooja-home-page .hero-art-stage { width:min(82vw,340px); }
+  .countdown-copy { min-height:93px; padding-right:52px; }
+  .countdown-calendar { top:1px; width:46px; }
+  .countdown-calendar-month { margin-top:12px; font-size:6px; }
+  .countdown-calendar strong { font-size:17px; }
+  .countdown-calendar-year { font-size:5px; }
+  .contribution-price-row { gap:3px; }
+  .contribution-price-row .price-card { grid-template-columns:1fr; gap:8px; padding:9px; }
+  .contribution-price-row .price-card div:not(.price-divider) { padding:9px; }
+  .contribution-price-row .price-card .price-divider { display:none; }
+  .contribution-prasadam-art { flex-basis:64px; width:64px; height:74px; }
+  .approved-lotus { flex-basis:15px; width:15px; height:15px; }
+  .coupon-flower-trim { width:min(82%,250px); max-height:18px; margin:8px auto; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .countdown-calendar,.contribution-prasadam-art { animation:none; }
+}

@@ -96,3 +96,10 @@
   .coupon-ticket { border-radius:0; box-shadow:none; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
 }
 @media (prefers-reduced-motion:reduce) { .dinner-coupon { opacity:1; transform:none; } *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important; } }
+.approved-lotus { display:block; flex:0 0 20px; width:20px; height:20px; object-fit:contain; margin:-4px 0 -4px -3px; mix-blend-mode:screen; filter:drop-shadow(0 1px 2px #70403250); }
+.coupon-flower-trim { display:block; width:min(76%,300px); height:auto; max-height:24px; margin:12px auto; opacity:.83; filter:drop-shadow(0 3px 4px #48263018); }
+.coupon-flower-trim-bottom { margin-top:8px; transform:rotate(180deg); }
+@media (max-width:520px) {
+  .approved-lotus { flex-basis:15px; width:15px; height:15px; }
+  .coupon-flower-trim { width:min(82%,250px); max-height:18px; margin:8px auto; }
+}
