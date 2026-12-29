@@ -12,7 +12,6 @@
     { "src": "satyanarayan-pooja-hero.svg", "use": "@vercel/static" },
     { "src": "pooja-*.svg", "use": "@vercel/static" },
     { "src": "satyanarayan-pooja-devotional-photo.png", "use": "@vercel/static" },
-    { "src": "satyanarayan-pooja-hero-background.jpg", "use": "@vercel/static" },
     { "src": "pooja-invitation-art.png", "use": "@vercel/static" },
     { "src": "satyanarayan-pooja-payment-qr.jpeg", "use": "@vercel/static" },
     { "src": "satyanarayan-pooja-background-raga.mp3", "use": "@vercel/static" }

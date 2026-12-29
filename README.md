@@ -12,7 +12,7 @@ Open `/pooja-admin.html` and sign in with `ADMIN_PASSWORD` to review payments. A
 2. Copy `.env.example` to `.env` and set `ADMIN_PASSWORD`, `SUPABASE_URL`, and `SUPABASE_SERVICE_ROLE_KEY`. Keep the service-role key server-only and do not commit it.
 3. Run `npm start` and open `http://localhost:3000`.
 
-The payment QR image is `satyanarayan-pooja-payment-qr.jpeg`. The hero background is a locally composed 1920×1080 image using the supplied devotional artwork; the invitation section uses the supplied floral Pooja poster as a full-height background.
+The payment QR image is `satyanarayan-pooja-payment-qr.jpeg`. The hero displays the supplied devotional artwork in a responsive image panel; the invitation section uses the supplied floral Pooja poster as a full-height background.
 
 Existing Christmas registration and Secret Santa tables, APIs, and admin files are retained; they are not used by the new homepage.
 

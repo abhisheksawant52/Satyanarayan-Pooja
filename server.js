@@ -22,7 +22,7 @@ const routes = {
   'DELETE /api/admin/draw': require('./api/admin/draw'),
   'GET /api/draw': require('./api/draw')
 };
-const publicFiles = new Set(['index.html', 'pooja-register.html', 'admin.html', 'santa.html', 'pooja-admin.html', 'pooja.css', 'pooja.js', 'pooja-home.js', 'pooja-admin.css', 'pooja-admin.js', 'admin.css', 'santa.css', 'santa-animations.css', 'admin.js', 'santa.js', 'satyanarayan-pooja-hero.svg', 'pooja-kalash.svg', 'pooja-diya.svg', 'satyanarayan-pooja-devotional-photo.png', 'satyanarayan-pooja-hero-background.jpg', 'pooja-invitation-art.png', 'satyanarayan-pooja-payment-qr.jpeg', 'satyanarayan-pooja-background-raga.mp3', 'secret-santa-jingle-bells.mp3']);
+const publicFiles = new Set(['index.html', 'pooja-register.html', 'admin.html', 'santa.html', 'pooja-admin.html', 'pooja.css', 'pooja.js', 'pooja-home.js', 'pooja-admin.css', 'pooja-admin.js', 'admin.css', 'santa.css', 'santa-animations.css', 'admin.js', 'santa.js', 'satyanarayan-pooja-hero.svg', 'pooja-kalash.svg', 'pooja-diya.svg', 'satyanarayan-pooja-devotional-photo.png', 'pooja-invitation-art.png', 'satyanarayan-pooja-payment-qr.jpeg', 'satyanarayan-pooja-background-raga.mp3', 'secret-santa-jingle-bells.mp3']);
 const mime = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.png': 'image/png', '.jpeg': 'image/jpeg', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.mp3': 'audio/mpeg' };
 
 function readJson(req) {
