@@ -32,6 +32,8 @@ const poojaMusic = document.getElementById('poojaMusic');
 const MUSIC_START_SECONDS = 0;
 
 if (poojaMusic) {
+  const mobilePlayback = window.matchMedia('(pointer: coarse)').matches;
+  poojaMusic.muted = mobilePlayback;
   poojaMusic.volume = 0.35;
   let startPointSet = false;
   let playbackRequested = false;
@@ -56,6 +58,11 @@ if (poojaMusic) {
   }
 
   function retryMusicFromGesture() {
+    if (mobilePlayback) poojaMusic.muted = false;
+    if (!poojaMusic.paused) {
+      removeMusicGestureListeners();
+      return;
+    }
     startMusic();
   }
 
@@ -73,7 +80,7 @@ if (poojaMusic) {
 
     playbackRequested = true;
     poojaMusic.play().then(() => {
-      removeMusicGestureListeners();
+      if (!poojaMusic.muted) removeMusicGestureListeners();
     }).catch(reportPlaybackFailure);
   }
 
