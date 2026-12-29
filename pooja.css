@@ -848,3 +848,39 @@ footer .site-credit { flex-basis: 100%; margin: 0; color: #ddc9bc; font-size: 11
   .contribution-coin::before { animation:none; }
   .qr-display-frame { transform:none; transition:none; }
 }
+@media (max-width:800px) {
+  .pooja-home-page .event-countdown { padding:22px 18px 12px; }
+  .event-countdown-card { grid-template-columns:minmax(0,1fr); gap:15px; min-height:0; padding:18px; border-radius:18px; perspective:900px; }
+  .countdown-copy { grid-row:1; min-height:108px; padding-right:72px; }
+  .countdown-calendar { top:0; width:62px; }
+  .countdown-copy .eyebrow { margin-bottom:8px; font-size:10px; }
+  .countdown-copy h2 { font-size:clamp(25px,5.5vw,32px); }
+  .countdown-when { margin:9px 0 4px; font-size:14px; }
+  .countdown-where { font-size:12px; line-height:1.5; }
+  .countdown-note { margin-top:6px; font-size:10px; }
+  .countdown-units { grid-row:2; gap:9px; }
+  .countdown-unit { min-height:84px; padding:10px 5px; border-radius:12px; box-shadow:0 12px 20px #4822302b,inset 0 1px 0 #ffffff3d,inset 0 -3px 8px #24141a2b; transform:perspective(500px) rotateX(2deg) translateZ(6px); }
+  .countdown-unit strong { font-size:clamp(29px,7.5vw,39px); }
+  .countdown-unit span { margin-top:7px; font-size:9px; letter-spacing:.08em; }
+}
+@media (max-width:520px) {
+  .pooja-home-page .event-countdown { padding:18px 14px 8px; }
+  .event-countdown-card { gap:13px; padding:15px 13px; border-radius:15px; }
+  .countdown-copy { min-height:96px; padding-right:56px; }
+  .countdown-calendar { top:1px; width:48px; }
+  .countdown-calendar-month { margin-top:13px; font-size:6.5px; }
+  .countdown-calendar strong { font-size:19px; }
+  .countdown-calendar-year { font-size:6px; }
+  .countdown-copy .eyebrow { margin-bottom:6px; font-size:8px; letter-spacing:.12em; }
+  .countdown-copy h2 { font-size:clamp(23px,6.4vw,27px); }
+  .countdown-when { margin:7px 0 3px; font-size:12px; }
+  .countdown-where { font-size:11px; }
+  .countdown-note { margin-top:5px; font-size:9px; }
+  .countdown-units { gap:6px; }
+  .countdown-unit { min-height:75px; padding:8px 2px; border-radius:10px; }
+  .countdown-unit strong { font-size:clamp(25px,7.4vw,33px); }
+  .countdown-unit span { margin-top:6px; font-size:8px; letter-spacing:.06em; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .countdown-unit { transform:none; }
+}
