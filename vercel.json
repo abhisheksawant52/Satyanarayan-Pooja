@@ -20,6 +20,7 @@
     { "src": "godrej-nest-venue-3d.png", "use": "@vercel/static" },
     { "src": "pooja-namaste-character-3d.png", "use": "@vercel/static" },
     { "src": "family-pooja-3d.png", "use": "@vercel/static" },
+    { "src": "pooja-offerings-3d.png", "use": "@vercel/static" },
     { "src": "satyanarayan-pooja-payment-qr.jpeg", "use": "@vercel/static" },
     { "src": "satyanarayan-pooja-background-raga.mp3", "use": "@vercel/static" }
   ],
