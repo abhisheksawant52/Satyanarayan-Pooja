@@ -149,7 +149,7 @@ function renderSummary() {
     ['Coupons sent', sent]
   ].forEach(([label, count]) => {
     const pill = document.createElement('span');
-    pill.className = 'summary-pill';
+    pill.className = `summary-pill summary-pill-${label.toLowerCase().replace(/\s+/g, '-')}`;
     const strong = document.createElement('strong');
     strong.textContent = String(count);
     pill.append(strong, ` ${label}`);

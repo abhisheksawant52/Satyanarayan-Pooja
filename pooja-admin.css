@@ -3,6 +3,10 @@
   --plum: #4a1f2c;
   --wine: #6d2839;
   --gold: #efc276;
+  --rose-soft: #fff0f4;
+  --lavender-soft: #f1eff9;
+  --sage-soft: #edf6ed;
+  --sky-soft: #edf5f7;
   --cream: #fcf8f0;
   --muted: #786b68;
   --line: #e8dccb;
@@ -42,6 +46,16 @@ button, input { font: inherit; }
 .summary-row { display: flex; flex-wrap: wrap; gap: 9px; margin: 22px 0 0; }
 .summary-pill { padding: 8px 11px; border: 1px solid var(--line); color: #66585a; background: #fcf8f0; font-size: 10px; }
 .summary-pill strong { color: var(--wine); }
+.summary-pill-families { border-color: #f0d0db; background: var(--rose-soft); }
+.summary-pill-families strong { color: #a84b68; }
+.summary-pill-awaiting-review { border-color: #ead4a7; background: #fff5dd; }
+.summary-pill-awaiting-review strong { color: #775514; }
+.summary-pill-payment-verified { border-color: #cde4d1; background: var(--sage-soft); }
+.summary-pill-payment-verified strong { color: #39744b; }
+.summary-pill-rejected { border-color: #e5c5be; background: #faece9; }
+.summary-pill-rejected strong { color: #963a34; }
+.summary-pill-coupons-sent { border-color: #cfe3e6; background: var(--sky-soft); }
+.summary-pill-coupons-sent strong { color: #397680; }
 .dashboard-status { margin: 12px 0 0; }
 .dashboard-status:empty { display: none; }
 .dashboard-status.is-success { color: #356644; }

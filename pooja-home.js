@@ -29,7 +29,7 @@ if (invitationSection && 'IntersectionObserver' in window) {
 }
 
 const poojaMusic = document.getElementById('poojaMusic');
-const MUSIC_START_SECONDS = 27;
+const MUSIC_START_SECONDS = 0;
 
 if (poojaMusic) {
   poojaMusic.volume = 0.35;
@@ -39,6 +39,8 @@ if (poojaMusic) {
   function removeMusicGestureListeners() {
     window.removeEventListener('pointerdown', retryMusicFromGesture, true);
     window.removeEventListener('touchstart', retryMusicFromGesture, true);
+    window.removeEventListener('touchend', retryMusicFromGesture, true);
+    window.removeEventListener('click', retryMusicFromGesture, true);
     window.removeEventListener('keydown', retryMusicFromGesture, true);
   }
 
@@ -77,6 +79,8 @@ if (poojaMusic) {
 
   window.addEventListener('pointerdown', retryMusicFromGesture, { capture: true, passive: true });
   window.addEventListener('touchstart', retryMusicFromGesture, { capture: true, passive: true });
+  window.addEventListener('touchend', retryMusicFromGesture, { capture: true, passive: true });
+  window.addEventListener('click', retryMusicFromGesture, true);
   window.addEventListener('keydown', retryMusicFromGesture, true);
 
   const musicMetadataReady = poojaMusic.readyState >= HTMLMediaElement.HAVE_METADATA;

@@ -31,7 +31,9 @@
 .ticket-greeting { margin:8px 0 23px; color:#76625d; font-size:12px; text-align:center; }
 .ticket-greeting strong { color:#42252f; }
 .ticket-details { display:grid; grid-template-columns:1fr 1fr; gap:17px 22px; padding:20px 4px; border-top:1px solid #eadcc5; border-bottom:1px solid #eadcc5; }
-.ticket-detail { min-width:0; }
+.ticket-detail { min-width:0; padding:9px 11px; border-left:3px solid #dba45e; border-radius:4px; background:#fff8e9; }
+.ticket-detail:nth-child(3n+2) { border-left-color:#62a38c; background:#edf7f2; }
+.ticket-detail:nth-child(3n) { border-left-color:#ba7b91; background:#fbf0f4; }
 .ticket-detail span,.ticket-code > span { display:block; margin-bottom:5px; color:#92744f; font-size:8px; font-weight:700; letter-spacing:.12em; }
 .ticket-detail strong { color:#46363a; font-size:12px; font-weight:600; line-height:1.45; overflow-wrap:anywhere; }
 .ticket-code { margin-top:18px; padding:16px 12px; border:1px dashed #b69662; border-radius:7px; background:#fffaf0; text-align:center; }

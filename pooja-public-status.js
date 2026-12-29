@@ -42,7 +42,7 @@ function renderCommunity(data) {
   const stats = document.getElementById('communityStats');
   const values = [
     ['communityFamiliesTotal', 'Families registered', data.totals.families],
-    ['communityPeopleTotal', 'People registered', data.totals.people],
+    ['communityPeopleTotal', 'People count', data.totals.people],
     ['communityPaymentsApproved', 'Payment verified', data.totals.paymentsApproved],
     ['communityCouponsSent', 'Dinner coupons sent', data.totals.couponsSent]
   ];
