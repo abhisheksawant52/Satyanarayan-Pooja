@@ -200,3 +200,24 @@ td strong { font-size: 13px; line-height: 1.35; }
   .registration-filters .registration-search { grid-column: auto; }
   .registration-filters .filter-clear { width: 100%; }
 }
+.cell-value { min-width:0; overflow-wrap:anywhere; }
+.cell-value > strong { display:block; }
+.cell-value > .cell-detail { margin-top:5px; }
+@media (max-width:650px) {
+  .admin-main { padding:30px 14px 48px; }
+  .admin-panel { padding:15px 12px; }
+  tbody tr { grid-template-columns:repeat(2,minmax(0,1fr)); gap:0; }
+  tbody td { display:block; min-width:0; padding:12px 11px; border-bottom:1px solid #f0e9df; overflow-wrap:anywhere; }
+  tbody td::before { display:block; margin-bottom:6px; font-size:9px; }
+  tbody td .cell-value { font-size:12px; line-height:1.4; }
+  tbody td .cell-value > strong { font-size:13px; line-height:1.4; }
+  tbody td .cell-detail { font-size:10px; line-height:1.4; }
+  tbody td[data-label="Actions"] { display:block; grid-column:1 / -1; padding:13px; }
+  tbody td[data-label="Actions"]::before { margin:0 0 8px; }
+  .row-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  .row-actions .button { display:inline-flex; min-width:0; min-height:42px; justify-content:center; padding:7px 9px; font-size:11px; line-height:1.25; text-align:center; }
+}
+@media (max-width:390px) {
+  tbody tr { grid-template-columns:minmax(0,1fr); }
+  tbody td[data-label="Actions"] { grid-column:auto; }
+}

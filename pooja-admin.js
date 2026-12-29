@@ -33,19 +33,22 @@ function showDashboard() {
 function makeCell(value, detail, label) {
   const cell = document.createElement('td');
   if (label) cell.dataset.label = label;
+  const content = document.createElement('div');
+  content.className = 'cell-value';
   if (value instanceof Node) {
-    cell.append(value);
+    content.append(value);
   } else {
     const strong = document.createElement('strong');
     strong.textContent = value || '—';
-    cell.append(strong);
+    content.append(strong);
   }
   if (detail) {
     const small = document.createElement('span');
     small.className = 'cell-detail';
     small.textContent = detail;
-    cell.append(small);
+    content.append(small);
   }
+  cell.append(content);
   return cell;
 }
 
