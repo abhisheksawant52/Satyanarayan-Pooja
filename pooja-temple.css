@@ -6,7 +6,7 @@
 }
 #templeEntry:not([open]), #couponEnvelope:not([open]) { display:none; }
 #templeEntry::backdrop { background:transparent; }
-#templeEntry.doors-ready[open], #couponEnvelope[open] { animation:veil-away .32s 2.3s both; }
+#templeEntry.doors-ready[open], #couponEnvelope[open] { animation:veil-away .32s 3.3s both; }
 .skip-ceremony {
   position:absolute; z-index:5; bottom:max(28px,env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%);
   border:1px solid #fbd585; background:#451426; color:#fff3d1; cursor:pointer;
@@ -24,7 +24,7 @@
 }
 .doors-ready .temple-leaf::before { opacity:1; }
 .temple-leaf:nth-child(2)::before { background-position:right center; }
-#templeEntry.doors-ready[open] .temple-leaf { animation:door-turn 1.85s .54s cubic-bezier(.54,.02,.18,1) forwards; }
+#templeEntry.doors-ready[open] .temple-leaf { animation:door-turn 2.85s .54s cubic-bezier(.54,.02,.18,1) forwards; }
 .temple-leaf:nth-child(2) { transform-origin:right; --turn:101deg; }
 @media (min-aspect-ratio: 1/1) {
   .temple-leaf::before { background-size:200% auto; background-position-y:57%; }

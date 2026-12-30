@@ -35,3 +35,9 @@ Export Excel downloads all registrations regardless of filters, wing totals, an 
 Apply `supabase/pooja_donations.sql` in Supabase before deploying. The Donate button opens `/pooja-donate.html`. Payment options are hidden if the donation table cannot be reached. Rerun the donation migration for existing tables. Approval with a positive dinner count issues a private GND coupon. Confirm the count excludes diners already covered by other coupons. Zero means donation only. For older approved donations use Issue coupon. Preview or share the link via WhatsApp and mark it sent after sending. The same WhatsApp number can donate repeatedly. A matching phone, amount and payment minute is treated as a duplicate.
 
 In Admin, expand Donations and compare each entry against a separate bank credit before approving. Only approved donations increase the available balance. The Excel export contains a private Donations sheet.
+
+### Virtual Aarti and community diyas
+
+Apply `supabase/pooja_diyas.sql` in Supabase and use the existing server environment. The homepage at `/#aarti` requests the shared total every 15 seconds while visible. A random browser key prevents repeated lighting with the same key. Clearing site storage, private browsing or switching devices can create another entry. This is a devotional counter, not a verified attendance count. Offline lighting is local until a successful retry.
+
+The WebGL source is `tools/pooja-thali.mjs`. Bundle it with esbuild using `--bundle --format=esm --minify --outfile=pooja-thali.bundle.js` and retain the Three.js MIT license at the beginning of the bundle.

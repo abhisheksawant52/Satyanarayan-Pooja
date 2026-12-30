@@ -12,7 +12,8 @@
   <link rel="stylesheet" href="pooja.css?v=donate1">
   <link rel="stylesheet" href="site-3d.css">
   <link rel="stylesheet" href="site-ui-guard.css">
-  <link rel="stylesheet" href="pooja-temple.css?v=art1">
+  <link rel="stylesheet" href="pooja-temple.css?v=art2">
+  <link rel="stylesheet" href="pooja-aarti.css">
 </head>
 <body class="pooja-home-page">
   <div class="site-3d-atmosphere" aria-hidden="true"><span class="site-3d-shape site-3d-orb-one"></span><span class="site-3d-shape site-3d-orb-two"></span><span class="site-3d-shape site-3d-orb-three"></span><span class="site-3d-shape site-3d-ring"></span></div>
@@ -24,6 +25,7 @@
     <nav aria-label="Main navigation">
       <a href="#details">Event details</a>
       <a href="#contribution">Contribution</a>
+      <a href="#aarti">Aarti</a>
       <a href="#community">Community</a>
       <a class="nav-cta" href="/pooja-register.html">Register <span aria-hidden="true">↗</span></a>
       <a href="/pooja-admin.html">Admin</a>
@@ -80,6 +82,27 @@
         </div>
       </div>
       <button id="replayEntry" type="button" hidden>Replay temple entrance</button>
+    </section>
+
+    <section id="aarti" aria-labelledby="aartiTitle">
+      <div class="aarti-stage">
+        <img class="aarti-altar" src="pooja-satyanarayan-altar.svg" alt="Kalash at a temple altar" loading="lazy">
+        <div id="aartiTray">
+          <img src="pooja-thali-3d.png" alt="" loading="lazy">
+        </div>
+      </div>
+      <div class="aarti-copy">
+        <p class="aarti-label">GODREJ NEST &nbsp; &#10022; &nbsp; COMMUNITY PRAYER</p>
+        <h2 id="aartiTitle">Virtual <em>Aarti</em></h2>
+        <p>Drag the thali in a circle around the altar, or start a guided aarti.</p>
+        <button type="button" id="guideAarti" aria-pressed="false">Start aarti</button>
+        <div class="diya-counter">
+          <div class="diya-vessel" aria-hidden="true"><i></i></div>
+          <div><strong id="diyaCount" aria-live="polite">&mdash;</strong> <span>community diyas lit</span></div>
+          <button id="lightDiya" type="button">Light a diya</button>
+        </div>
+        <p id="diyaNotice" role="status">One diya per browser for this celebration.</p>
+      </div>
     </section>
 
     <section class="event-countdown" aria-labelledby="eventCountdownTitle">
@@ -209,7 +232,8 @@
     <a href="#community"><span aria-hidden="true">◎</span>Families</a>
   </nav>
   <audio id="siteMusic" src="satyanarayan-pooja-background-raga.mp3" preload="auto" autoplay playsinline></audio>
-  <script src="pooja-temple.js?v=art1"></script>
+  <script src="pooja-aarti.js"></script>
+  <script src="pooja-temple.js?v=art2"></script>
   <script src="pooja-3d.js?v=venue-progress-1"></script>
   <script src="pooja-home.js?v=temple1"></script>
   <script src="pooja-public-status.js"></script>

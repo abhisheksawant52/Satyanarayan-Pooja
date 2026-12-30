@@ -1,8 +1,6 @@
 (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const entry = document.getElementById('templeEntry');
-  let visited = false;
-  try { visited = sessionStorage.getItem('temple-entry-2027') === 'seen'; } catch {}
   const replay = document.getElementById('replayEntry');
   let timer;
   function playEntry() {
@@ -17,15 +15,14 @@
       if (!entry.open) return;
       clearTimeout(timer);
       entry.classList.add('doors-ready');
-      timer = setTimeout(() => entry.close(), 2650);
-      try { sessionStorage.setItem('temple-entry-2027', 'seen'); } catch {}
+      timer = setTimeout(() => entry.close(), 3650);
     };
     doors.src = 'pooja-renders/temple-doors.webp';
   }
   entry.querySelector('button').onclick = () => entry.close();
   replay.hidden = !entry.showModal || reduced.matches;
   replay.addEventListener('click', playEntry);
-  if (!visited && !location.hash) playEntry();
+  if (!location.hash || performance.getEntriesByType?.('navigation')[0]?.type === 'reload') playEntry();
 
   const invite = document.querySelector('.gold-invite');
   const lotus = invite.querySelector('.bloom');
