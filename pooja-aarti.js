@@ -217,3 +217,73 @@
     syncFlowers();
   }, 15000);
 })();
+
+// Layer thin, widening ribbons along a rising plume. Each bend travels
+// upward from the ember, fading as it mixes with the surrounding air.
+(() => {
+  const canvas = document.getElementById('mandirIncense');
+  const ctx = canvas?.getContext('2d');
+  if (!ctx) return;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let visible = !('IntersectionObserver' in window);
+  let frame, last = -Infinity;
+
+  function incense(x, side, time) {
+    const tip = x + side * 9;
+    ctx.beginPath();
+    ctx.moveTo(x, 470);
+    ctx.lineTo(tip, 407);
+    ctx.strokeStyle = '#e0ad6e';
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+    const glow = ctx.createRadialGradient(tip,407,0,tip,407,8);
+    glow.addColorStop(0,'#fff7ad');
+    glow.addColorStop(.22,'#ff6617');
+    glow.addColorStop(1,'#ff470000');
+    ctx.fillStyle = glow;
+    ctx.fillRect(tip-8,399,16,16);
+    const mist = ctx.createLinearGradient(0,407,0,135);
+    mist.addColorStop(0,'#ffefd39c');
+    mist.addColorStop(.24,'#fff6e15e');
+    mist.addColorStop(.58,'#fbecdc38');
+    mist.addColorStop(1,'#fff7ef00');
+    ctx.fillStyle = mist;
+    for (let layer=0; layer<8; layer++) {
+      ctx.beginPath();
+      for (let step=0; step<=160; step++) {
+        const u = step <= 80 ? step/80 : (160-step)/80;
+        const phase = time - u*6.5 + side*2;
+        const wave = Math.sin(phase*1.35) + .42*Math.sin(phase*3.1 + u*4);
+        const curl = Math.sin(phase*2.1 + layer*.39);
+        const center = tip + side*u*(16 + 21*wave) + u*12*curl;
+        const width = .45 + u*(layer+1)*(1.3+.55*Math.sin(phase*3));
+        ctx.lineTo(center + (step<=80 ? width : -width),407-272*u+u*7*curl);
+      }
+      ctx.globalAlpha = .15 - layer*.014;
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+  function draw(ms) {
+    if (ms-last >= 50) {
+      last = ms;
+      ctx.clearRect(0,0,540,540);
+      incense(66,1,ms/1000);
+      incense(474,-1,ms/1150);
+    }
+    if (!reduced.matches) frame = requestAnimationFrame(draw);
+  }
+  function update() {
+    cancelAnimationFrame(frame);
+    last = -Infinity;
+    if (visible && !document.hidden) draw(performance.now());
+  }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([item]) => {
+      visible = item.isIntersecting;
+      update();
+    }).observe(canvas);
+  } else update();
+  reduced.addEventListener?.('change',update);
+  document.addEventListener('visibilitychange',update);
+})();

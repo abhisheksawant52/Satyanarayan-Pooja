@@ -70,3 +70,27 @@
     to { top:105%; transform:translateX(-140%) rotateX(405deg) rotateZ(290deg); }
   }
 }
+
+/* The transparent center keeps the face clear at every altar size. */
+.mandir-aura, #mandirIncense { position:absolute; pointer-events:none; mix-blend-mode:screen; }
+.mandir-aura {
+  width:46%; aspect-ratio:1; left:50%; top:18%; translate:-50% -50%;
+  background:radial-gradient(circle, transparent 24%, #ffc02555 37%, #ffdc7099 43%, #ffb52430 55%, transparent 70%);
+  mask-image:radial-gradient(circle,transparent 25%,black 39%,black 47%,transparent 70%);
+}
+.mandir-aura::before, .mandir-aura::after { content:""; position:absolute; border-radius:50%; }
+.mandir-aura::before {
+  inset:0;
+  background:repeating-conic-gradient(transparent 0deg,#ffcc3526 3deg,#fff2a488 4deg,transparent 6deg,transparent 10deg);
+}
+.mandir-aura::after {
+  inset:19%; border:1px solid #ffe9a6ba; outline:1px dotted #ffcd59b3; outline-offset:4px;
+  box-shadow:0 0 9px #ffb82a,inset 0 0 8px #ffb82a;
+}
+#mandirIncense { inset:0; width:100%; height:100%; }
+@media (prefers-reduced-motion:no-preference) {
+  .mandir-aura { animation:mandir-radiance 4.5s ease-in-out infinite alternate; }
+  .mandir-aura::before { animation:mandir-rays 105s linear infinite; }
+}
+@keyframes mandir-radiance { from { opacity:.72; } to { opacity:1; } }
+@keyframes mandir-rays { to { transform:rotate(360deg); } }

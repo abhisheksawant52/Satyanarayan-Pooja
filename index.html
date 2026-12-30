@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="site-3d.css">
   <link rel="stylesheet" href="site-ui-guard.css">
   <link rel="stylesheet" href="pooja-temple.css?v=art2">
-  <link rel="stylesheet" href="pooja-aarti.css?v=contained2">
+  <link rel="stylesheet" href="pooja-aarti.css?v=aura1">
 </head>
 <body class="pooja-home-page">
   <div class="site-3d-atmosphere" aria-hidden="true"><span class="site-3d-shape site-3d-orb-one"></span></div>
@@ -87,6 +87,8 @@
     <section id="aarti" aria-labelledby="aartiTitle">
       <div class="aarti-stage">
         <div class="mandir-backdrop" role="img" aria-label="Shri Satyanarayan Bhagwan seated on a pink lotus beneath a carved golden arch"></div>
+        <div class="mandir-aura" aria-hidden="true"></div>
+        <canvas id="mandirIncense" width="540" height="540" aria-hidden="true"></canvas>
         <div id="flowerLayer" aria-hidden="true"></div>
         <div id="aartiTray">
           <img src="pooja-thali-3d.png" alt="" loading="lazy">
@@ -243,7 +245,7 @@
     <a href="#community"><span aria-hidden="true">◎</span>Families</a>
   </nav>
   <audio id="siteMusic" src="satyanarayan-pooja-background-raga.mp3" preload="auto" autoplay playsinline></audio>
-  <script src="pooja-aarti.js?v=mandir1"></script>
+  <script src="pooja-aarti.js?v=aura1"></script>
   <script src="pooja-temple.js?v=art2"></script>
   <script src="pooja-3d.js?v=venue-progress-1"></script>
   <script src="pooja-home.js?v=temple1"></script>
