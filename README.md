@@ -38,7 +38,7 @@ In Admin, expand Donations and compare each entry against a separate bank credit
 
 ### Virtual Aarti and community diyas
 
-Apply `supabase/pooja_diyas.sql` in Supabase and use the existing server environment. The homepage at `/#aarti` requests the shared total every 15 seconds while visible. Each new lighting uses a fresh UUID in the existing visitor_id column. The tab keeps an unconfirmed UUID for retries, so a lost response does not double-count the lighting. The total counts diyas, including repeat visits, and does not represent unique participants.
+Apply `supabase/pooja_diyas.sql` in Supabase and use the existing server environment. The homepage at `/#aarti` requests the shared total every 15 seconds while visible. Each browser uses a stable anonymous ID to light one diya. Clearing storage or using another browser creates a new identity. Run `supabase/reset_pooja_diyas.sql` once for the requested reset, separately from routine setup. It clears all diya entries only.
 
 The WebGL source is `tools/pooja-thali.mjs`. Bundle it with esbuild using `--bundle --format=esm --minify --outfile=pooja-thali.bundle.js` and retain the Three.js MIT license at the beginning of the bundle.
 
