@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="pooja.css?v=upi-1">
+  <link rel="stylesheet" href="pooja.css?v=upi-2">
   <link rel="stylesheet" href="site-3d.css">
   <link rel="stylesheet" href="site-ui-guard.css">
 </head>
@@ -80,8 +80,14 @@
           <p class="qr-kicker">PAY YOUR CONTRIBUTION</p>
           <h2>Pay Abhishek Sawant</h2>
           <div id="upiCheckout" hidden>
-            <a class="button" id="payUpi">Pay via UPI</a>
-            <p>Or scan with your UPI app</p>
+            <div id="upiApps" hidden>
+              <a class="button" id="payGoogle">Google Pay</a>
+              <a class="button" id="payPhonePe">PhonePe</a>
+              <a class="button" id="payPaytm">Paytm</a>
+              <a id="payUpi">Other UPI apps</a>
+              <small>If your app doesn't open, copy the UPI ID below and pay in the app.</small>
+            </div>
+            <p>Scan with your UPI app</p>
             <div class="qr-display-frame" id="upiFrame" hidden><img id="upiQr" alt="UPI payment QR code"></div>
             <input id="upiId" aria-label="UPI ID" readonly>
             <button type="button" id="copyUpi">Copy UPI ID</button>
@@ -128,7 +134,7 @@
   <script src="pooja-3d.js?v=venue-progress-1"></script>
   <script src="pooja-home.js?v=venue-progress-1"></script>
   <script src="pooja-qr.js"></script>
-  <script src="pooja.js?v=upi-1"></script>
+  <script src="pooja.js?v=upi-2"></script>
   <script src="site-music.js"></script>
   <script src="site-3d.js"></script>
   <script src="site-ui-guard.js"></script>

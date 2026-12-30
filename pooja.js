@@ -41,12 +41,26 @@ document.getElementById('copyUpi').addEventListener('click', async () => {
 });
 
 function updateCheckout(amount) {
-  const link = document.getElementById('payUpi');
+  const apps = document.getElementById('upiApps');
   document.getElementById('upiCheckout').hidden = !amount;
   if (!amount) return;
   const uri = upiBase + '&am=' + amount.toFixed(2) + '&cu=INR';
-  link.href = uri;
-  link.textContent = 'Pay via UPI ' + rupees.format(amount);
+  const android = /Android/i.test(navigator.userAgent);
+  const ios = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  apps.hidden = !(android || ios);
+  if (!apps.hidden) {
+    // Target the selected app explicitly so Android's default UPI handler cannot take over.
+    const appLink = (packageName, iosPrefix) => android
+      ? uri.replace('upi:', 'intent:') + '#Intent;scheme=upi;package=' + packageName + ';end'
+      : uri.replace('upi://pay', iosPrefix);
+    const google = document.getElementById('payGoogle');
+    google.textContent = 'Pay ' + rupees.format(amount) + ' with Google Pay';
+    google.href = appLink('com.google.android.apps.nbu.paisa.user', 'gpay://upi/pay');
+    document.getElementById('payPhonePe').href = appLink('com.phonepe.app', 'phonepe://pay');
+    document.getElementById('payPaytm').href = appLink('net.one97.paytm', 'paytmmp://upi/pay');
+    document.getElementById('payUpi').href = uri;
+  }
   if (typeof qrcode !== 'function') return;
   const qr = qrcode(0, 'M');
   qr.addData(uri);
