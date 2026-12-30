@@ -83,7 +83,7 @@
                 <th>WING / FLAT</th>
                 <th>PEOPLE / AMOUNT</th>
                 <th>WHATSAPP</th>
-                <th>PAYMENT PROOF</th>
+                <th>PAYMENT TIME (IST)</th>
                 <th>PAYMENT</th>
                 <th>DINNER COUPON</th>
                 <th>SHARE STATUS</th>
@@ -93,7 +93,7 @@
             <tbody id="registrationRows"></tbody>
           </table>
         </div>
-        <p class="privacy-note">Keep payment references and family phone numbers private. WhatsApp sharing is manual: open the prefilled message, send it in WhatsApp, then return here and mark the coupon sent.</p>
+        <p class="privacy-note">Keep payment details and family phone numbers private. WhatsApp sharing is manual: open the prefilled message, send it in WhatsApp, then return here and mark the coupon sent.</p>
       </section>
     </section>
 
@@ -113,8 +113,8 @@
           <label>Flat number<input id="editFlatNumber" maxlength="20" required></label>
           <label>Family members<input id="editFamilyMemberCount" type="number" min="1" max="50" step="1" required></label>
           <label class="edit-field-wide">WhatsApp number<input id="editContactWhatsapp" type="tel" inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" required></label>
-          <label class="edit-field-wide">Transaction / reference ID<input id="editPaymentReference" maxlength="100" autocomplete="off"></label>
-          <label class="edit-field-wide">Transaction date and time<input id="editPaymentAt" type="datetime-local"></label>
+          <label class="edit-field-wide" id="legacyReference" hidden>Legacy transaction ID<input id="editPaymentReference" maxlength="100" autocomplete="off"></label>
+          <label class="edit-field-wide">Payment date and time (IST)<input id="editPaymentAt" type="datetime-local"></label>
         </div>
         <p class="edit-amount-preview" id="editAmountPreview"></p>
         <p class="edit-dialog-status" id="editRegistrationStatus" role="status" aria-live="polite"></p>
@@ -127,7 +127,7 @@
   </main>
   <footer><span>Godrej Nest Cultural Team</span><span>Satyanarayan Pooja · 2027</span><small class="site-credit">Website created by Abhishek Hemant Sawant (Mindhacker)</small></footer>
   <audio id="siteMusic" src="satyanarayan-pooja-background-raga.mp3" preload="auto" autoplay playsinline></audio>
-  <script src="pooja-admin.js"></script>
+  <script src="pooja-admin.js?v=time-1"></script>
   <script src="site-music.js"></script>
   <script src="site-3d.js"></script>
   <script src="site-ui-guard.js"></script>

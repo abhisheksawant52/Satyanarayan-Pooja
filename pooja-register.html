@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="pooja.css?v=upi-5">
+  <link rel="stylesheet" href="pooja.css?v=upi-7">
   <link rel="stylesheet" href="site-3d.css">
   <link rel="stylesheet" href="site-ui-guard.css">
 </head>
@@ -39,7 +39,7 @@
         <img class="registration-pooja-art" src="pooja-registration-kalash-3d.png?v=register-art-1" alt="Three-dimensional brass kalash with mango leaves, marigolds, and a glowing diya" width="1232" height="1536" loading="lazy">
         <div class="registration-note">
           <img src="pooja-kalash.svg" alt="" width="48" height="48">
-          <p>One family WhatsApp contact and one unique dinner coupon per approved registration. Family names and member counts appear in the community roster; payment references and WhatsApp numbers stay private.</p>
+          <p>One family WhatsApp contact and one unique dinner coupon per approved registration. Family names and member counts appear in the community roster; payment details and WhatsApp numbers stay private.</p>
         </div>
       </div>
 
@@ -121,22 +121,28 @@
             <input id="upiId" aria-label="UPI ID" readonly>
             <button type="button" id="copyUpi">Copy UPI ID</button>
             <div id="copyStatus" role="status"></div>
-            <p>Check the recipient and amount in your app before paying. Return here with your transaction ID.</p>
+            <p>Check the recipient and amount in your app before paying. Return here to confirm your payment status and time.</p>
           </div>
         </div>
 
         <fieldset class="payment-proof">
           <legend>Payment confirmation <b>*</b></legend>
-          <p>Enter the UPI transaction ID from your successful payment.</p>
-          <label for="paymentReference">Transaction / reference ID</label>
-          <input id="paymentReference" name="paymentReference" required maxlength="100" autocomplete="off" placeholder="e.g. UPI transaction ID">
-          <label for="paymentAt">Transaction date and time (optional)</label>
-          <input id="paymentAt" name="paymentAt" type="datetime-local">
+          <label for="paymentState">Payment status</label>
+          <select id="paymentState" required>
+            <option value="pending">Payment pending</option>
+            <option value="initiated" disabled>Payment initiated</option>
+            <option value="done">Payment done</option>
+          </select>
+          <p id="paymentHint" role="status">Select Payment done only after your app confirms success.</p>
+          <div id="paymentTimeFields" hidden>
+            <label for="paymentAt">Payment date and time (IST) *</label>
+            <input id="paymentAt" name="paymentAt" type="datetime-local" required disabled>
+          </div>
         </fieldset>
 
         <label class="confirmation-check">
           <input id="paymentConfirmed" name="paymentConfirmed" type="checkbox" required>
-          <span>I have paid the displayed amount and confirm these registration details are correct.</span>
+          <span>I confirm the payment time, amount and registration details are correct.</span>
         </label>
         <button class="button button-submit" id="submitRegistration" type="submit">Submit family registration <span aria-hidden="true">↗</span></button>
         <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
@@ -144,6 +150,14 @@
       </form>
     </section>
   </main>
+
+  <dialog class="registration-success-dialog" id="paymentReturn" aria-labelledby="returnTitle" aria-describedby="returnHelp">
+    <h2 id="returnTitle">Did you complete your payment?</h2>
+    <p id="returnHelp" class="success-dialog-message">Check that your app shows a successful payment of <strong id="returnAmount"></strong>. If it is pending, wait for the final status before trying again.</p>
+    <button type="button" class="button button-submit" id="paidYes">Yes, payment done</button>
+    <button type="button" id="paidNo">No, retry payment</button>
+    <button type="button" id="paidLater">Still pending or unsure</button>
+  </dialog>
 
   <dialog class="registration-success-dialog" id="registrationSuccessDialog" aria-labelledby="registrationSuccessTitle">
     <div class="success-dialog-mark" aria-hidden="true">✓</div>
@@ -163,7 +177,7 @@
   <script src="pooja-3d.js?v=venue-progress-1"></script>
   <script src="pooja-home.js?v=venue-progress-1"></script>
   <script src="pooja-qr.js"></script>
-  <script src="pooja.js?v=upi-5"></script>
+  <script src="pooja.js?v=upi-7"></script>
   <script src="site-music.js"></script>
   <script src="site-3d.js"></script>
   <script src="site-ui-guard.js"></script>

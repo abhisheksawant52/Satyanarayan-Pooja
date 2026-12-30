@@ -21,10 +21,9 @@ module.exports = async function handler(req, res) {
   const flatNumber = String(req.body?.flatNumber || '').trim();
   const familyMemberCount = Number(req.body?.familyMemberCount);
   const contactWhatsapp = String(req.body?.contactWhatsapp || '').trim();
-  const paymentReference = String(req.body?.paymentReference || '').trim();
   const paymentAtInput = String(req.body?.paymentAt || '').trim();
 
-  if (req.body?.paymentConfirmed !== true) {
+  if (req.body?.paymentStatus !== 'done' || req.body?.paymentConfirmed !== true) {
     return res.status(400).json({ error: 'Confirm that the displayed contribution has been paid.' });
   }
   if (!fullName || fullName.length > 100 || /[\u0000-\u001f\u007f]/.test(fullName)) {
@@ -42,17 +41,13 @@ module.exports = async function handler(req, res) {
   if (!/^[6-9]\d{9}$/.test(contactWhatsapp)) {
     return res.status(400).json({ error: 'Enter a valid 10-digit Indian WhatsApp number.' });
   }
-  if (paymentReference.length > 100 || /[\u0000-\u001f\u007f]/.test(paymentReference)) {
-    return res.status(400).json({ error: 'Enter a valid transaction/reference ID of up to 100 characters.' });
+  if (!isValidPaymentDateTime(paymentAtInput)) {
+    return res.status(400).json({ error: 'Enter the payment date and time in IST.' });
   }
-  if (paymentAtInput && !isValidPaymentDateTime(paymentAtInput)) {
-    return res.status(400).json({ error: 'Enter a valid transaction date and time.' });
+  const paymentAt = new Date(`${paymentAtInput}:00+05:30`).toISOString();
+  if (Date.parse(paymentAt) > Date.now()) {
+    return res.status(400).json({ error: 'Payment time cannot be in the future. Check the date and time in IST.' });
   }
-  if (!/[a-z0-9]/i.test(paymentReference)) {
-    return res.status(400).json({ error: 'Enter a transaction/reference ID.' });
-  }
-
-  const paymentAt = paymentAtInput ? new Date(`${paymentAtInput}:00+05:30`).toISOString() : null;
   const totalAmountRupees = BASE_AMOUNT_RUPEES +
     Math.max(0, familyMemberCount - INCLUDED_MEMBERS) * EXTRA_MEMBER_AMOUNT_RUPEES;
 
@@ -67,7 +62,7 @@ module.exports = async function handler(req, res) {
       familyMemberCount,
       contactWhatsapp,
       totalAmountRupees,
-      paymentReference: paymentReference || null,
+      paymentReference: null,
       paymentAt
     });
     return res.status(201).json({
@@ -79,9 +74,6 @@ module.exports = async function handler(req, res) {
       totalAmountRupees
     });
   } catch (error) {
-    if (error.databaseDetail?.includes('godrej_nest_pooja_2027_payment_unique_idx')) {
-      return res.status(409).json({ error: 'This transaction ID is already registered. Check the ID or contact the Cultural Team before paying again.' });
-    }
     console.error(error.message);
     if (/godrej_nest_pooja_2027_(name|whatsapp)_unique_idx/i.test(error.databaseDetail || '')) {
       return res.status(409).json({ error: DUPLICATE_REGISTRATION_MESSAGE, alreadyRegistered: true });

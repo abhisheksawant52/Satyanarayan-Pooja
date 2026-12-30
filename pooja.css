@@ -1158,3 +1158,7 @@ footer .site-credit { flex-basis: 100%; margin: 0; color: #ddc9bc; font-size: 11
 
 .form-qr-card h2 { font-size:clamp(22px,5vw,30px); line-height:1.2; }
 #upiCheckout > p { font-size:14px; line-height:1.5; margin:12px auto; }
+
+#paymentState { display:block; width:100%; padding:12px; border:1px solid #d7b777; border-radius:10px; background:#fffaf0; font:inherit; color:#692636; }
+#paidNo, #paidLater { padding:12px; background:transparent; border:0; color:#792634; font-weight:700; text-decoration:underline; cursor:pointer; }
+#paymentReturn button { width:100%; justify-content:center; }

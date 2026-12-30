@@ -118,6 +118,8 @@ function openEditRegistration(registration) {
   document.getElementById('editFlatNumber').value = registration.flatNumber || '';
   editFamilyMemberCount.value = String(registration.familyMemberCount || 1);
   document.getElementById('editContactWhatsapp').value = registration.contactWhatsapp || '';
+  document.getElementById('legacyReference').hidden = !registration.paymentReference;
+  document.getElementById('legacyReference').style.display = registration.paymentReference ? 'grid' : 'none';
   document.getElementById('editPaymentReference').value = registration.paymentReference || '';
   document.getElementById('editPaymentAt').value = paymentDateTimeInput(registration.paymentAt);
   editRegistrationStatus.textContent = '';
@@ -245,7 +247,7 @@ function renderRows() {
       makeCell(registration.wing || '—', `Flat ${registration.flatNumber || '—'}`, 'Wing / flat'),
       makeCell(`${registration.familyMemberCount} people`, rupees.format(registration.totalAmountRupees), 'People / amount'),
       makeCell(registration.contactWhatsapp ? `+91 ${registration.contactWhatsapp}` : 'No number supplied', '', 'WhatsApp'),
-      makeCell(registration.paymentReference || 'No reference ID', formatPaymentAt(registration.paymentAt), 'Payment proof'),
+      makeCell(formatPaymentAt(registration.paymentAt) || 'Time unavailable', registration.paymentReference || 'Reported by family', 'Payment time (IST)'),
       makeCell(makeBadge(paymentStatusLabel(registration.paymentStatus), registration.paymentStatus), '', 'Payment status'),
       makeCell(registration.couponCode ? makeCouponCode(registration.couponCode) : '—', '', 'Dinner coupon serial'),
       makeCell(

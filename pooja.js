@@ -3,7 +3,7 @@ const familyMemberCountInput = document.getElementById('familyMemberCount');
 const additionalMemberCountInput = document.getElementById('additionalMemberCount');
 const totalAmount = document.getElementById('totalAmount');
 const amountBreakdown = document.getElementById('amountBreakdown');
-const paymentReference = document.getElementById('paymentReference');
+const paymentState = document.getElementById('paymentState');
 const paymentAt = document.getElementById('paymentAt');
 const submitButton = document.getElementById('submitRegistration');
 const formStatus = document.getElementById('formStatus');
@@ -94,7 +94,10 @@ function updateAmount() {
 }
 
 additionalMemberCountInput.addEventListener('input', () => {
-  document.getElementById('paymentConfirmed').checked = false;
+  paymentConfirmedInput.checked = false;
+  if (paymentStage !== 'pending') {
+    setPaymentStage('pending');
+  }
   updateAmount();
 });
 updateAmount();
@@ -104,10 +107,11 @@ const familyProgressFields = ['fullName', 'wing', 'flatNumber', 'contactWhatsapp
   .filter(Boolean);
 const paymentConfirmedInput = document.getElementById('paymentConfirmed');
 
+let paymentStage = 'pending';
 function updateRegistrationProgress(allComplete = false) {
   if (!registrationProgressSteps.length) return;
   const familyComplete = familyProgressFields.length > 0 && familyProgressFields.every(field => field.value.trim() && field.checkValidity());
-  const paymentComplete = familyComplete && Boolean(paymentReference.value.trim() && paymentConfirmedInput?.checked);
+  const paymentComplete = familyComplete && Boolean(paymentStage === 'done' && paymentAt.value && paymentConfirmedInput?.checked);
   const currentStep = allComplete ? 4 : paymentComplete ? 3 : familyComplete ? 2 : 1;
 
   registrationProgressSteps.forEach((step, index) => {
@@ -122,11 +126,118 @@ function updateRegistrationProgress(allComplete = false) {
   });
 }
 
-[...familyProgressFields, paymentReference, paymentAt, paymentConfirmedInput].filter(Boolean).forEach(field => {
+[...familyProgressFields, paymentState, paymentAt, paymentConfirmedInput].filter(Boolean).forEach(field => {
   field.addEventListener('input', () => updateRegistrationProgress());
   field.addEventListener('change', () => updateRegistrationProgress());
 });
 updateRegistrationProgress();
+
+// Browser focus only signals a possible return. Only the team can verify payment.
+const paymentReturn = document.getElementById('paymentReturn');
+
+const draftKey = 'pooja-2027-payment';
+
+let leftCheckout = false;
+
+function setPaymentStage(stage) {
+  paymentStage = stage;
+  leftCheckout = false;
+  paymentState.value = stage;
+  const done = stage === 'done';
+  document.getElementById('paymentHint').textContent = done
+    ? 'Enter the date and time shown in your payment app. The Cultural Team will verify the payment.'
+    : 'Select Payment done only after your app confirms success.';
+  document.getElementById('paymentTimeFields').hidden = !done;
+  paymentAt.disabled = !done;
+  paymentConfirmedInput.disabled = !done;
+  if (!done) {
+    paymentAt.value = '';
+    paymentConfirmedInput.checked = false;
+  }
+  updateRegistrationProgress();
+  try {
+    if (stage === 'pending') {
+      sessionStorage.removeItem(draftKey);
+    } else {
+      const fields = Object.fromEntries(familyProgressFields.map(field => [field.id, field.value]));
+      sessionStorage.setItem(draftKey, JSON.stringify({ fields, stage, savedAt: Date.now() }));
+    }
+  } catch { /* Private browsing may disable storage. */ }
+}
+
+function askPaymentResult() {
+  if (paymentReturn.open || document.hidden) return;
+  leftCheckout = false;
+  document.getElementById('returnAmount').textContent = totalAmount.textContent;
+  paymentReturn.showModal();
+}
+
+function markDeparture() {
+  if (paymentStage === 'initiated' && !paymentReturn.open) leftCheckout = true;
+}
+
+function checkReturn() {
+  if (leftCheckout && paymentStage === 'initiated') askPaymentResult();
+}
+
+document.querySelectorAll('#upiApps a').forEach(link => {
+  link.addEventListener('click', event => {
+    if (paymentStage === 'done' || paymentConfirmedInput.checked) {
+      event.preventDefault();
+      askPaymentResult();
+      return;
+    }
+    setPaymentStage('initiated');
+  });
+});
+window.addEventListener('blur', markDeparture);
+window.addEventListener('pagehide', markDeparture);
+window.addEventListener('focus', checkReturn);
+window.addEventListener('pageshow', checkReturn);
+document.addEventListener('visibilitychange', () => document.hidden ? markDeparture() : checkReturn());
+paymentState.addEventListener('change', () => {
+  setPaymentStage(paymentState.value);
+  if (paymentStage === 'done') paymentAt.focus();
+});
+document.getElementById('paidLater').addEventListener('click', () => paymentReturn.close());
+document.getElementById('paidYes').addEventListener('click', () => {
+  paymentReturn.close();
+  setPaymentStage('done');
+  paymentAt.focus();
+});
+document.getElementById('paidNo').addEventListener('click', () => {
+  paymentReturn.close();
+  paymentConfirmedInput.checked = false;
+  setPaymentStage('pending');
+  updateRegistrationProgress();
+  document.getElementById('upiCheckout').scrollIntoView({ block: 'center' });
+});
+form.addEventListener('input', event => {
+  if (paymentStage !== 'pending' && familyProgressFields.includes(event.target)) setPaymentStage(paymentStage);
+});
+
+function restorePaymentDraft() {
+  let draft;
+  try { draft = JSON.parse(sessionStorage.getItem(draftKey)); } catch { return; }
+  if (!draft) return;
+  if (!draft.fields || !['initiated', 'done'].includes(draft.stage) ||
+      !(Date.now() - draft.savedAt < 30 * 60 * 1000)) {
+    setPaymentStage('pending');
+    return;
+  }
+  familyProgressFields.forEach(field => { field.value = draft.fields[field.id] || ''; });
+  updateAmount();
+  updateRegistrationProgress();
+  setPaymentStage(draft.stage);
+  if (draft.stage === 'initiated') {
+    leftCheckout = true;
+    checkReturn();
+  } else {
+    paymentAt.focus();
+  }
+}
+paymentConfirmedInput.disabled = true;
+restorePaymentDraft();
 
 form.addEventListener('submit', async event => {
   event.preventDefault();
@@ -134,10 +245,10 @@ form.addEventListener('submit', async event => {
   formStatus.textContent = '';
 
   if (!form.reportValidity()) return;
-  if (!paymentReference.value.trim()) {
+  if (paymentStage !== 'done' || !paymentAt.value || !paymentConfirmedInput.checked) {
     formStatus.classList.add('is-error');
-    formStatus.textContent = 'Enter a transaction/reference ID.';
-    paymentReference.focus();
+    formStatus.textContent = 'Confirm a successful payment and enter the payment time before submitting.';
+    paymentState.focus();
     return;
   }
 
@@ -153,7 +264,7 @@ form.addEventListener('submit', async event => {
         flatNumber: document.getElementById('flatNumber').value.trim(),
         familyMemberCount: Number(familyMemberCountInput.value) + Number(additionalMemberCountInput.value),
         contactWhatsapp: document.getElementById('contactWhatsapp').value.trim(),
-        paymentReference: paymentReference.value.trim(),
+        paymentStatus: paymentStage,
         paymentAt: paymentAt.value,
         paymentConfirmed: document.getElementById('paymentConfirmed').checked
       })
@@ -173,14 +284,15 @@ form.addEventListener('submit', async event => {
       throw new Error('The registration service returned an unexpected response. Please try again later.');
     }
     if (!response.ok) throw new Error(result.error || 'Could not submit your registration.');
-    const successMessage = `Thank you, ${result.fullName}. Your registration is received for ${result.familyMemberCount} people. Contribution: ${rupees.format(result.totalAmountRupees)}. The Cultural Team will verify your payment.`;
+    const successMessage = `Thank you, ${result.fullName}. Payment done - awaiting verification. Registration received for ${result.familyMemberCount} people. Contribution: ${rupees.format(result.totalAmountRupees)}. The Cultural Team will verify your payment.`;
     formStatus.textContent = successMessage;
     successDialogMessage.textContent = successMessage;
-    updateRegistrationProgress(true);
     successDialog.showModal();
+    setPaymentStage('pending');
     form.reset();
     additionalMemberCountInput.value = '0';
     updateAmount();
+    updateRegistrationProgress(true);
   } catch (error) {
     formStatus.classList.add('is-error');
     formStatus.textContent = error.message || 'Could not submit your registration. Please try again.';
