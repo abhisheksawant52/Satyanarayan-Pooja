@@ -22,7 +22,7 @@
   content:""; position:absolute; inset:0; opacity:0; transition:opacity .15s;
   background:url("pooja-renders/temple-doors.webp") left center / 200% 100% no-repeat;
 }
-.doors-ready .temple-leaf::before { opacity:1; }
+.om-ready .temple-leaf::before { opacity:1; }
 .temple-leaf:nth-child(2)::before { background-position:right center; }
 #templeEntry.doors-ready[open] .temple-leaf { animation:door-turn 2.85s .54s cubic-bezier(.54,.02,.18,1) forwards; }
 .temple-leaf:nth-child(2) { transform-origin:right; --turn:101deg; }
@@ -93,3 +93,12 @@
 .temple-invite { overflow:clip; }
 .event-edge-diya, .detail-event-diya { object-fit:contain; }
 @media(prefers-reduced-motion:reduce),print { #replayEntry:not([hidden]) { display:none; } }
+
+#omParticles {
+  position:absolute; left:50%; top:48%; translate:-50% -50%;
+  width:min(94vw,74vh,640px); height:auto; z-index:2; pointer-events:none;
+  background:radial-gradient(circle,#2e0715f5 0%,#420e1ce6 39%,#40081388 56%,transparent 70%);
+  opacity:0;
+}
+#templeEntry.om-ready #omParticles { opacity:1; transition:opacity .22s; }
+#templeEntry.om-ready.doors-ready #omParticles { opacity:0; transition:opacity .5s ease-out; }

@@ -2,23 +2,95 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const entry = document.getElementById('templeEntry');
   const replay = document.getElementById('replayEntry');
-  let timer;
+  const canvas = document.getElementById('omParticles');
+  let timer, frame, sequence = 0;
+
+  function formOm() {
+    const ctx = canvas.getContext('2d', {willReadFrequently:true});
+    if (!ctx) return;
+    const size = canvas.width;
+    const mid = size / 2;
+    ctx.clearRect(0,0,size,size);
+    ctx.font = 'bold 440px "Nirmala UI", "Kohinoor Devanagari", "Noto Sans Devanagari", sans-serif';
+    const om = '\u0950';
+    const metrics = ctx.measureText(om);
+    const x = mid + (metrics.actualBoundingBoxLeft - metrics.actualBoundingBoxRight)/2;
+    const y = mid + (metrics.actualBoundingBoxAscent - metrics.actualBoundingBoxDescent)/2;
+    ctx.fillStyle = '#fff0a4';
+    ctx.fillText(om,x,y);
+    const mask = ctx.getImageData(0,0,size,size).data;
+    ctx.clearRect(0,0,size,size);
+    const dots = [];
+    const spacing = innerWidth < 600 ? 6 : 5;
+    for (let py=0; py<size; py+=spacing) {
+      for (let px=0; px<size; px+=spacing) {
+        if (mask[4*(py*size+px)+3] < 100) continue;
+        dots.push({ x:px+Math.random()*2, y:py+Math.random()*2,
+          angle:Math.random()*Math.PI*2, radius:110+Math.random()*224,
+          delay:Math.random()*.35, depth:Math.random() });
+      }
+    }
+    const start = performance.now();
+    function draw(now) {
+      if (!entry.open || reduced.matches) return;
+      const t = (now-start)/1000;
+      ctx.clearRect(0,0,size,size);
+      ctx.globalAlpha = Math.max(0,Math.min(1,(t-1)*4));
+      ctx.fillStyle = '#ffba37';
+      ctx.shadowColor = '#ff9a00';
+      ctx.shadowBlur = 22;
+      ctx.fillText(om,x,y);
+      ctx.shadowBlur = 0;
+      for (const dot of dots) {
+        const remaining = Math.min(1,Math.max(0,1-(t-dot.delay)/1.02)) ** 2;
+        const angle = dot.angle + remaining*2.4;
+        const radius = remaining*dot.radius;
+        const width = 2 + dot.depth*3;
+        ctx.globalAlpha = .76 + .24*Math.sin(9*t+dot.angle);
+        ctx.fillStyle = dot.depth > .55 ? '#fff9c6' : '#ffce55';
+        ctx.fillRect(dot.x*(1-remaining)+mid*remaining+Math.cos(angle)*radius,
+          dot.y*(1-remaining)+mid*remaining+Math.sin(angle)*radius,width,width);
+      }
+      ctx.globalAlpha = 1;
+      if (t < 1.9) frame = requestAnimationFrame(draw);
+    }
+    draw(start);
+  }
+
   function playEntry() {
     if (entry.open || reduced.matches || !entry.showModal) return;
+    const run = ++sequence;
     clearTimeout(timer);
-    entry.classList.remove('doors-ready');
+    cancelAnimationFrame(frame);
+    entry.classList.remove('doors-ready','om-ready');
     entry.showModal();
     const doors = new Image();
-    timer = setTimeout(() => entry.close(), 4000);
-    doors.onerror = () => entry.close();
+    timer = setTimeout(() => entry.close(), 4500);
+    doors.onerror = () => { if (run === sequence) entry.close(); };
     doors.onload = () => {
-      if (!entry.open) return;
+      if (run !== sequence || !entry.open) return;
       clearTimeout(timer);
-      entry.classList.add('doors-ready');
-      timer = setTimeout(() => entry.close(), 3650);
+      const openDoors = () => {
+        if (run !== sequence || !entry.open) return;
+        entry.classList.add('doors-ready');
+        timer = setTimeout(() => entry.close(), 3650);
+      };
+      timer = setTimeout(openDoors, 1780);
+      entry.classList.add('om-ready');
+      formOm();
     };
     doors.src = 'pooja-renders/temple-doors.webp';
   }
+  entry.addEventListener('close', () => {
+    if (entry.open) return;
+    sequence++;
+    clearTimeout(timer);
+    cancelAnimationFrame(frame);
+  });
+  reduced.addEventListener?.('change', () => {
+    replay.hidden = reduced.matches || !entry.showModal;
+    if (reduced.matches && entry.open) entry.close();
+  });
   entry.querySelector('button').onclick = () => entry.close();
   replay.hidden = !entry.showModal || reduced.matches;
   replay.addEventListener('click', playEntry);

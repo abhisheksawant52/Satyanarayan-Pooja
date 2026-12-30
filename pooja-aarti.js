@@ -49,34 +49,44 @@
   const notice = document.getElementById('diyaNotice');
   const count = document.getElementById('diyaCount');
   const key = 'gn-pooja-diya-2027';
-  let visitor, lit = false, syncing = false, total = -1;
+  const pendingKey = key + '-pending';
+  let visitor, pending, syncing = false, total = -1;
   try {
     visitor = localStorage.getItem(key);
-    lit = Boolean(visitor && localStorage.getItem(key + '-lit') === visitor);
+    pending = sessionStorage.getItem(pendingKey);
+    if (localStorage.getItem(key + '-lit')) showLit();
   } catch {}
+  if (pending) retryNotice();
+
+  function newId() {
+    if (crypto.randomUUID) return crypto.randomUUID();
+    const bytes = crypto.getRandomValues(new Uint8Array(16));
+    bytes[6] = (bytes[6] & 15) | 64;
+    bytes[8] = (bytes[8] & 63) | 128;
+    return Array.from(bytes, x => x.toString(16).padStart(2,'0')).join('').replace(/^(.{8})(.{4})(.{4})(.{4})/,'$1-$2-$3-$4-');
+  }
+
+  // Flowers still use one stable browser identifier.
   function visitorId() {
-    if (!visitor) {
-      const bytes = crypto.getRandomValues(new Uint8Array(16));
-      bytes[6] = (bytes[6] & 15) | 64;
-      bytes[8] = (bytes[8] & 63) | 128;
-      visitor = Array.from(bytes, x => x.toString(16).padStart(2,'0')).join('').replace(/^(.{8})(.{4})(.{4})(.{4})/,'$1-$2-$3-$4-');
-    }
+    visitor ||= newId();
     try {
       visitor = localStorage.getItem(key) || visitor;
       localStorage.setItem(key, visitor);
     } catch {}
     return visitor;
   }
-  function glow() {
+  function showLit() {
     button.parentElement.classList.add('lit');
-    button.textContent = 'Diya lit';
-    button.disabled = true;
-    notice.textContent = 'Your diya is part of the community celebration.';
+    button.textContent = 'Light another diya';
+    notice.textContent = 'Each new diya adds to the community count.';
   }
-  if (lit) glow();
+  function retryNotice() {
+    button.textContent = 'Retry lighting';
+    notice.textContent = 'Lighting is unconfirmed. Retry to check this diya without counting it twice.';
+  }
 
   async function sync(light = false) {
-    if (light && (syncing || lit)) return;
+    if (syncing) return;
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 10000);
     try {
@@ -85,7 +95,10 @@
         syncing = true;
         button.disabled = true;
         button.textContent = 'Lighting...';
-        Object.assign(options,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({visitor:visitorId()})});
+        // Reuse the same database key until this specific lighting is confirmed.
+        pending ||= newId();
+        try { sessionStorage.setItem(pendingKey, pending); } catch {}
+        Object.assign(options,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({visitor:pending})});
       }
       const response = await fetch('/api/pooja-public-status?view=diyas',options);
       if (!response.ok) throw new Error();
@@ -94,23 +107,25 @@
       total = Math.max(total,data.count);
       count.textContent = total.toLocaleString('en-IN');
       if (light) {
-        lit = true;
-        try { localStorage.setItem(key + '-lit',visitor); } catch {}
-        glow();
-      } else if (lit) glow();
-      else if (!syncing && !button.parentElement.classList.contains('lit')) notice.textContent = 'One diya per browser for this celebration.';
-    } catch {
-      if (light) {
-        button.parentElement.classList.add('lit');
-        button.disabled = false;
-        button.textContent = 'Try again';
-        notice.textContent = 'Your diya is lit here. Retry to confirm it in the community count.';
-      } else if (!syncing && !button.parentElement.classList.contains('lit')) {
-        notice.textContent = 'Live updates unavailable. Reconnecting...';
+        pending = null;
+        try {
+          sessionStorage.removeItem(pendingKey);
+          localStorage.setItem(key + '-lit', 'yes');
+        } catch {}
+        showLit();
+        notice.textContent = 'Diya added to the community count.';
+      } else if (!syncing && !pending) {
+        notice.textContent = 'Each new diya adds to the community count.';
       }
+    } catch {
+      if (light) retryNotice();
+      else if (!syncing && !pending) notice.textContent = 'Live updates unavailable. Reconnecting...';
     } finally {
       clearTimeout(timeout);
-      if (light) syncing = false;
+      if (light) {
+        syncing = false;
+        button.disabled = false;
+      }
     }
   }
   button.onclick = () => sync(true);
