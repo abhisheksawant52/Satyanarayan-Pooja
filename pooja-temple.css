@@ -6,7 +6,7 @@
 }
 #templeEntry:not([open]), #couponEnvelope:not([open]) { display:none; }
 #templeEntry::backdrop { background:transparent; }
-#templeEntry[open], #couponEnvelope[open] { animation:veil-away .32s 2.3s both; }
+#templeEntry.doors-ready[open], #couponEnvelope[open] { animation:veil-away .32s 2.3s both; }
 .skip-ceremony {
   position:absolute; z-index:5; bottom:max(28px,env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%);
   border:1px solid #fbd585; background:#451426; color:#fff3d1; cursor:pointer;
@@ -24,7 +24,7 @@
 }
 .doors-ready .temple-leaf::before { opacity:1; }
 .temple-leaf:nth-child(2)::before { background-position:right center; }
-#templeEntry[open] .temple-leaf { animation:door-turn 1.85s .54s cubic-bezier(.54,.02,.18,1) forwards; }
+#templeEntry.doors-ready[open] .temple-leaf { animation:door-turn 1.85s .54s cubic-bezier(.54,.02,.18,1) forwards; }
 .temple-leaf:nth-child(2) { transform-origin:right; --turn:101deg; }
 @media (min-aspect-ratio: 1/1) {
   .temple-leaf::before { background-size:200% auto; background-position-y:57%; }
@@ -86,4 +86,10 @@
   #templeEntry[open],#couponEnvelope[open] { display:none; }
   .gold-invite,#ringBell img,.bloom img,.bloom::after,.closing-diya::after { animation:none!important; transition:none; }
   .gold-invite { transform:none; }
+  #replayEntry { display:none; }
 }
+
+#replayEntry:not([hidden]) { display:block; margin:22px auto 0; background:none; color:#762335; font:600 14px 'DM Sans',sans-serif; text-decoration:underline; text-underline-offset:4px; border:0; padding:12px; cursor:pointer; }
+.temple-invite { overflow:clip; }
+.event-edge-diya, .detail-event-diya { object-fit:contain; }
+@media(prefers-reduced-motion:reduce),print { #replayEntry:not([hidden]) { display:none; } }
