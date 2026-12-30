@@ -13,10 +13,10 @@
   <link rel="stylesheet" href="site-3d.css">
   <link rel="stylesheet" href="site-ui-guard.css">
   <link rel="stylesheet" href="pooja-temple.css?v=art2">
-  <link rel="stylesheet" href="pooja-aarti.css">
+  <link rel="stylesheet" href="pooja-aarti.css?v=contained2">
 </head>
 <body class="pooja-home-page">
-  <div class="site-3d-atmosphere" aria-hidden="true"><span class="site-3d-shape site-3d-orb-one"></span><span class="site-3d-shape site-3d-orb-two"></span><span class="site-3d-shape site-3d-orb-three"></span><span class="site-3d-shape site-3d-ring"></span></div>
+  <div class="site-3d-atmosphere" aria-hidden="true"><span class="site-3d-shape site-3d-orb-one"></span></div>
   <header class="site-header">
     <a class="brand" href="#home" aria-label="Godrej Nest Pooja home">
       <img src="pooja-kalash.svg" alt="" width="42" height="42">
@@ -86,16 +86,27 @@
 
     <section id="aarti" aria-labelledby="aartiTitle">
       <div class="aarti-stage">
-        <img class="aarti-altar" src="pooja-satyanarayan-altar.svg" alt="Kalash at a temple altar" loading="lazy">
+        <div class="mandir-backdrop" role="img" aria-label="Shri Satyanarayan Bhagwan seated on a pink lotus beneath a carved golden arch"></div>
+        <div id="flowerLayer" aria-hidden="true"></div>
         <div id="aartiTray">
           <img src="pooja-thali-3d.png" alt="" loading="lazy">
         </div>
       </div>
       <div class="aarti-copy">
-        <p class="aarti-label">GODREJ NEST &nbsp; &#10022; &nbsp; COMMUNITY PRAYER</p>
+        <p class="aarti-label">SHRI SATYANARAYAN BHAGWAN MANDIR</p>
         <h2 id="aartiTitle">Virtual <em>Aarti</em></h2>
         <p>Drag the thali in a circle around the altar, or start a guided aarti.</p>
         <button type="button" id="guideAarti" aria-pressed="false">Start aarti</button>
+        <div class="flower-panel">
+          <h3>Offer flowers</h3>
+          <div id="flowerChoices">
+            <button type="button" data-flower="rose"><i aria-hidden="true"></i>Rose</button>
+            <button type="button" data-flower="lotus"><i aria-hidden="true"></i>Lotus</button>
+            <button type="button" data-flower="marigold"><i aria-hidden="true"></i>Marigold</button>
+          </div>
+          <p class="flower-total"><strong id="flowerCount" aria-live="polite">&mdash;</strong> flowers offered by our community</p>
+          <p id="flowerNotice" role="status">Each flower counts once per browser. Tap again to replay.</p>
+        </div>
         <div class="diya-counter">
           <div class="diya-vessel" aria-hidden="true"><i></i></div>
           <div><strong id="diyaCount" aria-live="polite">&mdash;</strong> <span>community diyas lit</span></div>
@@ -232,7 +243,7 @@
     <a href="#community"><span aria-hidden="true">◎</span>Families</a>
   </nav>
   <audio id="siteMusic" src="satyanarayan-pooja-background-raga.mp3" preload="auto" autoplay playsinline></audio>
-  <script src="pooja-aarti.js"></script>
+  <script src="pooja-aarti.js?v=mandir1"></script>
   <script src="pooja-temple.js?v=art2"></script>
   <script src="pooja-3d.js?v=venue-progress-1"></script>
   <script src="pooja-home.js?v=temple1"></script>

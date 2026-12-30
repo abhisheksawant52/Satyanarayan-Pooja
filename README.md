@@ -41,3 +41,7 @@ In Admin, expand Donations and compare each entry against a separate bank credit
 Apply `supabase/pooja_diyas.sql` in Supabase and use the existing server environment. The homepage at `/#aarti` requests the shared total every 15 seconds while visible. A random browser key prevents repeated lighting with the same key. Clearing site storage, private browsing or switching devices can create another entry. This is a devotional counter, not a verified attendance count. Offline lighting is local until a successful retry.
 
 The WebGL source is `tools/pooja-thali.mjs`. Bundle it with esbuild using `--bundle --format=esm --minify --outfile=pooja-thali.bundle.js` and retain the Three.js MIT license at the beginning of the bundle.
+
+### Mandir and flower offerings
+
+Run `supabase/pooja_flowers.sql` in Supabase for the shared flower count. The existing diya migration is independent. The Mandir at `/#aarti` uses a pre-rendered shrine image and an interactive 3D thali. Rose, lotus and marigold each count once per browser identifier for the event. Repeated taps replay the visual offering. The total updates every 15 seconds while visible. When offline, tap again after reconnecting to record an offering.

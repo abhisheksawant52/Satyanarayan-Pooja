@@ -1,19 +1,24 @@
-const { getPoojaPublicStatusRows, communityDiyaCount } = require('../lib/supabase');
+const { getPoojaPublicStatusRows, communityDiyaCount, communityFlowerCount } = require('../lib/supabase');
 
 module.exports = async function handler(req, res) {
-  if (req.query?.view === 'diyas') {
+  const flowers = req.query?.view === 'flowers';
+  if (flowers || req.query?.view === 'diyas') {
     res.setHeader('Cache-Control', 'no-store');
     if (!['GET', 'POST'].includes(req.method)) return res.status(405).json({ error: 'Method not allowed.' });
     const visitor = req.method === 'POST' ? req.body?.visitor : null;
     if (req.method === 'POST' && (typeof visitor !== 'string' ||
         !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(visitor))) {
-      return res.status(400).json({ error: 'Invalid diya identifier.' });
+      return res.status(400).json({ error: 'Invalid visitor identifier.' });
+    }
+    const kind = visitor && flowers ? req.body.flower : null;
+    if (flowers && visitor && !['rose','lotus','marigold'].includes(kind)) {
+      return res.status(400).json({ error: 'Choose a flower.' });
     }
     try {
-      const count = await communityDiyaCount(visitor);
+      const count = flowers ? await communityFlowerCount(visitor, kind) : await communityDiyaCount(visitor);
       return res.status(200).json({ count });
     } catch {
-      return res.status(503).json({ error: 'The diya counter is temporarily unavailable.' });
+      return res.status(503).json({ error: 'The community counter is temporarily unavailable.' });
     }
   }
   if (req.method !== 'GET') return res.status(405).json({ error: 'Method not allowed.' });

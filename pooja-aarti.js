@@ -5,7 +5,7 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   function place(x, y) {
     tray.style.left = Math.max(20, Math.min(80,x)) + '%';
-    tray.style.top = Math.max(16, Math.min(82,y)) + '%';
+    tray.style.top = Math.max(46, Math.min(86,y)) + '%';
     scene?.tilt((x - 50) / 30);
   }
   function stop() {
@@ -18,12 +18,12 @@
     start ??= time;
     const turn = (time - start) / (reduced.matches ? 8500 : 5000);
     if (turn >= 3) {
-      place(50,78);
+      place(50,86);
       stop();
       return;
     }
     const angle = turn * Math.PI * 2;
-    place(50 - 28 * Math.sin(angle), 49 + 29 * Math.cos(angle));
+    place(50 - 28 * Math.sin(angle), 66 + 20 * Math.cos(angle));
     frame = requestAnimationFrame(circle);
   }
   guide.onclick = () => {
@@ -54,6 +54,19 @@
     visitor = localStorage.getItem(key);
     lit = Boolean(visitor && localStorage.getItem(key + '-lit') === visitor);
   } catch {}
+  function visitorId() {
+    if (!visitor) {
+      const bytes = crypto.getRandomValues(new Uint8Array(16));
+      bytes[6] = (bytes[6] & 15) | 64;
+      bytes[8] = (bytes[8] & 63) | 128;
+      visitor = Array.from(bytes, x => x.toString(16).padStart(2,'0')).join('').replace(/^(.{8})(.{4})(.{4})(.{4})/,'$1-$2-$3-$4-');
+    }
+    try {
+      visitor = localStorage.getItem(key) || visitor;
+      localStorage.setItem(key, visitor);
+    } catch {}
+    return visitor;
+  }
   function glow() {
     button.parentElement.classList.add('lit');
     button.textContent = 'Diya lit';
@@ -72,17 +85,7 @@
         syncing = true;
         button.disabled = true;
         button.textContent = 'Lighting...';
-        if (!visitor) {
-          const bytes = crypto.getRandomValues(new Uint8Array(16));
-          bytes[6] = (bytes[6] & 15) | 64;
-          bytes[8] = (bytes[8] & 63) | 128;
-          visitor = Array.from(bytes, x => x.toString(16).padStart(2,'0')).join('').replace(/^(.{8})(.{4})(.{4})(.{4})/,'$1-$2-$3-$4-');
-        }
-        try {
-          visitor = localStorage.getItem(key) || visitor;
-          localStorage.setItem(key, visitor);
-        } catch {}
-        Object.assign(options,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({visitor})});
+        Object.assign(options,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({visitor:visitorId()})});
       }
       const response = await fetch('/api/pooja-public-status?view=diyas',options);
       if (!response.ok) throw new Error();
@@ -111,6 +114,80 @@
     }
   }
   button.onclick = () => sync(true);
+  const flowerLayer = document.getElementById('flowerLayer');
+  const flowerNotice = document.getElementById('flowerNotice');
+  const flowerCount = document.getElementById('flowerCount');
+  const choices = [...document.querySelectorAll('#flowerChoices button')];
+  let flowerTotal = -1;
+  let flowerBusy = false;
+  let flowerOffline = false;
+
+  function offer(kind) {
+    const group = document.createElement('div');
+    group.dataset.flower = kind;
+    const flower = document.createElement('i');
+    flower.className = 'altar-flower';
+    flower.style.setProperty('--landing', {rose:'19%',lotus:'79%',marigold:'29%'}[kind]);
+    group.append(flower);
+    if (!reduced.matches) {
+      for (let i=0; i<32; i++) {
+        const petal = document.createElement('span');
+        petal.className = 'falling-petal';
+        petal.style.setProperty('--x', Math.random()*98 + '%');
+        petal.style.setProperty('--delay', Math.random()*.9 + 's');
+        petal.style.setProperty('--duration', 1.5 + Math.random()*1.2 + 's');
+        petal.addEventListener('animationend', () => petal.remove(), {once:true});
+        group.append(petal);
+      }
+    }
+    flowerLayer.querySelector('[data-flower="' + kind + '"]')?.remove();
+    flowerLayer.append(group);
+  }
+
+  async function syncFlowers(choice) {
+    if (flowerBusy) return;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(),10000);
+    try {
+      const options = {cache:'no-store',signal:controller.signal};
+      if (choice) {
+        flowerBusy = true;
+        choices.forEach(item => item.disabled = true);
+        offer(choice.dataset.flower);
+        flowerNotice.textContent = 'Offering your flower...';
+        options.method = 'POST';
+        options.headers = {'Content-Type':'application/json'};
+        options.body = JSON.stringify({visitor:visitorId(),flower:choice.dataset.flower});
+      }
+      const response = await fetch('/api/pooja-public-status?view=flowers',options);
+      if (!response.ok) throw new Error();
+      const data = await response.json();
+      if (!Number.isSafeInteger(data.count) || data.count < 0) throw new Error();
+      flowerTotal = Math.max(flowerTotal,data.count);
+      flowerCount.textContent = flowerTotal.toLocaleString('en-IN');
+      if (choice) {
+        choice.classList.add('offered');
+        flowerNotice.textContent = choice.textContent + ' offered. Each flower counts once per browser.';
+      } else if (flowerOffline && !flowerBusy) {
+        flowerNotice.textContent = 'Community count connected. Tap a flower to offer it.';
+      }
+      flowerOffline = false;
+    } catch {
+      if (choice) flowerNotice.textContent = 'Flower offered here. Tap again to retry the community count.';
+      else if (!flowerBusy) {
+        flowerOffline = true;
+        flowerNotice.textContent = 'Live flower count unavailable. Reconnecting...';
+      }
+    } finally {
+      clearTimeout(timer);
+      if (choice) {
+        choices.forEach(item => item.disabled = false);
+        flowerBusy = false;
+      }
+    }
+  }
+  for (const choice of choices) choice.onclick = () => syncFlowers(choice);
+
   let loading = false;
   function refresh() {
     const active = visible && !document.hidden;
@@ -118,6 +195,7 @@
     scene?.active(active);
     if (!active) return;
     sync();
+    syncFlowers();
     if (!loading) {
       loading = true;
       import('./pooja-thali.bundle.js').then(module => {
@@ -133,5 +211,9 @@
     }).observe(tray.parentElement);
   } else refresh();
   document.addEventListener('visibilitychange',refresh);
-  setInterval(() => { if (visible && !document.hidden && !syncing) sync(); }, 15000);
+  setInterval(() => {
+    if (!visible || document.hidden) return;
+    if (!syncing) sync();
+    syncFlowers();
+  }, 15000);
 })();

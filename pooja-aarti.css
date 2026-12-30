@@ -1,13 +1,14 @@
 #aarti {
+  box-sizing:border-box; max-width:100%; overflow-x:clip;
   display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center;
   gap:clamp(20px,5vw,80px); padding:clamp(26px,5vw,72px) max(6%,calc((100vw - 1180px)/2));
   background:radial-gradient(ellipse at 27% 45%,#802e26,transparent 50%),linear-gradient(120deg,#411023,#270c1b 88%);
   color:#fff6de; scroll-margin-top:80px; border-block:3px double #c08840;
 }
-.aarti-stage { position:relative; width:100%; aspect-ratio:1.1; isolation:isolate; background:radial-gradient(ellipse,#f6a62042,transparent 68%); }
-.aarti-stage::before { content:""; position:absolute; inset:4% 9%; border:1px solid #e9b55152; border-radius:50%; outline:1px dashed #f9c35155; outline-offset:9px; }
-.aarti-altar { position:absolute; height:93%; width:100%; object-fit:contain; top:-3%; pointer-events:none; }
-#aartiTray { position:absolute; left:50%; top:78%; width:42%; aspect-ratio:1.35; translate:-50% -50%; cursor:grab; touch-action:none; user-select:none; }
+.aarti-stage, .aarti-copy { min-width:0; box-sizing:border-box; }
+.aarti-stage { position:relative; width:100%; aspect-ratio:1; isolation:isolate; border:4px double #ffc868; border-radius:20px; overflow:hidden; box-shadow:0 16px 48px #15020999,0 0 40px #ee8e2522; }
+.mandir-backdrop { position:absolute; inset:0; background:url("pooja-renders/satyanarayan-mandir.webp") center / cover no-repeat; pointer-events:none; }
+#aartiTray { position:absolute; left:50%; top:86%; width:35%; aspect-ratio:1.35; translate:-50% -50%; cursor:grab; touch-action:none; user-select:none; }
 #aartiTray:active { cursor:grabbing; }
 #aartiTray img, #aartiTray canvas { position:absolute; width:100%; height:100%; inset:0; object-fit:contain; pointer-events:none; filter:drop-shadow(0 9px 7px #20040abc); }
 #aartiTray canvas { opacity:0; }
@@ -34,9 +35,38 @@
   @keyframes diya-breathe { to { scale:1.24; opacity:.65; } }
 }
 @media(max-width:760px) {
-  #aarti { grid-template-columns:1fr; gap:6px; padding:24px 5% 32px; }
+  #aarti { grid-template-columns:minmax(0,1fr); gap:6px; padding:24px 5% 32px; }
   .aarti-stage,.aarti-copy { margin:auto; max-width:440px; text-align:center; }
   .diya-counter { justify-content:center; gap:10px; }
   #aarti #lightDiya { margin:0; padding:12px 14px; }
   .diya-vessel { width:62px; }
+}
+
+.flower-panel { margin-top:26px; border-top:1px solid #fff0b63d; padding-top:18px; }
+.flower-panel h3 { margin:0 0 12px; font:600 27px Georgia,serif; color:#ffe5a4; }
+#flowerChoices { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+#aarti #flowerChoices button { background:#fff8df0d; color:#fff2da; font-size:14px; box-shadow:none; border-radius:14px; padding:10px 2px; border-color:#ffd68c66; }
+#aarti #flowerChoices button:is(:hover,.offered) { border-color:#ffd078; background:#ffc97420; }
+[data-flower="rose"] { --petal:#ef2753; --tip:#ff9aaf; --shade:#7c062e; }
+[data-flower="marigold"] { --petal:#ff9210; --tip:#ffeb64; --shade:#c04705; }
+[data-flower="lotus"] { --petal:#fd8dae; --tip:#ffebed; --shade:#c73364; }
+#flowerChoices i, .altar-flower { display:block; margin:0 auto 6px; height:36px; aspect-ratio:1; border-radius:50%;
+  background:radial-gradient(circle,#ffc346 7%,transparent 12%),repeating-conic-gradient(var(--tip),var(--petal) 10deg,var(--shade) 17deg,var(--petal) 20deg);
+  box-shadow:inset 0 0 4px var(--shade),0 3px 6px #19020d80; }
+[data-flower="rose"] :is(i,.altar-flower) { background:repeating-radial-gradient(ellipse at 43% 43%,var(--shade),var(--petal) 11%,var(--tip) 14%,var(--petal) 18%); border-radius:50% 42% 48% 43%; }
+#flowerChoices [data-flower="lotus"] i, [data-flower="lotus"] .altar-flower { background:url("pooja-renders/pink-lotus.webp") center / contain no-repeat; aspect-ratio:1.5; box-shadow:none; }
+.flower-panel .flower-total { margin:12px 0 0; font-size:14px; }
+#flowerCount { font:700 26px Georgia,serif; color:#ffd375; }
+#flowerNotice { font-size:13px; margin:4px 0 0; }
+#flowerLayer, #flowerLayer > div { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+.altar-flower { position:absolute; bottom:5%; height:8%; left:var(--landing); transform:translateX(-50%); }
+.falling-petal { position:absolute; top:-6%; left:var(--x); width:3%; aspect-ratio:.68; border-radius:55% 50% 65% 30%; background:linear-gradient(125deg,var(--tip),var(--petal) 54%,var(--shade)); }
+@media(prefers-reduced-motion:no-preference) {
+  .falling-petal { animation:petal-offering var(--duration) ease-in var(--delay) forwards; }
+  .altar-flower { animation:flower-rest .9s ease-out; }
+  @keyframes flower-rest { from { opacity:0; transform:translate(-50%,80%) } }
+  @keyframes petal-offering {
+    40% { transform:translateX(160%) rotateX(170deg) rotateZ(78deg); }
+    to { top:105%; transform:translateX(-140%) rotateX(405deg) rotateZ(290deg); }
+  }
 }
