@@ -1,7 +1,7 @@
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const homeReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const animatedSections = document.querySelectorAll('.section-heading, .detail-card, .contribution-copy, .price-card, .countdown-copy, .closing-copy');
 
-if (!reducedMotion && 'IntersectionObserver' in window) {
+if (!homeReducedMotion && 'IntersectionObserver' in window) {
   const revealObserver = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;

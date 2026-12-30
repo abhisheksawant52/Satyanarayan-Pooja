@@ -29,3 +29,9 @@ On Vercel, configure `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` (or the inte
 Run `supabase/pooja_expenses.sql` once in the Supabase SQL editor before using the shared expense tracker. Deploy with the updated npm dependencies. Expense amounts are stored in paise. Dashboard counts include all registered families, including rejected registrations. Only approved payments count toward the balance. Pending payments are submitted contributions awaiting review. The dashboard refreshes every 30 seconds while visible with no dialog open.
 
 Export Excel downloads all registrations regardless of filters, wing totals, an overview and expenses. Keep the workbook private because it contains contact information. Reminder links open a draft for the selected family. Review it in WhatsApp before sending.
+
+### Voluntary donations
+
+Apply `supabase/pooja_donations.sql` in Supabase before deploying. The Donate button opens `/pooja-donate.html`. Payment options are hidden if the donation table cannot be reached. Rerun the donation migration for existing tables. Approval with a positive dinner count issues a private GND coupon. Confirm the count excludes diners already covered by other coupons. Zero means donation only. For older approved donations use Issue coupon. Preview or share the link via WhatsApp and mark it sent after sending. The same WhatsApp number can donate repeatedly. A matching phone, amount and payment minute is treated as a duplicate.
+
+In Admin, expand Donations and compare each entry against a separate bank credit before approving. Only approved donations increase the available balance. The Excel export contains a private Donations sheet.

@@ -1,15 +1,20 @@
 const form = document.getElementById('poojaRegistrationForm');
 const familyMemberCountInput = document.getElementById('familyMemberCount');
 const additionalMemberCountInput = document.getElementById('additionalMemberCount');
+const donationAmount = document.getElementById('donationAmount');
+const amountInput = donationAmount || additionalMemberCountInput;
+let donationsReady = false;
+let donationCheckFailed = false;
 const totalAmount = document.getElementById('totalAmount');
 const amountBreakdown = document.getElementById('amountBreakdown');
 const paymentState = document.getElementById('paymentState');
 const paymentAt = document.getElementById('paymentAt');
 const submitButton = document.getElementById('submitRegistration');
+const submitLabel = submitButton.innerHTML;
 const formStatus = document.getElementById('formStatus');
 const duplicateDialog = document.getElementById('duplicateDialog');
-document.getElementById('closeDuplicate').addEventListener('click', () => duplicateDialog.close());
-duplicateDialog.addEventListener('close', () => document.getElementById('fullName').focus());
+document.getElementById('closeDuplicate')?.addEventListener('click', () => duplicateDialog.close());
+duplicateDialog?.addEventListener('close', () => document.getElementById('fullName').focus());
 const successDialog = document.getElementById('registrationSuccessDialog');
 const successDialogMessage = document.getElementById('registrationSuccessMessage');
 const registrationProgressSteps = [...document.querySelectorAll('[data-registration-step]')];
@@ -21,7 +26,7 @@ const localizedNumber = new Intl.NumberFormat('en-IN');
 const rupees = new Intl.NumberFormat('en-IN', {
   style: 'currency',
   currency: 'INR',
-  maximumFractionDigits: 0
+  minimumFractionDigits: 0, maximumFractionDigits: donationAmount ? 2 : 0
 });
 
 function amountForMembers(memberCount) {
@@ -76,6 +81,17 @@ function updateCheckout(amount) {
 }
 
 function updateAmount() {
+  if (donationAmount) {
+    const valid = donationAmount.validity.valid && /^\d{1,8}(?:\.\d{1,2})?$/.test(donationAmount.value);
+    const amount = valid ? Number(donationAmount.value) : null;
+    totalAmount.textContent = valid ? rupees.format(amount) : '\u2014';
+    amountBreakdown.textContent = donationCheckFailed ? 'Donations unavailable. Please reload or contact the Cultural Team.'
+      : !donationsReady ? 'Checking donation availability...'
+      : valid ? 'Voluntary contribution' : 'Enter a positive amount with up to two decimal places.';
+    updateCheckout(donationsReady ? amount : null);
+    submitButton.disabled = !donationsReady || !valid;
+    return;
+  }
   const additionalMembers = Number(additionalMemberCountInput.value);
   if (!additionalMemberCountInput.value || !Number.isInteger(additionalMembers) || additionalMembers < 0 || additionalMembers > 46) {
     updateCheckout(null);
@@ -96,7 +112,7 @@ function updateAmount() {
     : 'Includes the first 4 people';
 }
 
-additionalMemberCountInput.addEventListener('input', () => {
+amountInput.addEventListener('input', () => {
   paymentConfirmedInput.checked = false;
   if (paymentStage !== 'pending') {
     setPaymentStage('pending');
@@ -105,7 +121,7 @@ additionalMemberCountInput.addEventListener('input', () => {
 });
 updateAmount();
 
-const familyProgressFields = ['fullName', 'wing', 'flatNumber', 'contactWhatsapp', 'additionalMemberCount']
+const familyProgressFields = ['fullName', 'wing', 'flatNumber', 'contactWhatsapp', amountInput.id, 'donationDinnerCount']
   .map(id => document.getElementById(id))
   .filter(Boolean);
 const paymentConfirmedInput = document.getElementById('paymentConfirmed');
@@ -138,7 +154,7 @@ updateRegistrationProgress();
 // Browser focus only signals a possible return. Only the team can verify payment.
 const paymentReturn = document.getElementById('paymentReturn');
 
-const draftKey = 'pooja-2027-payment';
+const draftKey = donationAmount ? 'pooja-2027-donation' : 'pooja-2027-payment';
 
 let leftCheckout = false;
 
@@ -250,6 +266,15 @@ function restorePaymentDraft() {
 }
 paymentConfirmedInput.disabled = true;
 restorePaymentDraft();
+if (donationAmount) {
+  fetch('/api/pooja-registrations?donations=ready', {cache:'no-store'})
+    .then(async response => {
+      donationsReady = response.ok && (await response.json()).ready === true;
+      donationCheckFailed = !donationsReady;
+    })
+    .catch(() => { donationCheckFailed = true; })
+    .finally(updateAmount);
+}
 
 function showerFlowers() {
   if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
@@ -281,7 +306,7 @@ form.addEventListener('submit', async event => {
   formStatus.classList.remove('is-error');
   formStatus.textContent = '';
 
-  if (!form.reportValidity()) return;
+  if (submitButton.disabled || !form.reportValidity()) return;
   if (paymentStage !== 'done' || !paymentAt.value || !paymentConfirmedInput.checked) {
     formStatus.classList.add('is-error');
     formStatus.textContent = 'Confirm a successful payment and enter the payment time before submitting.';
@@ -299,7 +324,9 @@ form.addEventListener('submit', async event => {
         fullName: document.getElementById('fullName').value.trim(),
         wing: document.getElementById('wing').value.trim(),
         flatNumber: document.getElementById('flatNumber').value.trim(),
-        familyMemberCount: Number(familyMemberCountInput.value) + Number(additionalMemberCountInput.value),
+        ...(donationAmount ? {kind: 'donation', amount: donationAmount.value,
+          familyMemberCount: Number(document.getElementById('donationDinnerCount').value)}
+          : {familyMemberCount: Number(familyMemberCountInput.value) + Number(additionalMemberCountInput.value)}),
         contactWhatsapp: document.getElementById('contactWhatsapp').value.trim(),
         paymentStatus: paymentStage,
         paymentAt: paymentAt.value,
@@ -320,29 +347,35 @@ form.addEventListener('submit', async event => {
       }
       throw new Error('The registration service returned an unexpected response. Please try again later.');
     }
-    if (response.status === 409 && result.alreadyRegistered === true) {
+    if (duplicateDialog && response.status === 409 && result.alreadyRegistered === true) {
       formStatus.textContent = result.error;
       formStatus.classList.add('is-error');
       duplicateDialog.showModal();
       return;
     }
-    if (!response.ok) throw new Error(result.error || 'Could not submit your registration.');
-    const successMessage = `Thank you, ${result.fullName}. Payment done - awaiting verification. Registration received for ${result.familyMemberCount} people. Contribution: ${rupees.format(result.totalAmountRupees)}. The Cultural Team will verify your payment.`;
+    if (!response.ok) throw new Error(result.error || 'Could not submit the form.');
+    const successMessage = donationAmount
+      ? `Thank you, ${result.fullName}. Your donation of ${rupees.format(result.totalAmountRupees)} is awaiting verification by the Cultural Team.` +
+        (result.familyMemberCount ? ` Your dinner coupon for ${result.familyMemberCount} will be shared on WhatsApp after approval.` : '')
+      : `Thank you, ${result.fullName}. Payment done - awaiting verification. Registration received for ${result.familyMemberCount} people. Contribution: ${rupees.format(result.totalAmountRupees)}. The Cultural Team will verify your payment.`;
     formStatus.textContent = successMessage;
     successDialogMessage.textContent = successMessage;
     successDialog.showModal();
     showerFlowers();
     setPaymentStage('pending');
     form.reset();
-    additionalMemberCountInput.value = '0';
+    if (!donationAmount) additionalMemberCountInput.value = '0';
     updateAmount();
     updateRegistrationProgress(true);
   } catch (error) {
     formStatus.classList.add('is-error');
-    formStatus.textContent = error.message || 'Could not submit your registration. Please try again.';
+    formStatus.textContent = donationAmount
+      ? (error.message?.includes('already recorded') ? error.message : 'We could not confirm your donation submission. If you paid, do not pay again. Contact the Cultural Team.')
+      : error.message || 'Could not submit your registration. Please try again.';
   } finally {
     submitButton.disabled = false;
-    submitButton.innerHTML = 'Submit family registration <span aria-hidden="true">↗</span>';
+    submitButton.innerHTML = submitLabel;
+    if (donationAmount) updateAmount();
   }
 });
 

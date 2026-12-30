@@ -62,7 +62,8 @@ if (siteMusic) {
     }).catch(playbackFailed);
   }
 
-  function enableMusicAfterGesture() {
+  function enableMusicAfterGesture(event) {
+    if (event?.target?.closest?.('#ringBell, .skip-ceremony')) return;
     if (mobilePlayback) {
       siteMusic.muted = false;
       writeSessionValue(enabledKey, true);

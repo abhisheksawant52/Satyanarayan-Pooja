@@ -19,7 +19,7 @@ module.exports = async function handler(req, res) {
         wing: coupon.wing,
         flatNumber: coupon.flat_number,
         familyMemberCount: coupon.family_member_count,
-        couponCode: formatPoojaCouponSerial(coupon.id)
+        couponCode: coupon.donation ? coupon.coupon_code : formatPoojaCouponSerial(coupon.id)
       }
     });
   } catch (error) {

@@ -34,16 +34,93 @@ function reportItem(title, text) {
   return item;
 }
 
-function renderReport({report, expenses}) {
+async function reviewGift(entry, status) {
+  let count;
+  if (status === 'approved' || status === 'issue') {
+    const value = prompt('How many diners need a coupon? Exclude people already covered.' +
+      (status === 'approved' ? ' Enter 0 for a donation only.' : ''), String(entry.family_member_count ?? ''));
+    if (value === null) return;
+    count = Number(value);
+    if (!/^\d+$/.test(value) || count > 50 || (status === 'issue' && !count)) {
+      alert('Enter a whole number up to 50. Issuing a coupon requires at least one diner.');
+      return;
+    }
+  }
+  const action = {approved:'Approve donation', rejected:'Reject donation', issue:'Issue dinner coupon', 'mark-sent':'Confirm coupon sent'}[status];
+  if (!confirm(`${action} for ${entry.family_name} (${money.format(entry.amount_paise / 100)})${count === undefined ? '' : ' with ' + count + ' diners'}?`)) return;
+  const notice = document.getElementById('donationStatus');
+  try {
+    const response = await fetch('/api/admin/pooja-registrations', {
+      method: 'PATCH', headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({kind:'donation', id:entry.id, status, count})
+    });
+    if (response.status === 401) return showLogin('Please sign in again.');
+    if (!response.ok) throw new Error((await readApiResponse(response)).error);
+    notice.textContent = status === 'mark-sent' ? 'Coupon marked sent.' : count ? 'Dinner coupon issued.' : 'Donation ' + status + '.';
+    if (!adminDashboard.hidden) await loadRegistrations();
+  } catch (error) { notice.textContent = error.message || 'Could not update donation.'; }
+}
+
+function renderDonations(donations, report) {
+  const list = document.getElementById('donationList');
+  document.getElementById('donationSummary').textContent = donations
+    ? `Donations | ${money.format(report.donationsVerified)} verified | ${money.format(report.donationsPending)} pending`
+    : 'Donations unavailable';
+  if (donations) {
+    const diners = donations.reduce((sum,d) => sum + (d.coupon_token ? d.family_member_count : 0), 0);
+    document.getElementById('donationSummary').textContent += ' | ' + diners + ' coupon diners';
+  }
+  list.replaceChildren();
+  if (!donations) list.textContent = 'Check the database connection and apply supabase/pooja_donations.sql.';
+  else if (!donations.length) list.textContent = 'No donations yet.';
+  else for (const d of donations) {
+    const item = reportItem(d.family_name + ' | ' + money.format(d.amount_paise / 100),
+      `${d.wing} - ${d.flat_number} | ${d.contact_whatsapp} | ${formatPaymentAt(d.payment_at)} IST | ${paymentStatusLabel(d.payment_status)}`);
+    item.append(document.createTextNode('Diners: ' + (d.family_member_count ?? 'Confirm with donor')));
+    if (d.payment_status === 'approved' && d.coupon_token) {
+      const family = {fullName:d.family_name, couponToken:d.coupon_token};
+      const url = buildCouponUrl(family);
+      const link = (label, href) => {
+        const anchor = document.createElement('a');
+        anchor.className = 'button button-outline';
+        anchor.href = href;
+        anchor.target = '_blank';
+        anchor.rel = 'noopener noreferrer';
+        anchor.textContent = label;
+        item.append(anchor);
+      };
+      link('Preview ' + d.coupon_code, url);
+      item.append(makeButton('Copy coupon link', 'button-outline', async () => {
+        try {
+          await navigator.clipboard.writeText(url);
+          document.getElementById('donationStatus').textContent = 'Coupon link copied.';
+        } catch { prompt('Copy this private coupon link', url); }
+      }));
+      link('Share on WhatsApp', 'https://wa.me/91' + d.contact_whatsapp + '?text=' + encodeURIComponent(buildCouponMessage(family)));
+      if (d.coupon_sent_at) item.append(document.createTextNode('Sent ' + formatPaymentAt(d.coupon_sent_at)));
+      else item.append(makeButton('Mark sent', 'button-primary', () => reviewGift(d, 'mark-sent')));
+    } else if (d.payment_status === 'approved') {
+      item.append(makeButton('Issue coupon', 'button-outline', () => reviewGift(d, 'issue')));
+    } else if (d.payment_status === 'pending') {
+      item.append(makeButton('Review & approve', 'button-primary', () => reviewGift(d, 'approved')),
+        makeButton('Reject', 'button-reject', () => reviewGift(d, 'rejected')));
+    }
+    list.append(item);
+  }
+}
+
+function renderReport({report, expenses, donations}) {
+  renderDonations(donations, report);
   const cards = document.getElementById('financeCards');
   cards.replaceChildren(...[
-    ['Verified collection', report.collected], ['Awaiting review', report.pending],
+    [donations ? 'Verified incl. donations' : 'Verified registrations', report.combined],
+    [donations ? 'Pending incl. donations' : 'Pending registrations', report.pendingCombined],
     ['Expenses', report.spent], ['Remaining balance', report.balance]
   ].map(([label, value]) => reportItem(label, value == null ? 'Unavailable' : money.format(value))));
-  document.getElementById('reportUpdated').textContent = 'All registrations ? Updated ' + new Date().toLocaleTimeString() + ' ? Refreshes every 30 seconds';
+  document.getElementById('reportUpdated').textContent = 'All registrations · Updated ' + new Date().toLocaleTimeString() + ' · Refreshes every 30 seconds';
   const wings = document.getElementById('wingReport');
   wings.replaceChildren(...report.wings.map(w => reportItem('Wing ' + w.wing,
-    `${w.families} families ? ${w.members} members ? ${money.format(w.collected)} verified ? ${money.format(w.pending)} pending (${w.pendingCount})`)));
+    `${w.families} families · ${w.members} members · ${money.format(w.collected)} verified · ${money.format(w.pending)} pending (${w.pendingCount})`)));
   if (!wings.childElementCount) wings.textContent = 'No registrations yet.';
   const list = document.getElementById('expenseList');
   expenseForm.hidden = expenses === null;
@@ -51,7 +128,7 @@ function renderReport({report, expenses}) {
   if (!expenses) list.textContent = 'Ledger unavailable. Check the Supabase connection and apply supabase/pooja_expenses.sql.';
   else if (!expenses.length) list.textContent = 'No expenses recorded yet.';
   else for (const entry of expenses) {
-    const item = reportItem(entry.description, entry.spent_on + ' ? ' + money.format(entry.amount_paise / 100));
+    const item = reportItem(entry.description, entry.spent_on + ' · ' + money.format(entry.amount_paise / 100));
     item.append(makeButton('Remove', 'button-danger', () => {
       if (confirm('Remove ' + entry.description + ' from the expense ledger?')) changeExpense('DELETE', {id:entry.id});
     }));

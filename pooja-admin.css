@@ -262,3 +262,5 @@ td strong { font-size: 13px; line-height: 1.35; }
   #wingReport span { width:100%; }
 }
 @media(max-width:480px) { #expenseForm:not([hidden]) { grid-template-columns:1fr; } }
+#donationList > div { display:flex; align-items:center; flex-wrap:wrap; gap:10px; padding:14px 0; border-top:1px solid #e6dace; font-size:14px; overflow-wrap:anywhere; }
+#donationList { padding-bottom:12px; }

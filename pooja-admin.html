@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="pooja-admin.css?v=report1">
+  <link rel="stylesheet" href="pooja-admin.css?v=donor2">
   <link rel="stylesheet" href="site-3d.css">
   <link rel="stylesheet" href="site-ui-guard.css">
 </head>
@@ -55,6 +55,12 @@
         <details class="report-panel">
           <summary>Registrations by wing</summary>
           <div id="wingReport"></div>
+        </details>
+        <details class="report-panel">
+          <summary id="donationSummary">Voluntary donations</summary>
+          <p>Match each donation to a separate bank credit before approval. Confirm the number of diners before approval. Exclude anyone already covered by a coupon.</p>
+          <p role="status" id="donationStatus"></p>
+          <div id="donationList"></div>
         </details>
         <details class="report-panel">
           <summary>Expense tracker</summary>
@@ -153,7 +159,7 @@
     <button type="button" id="scanNext" class="button button-primary">Scan next</button>
     <button type="button" id="closeScan" class="button button-outline">Close</button>
   </dialog>
-  <script src="pooja-admin.js?v=report1"></script>
+  <script src="pooja-admin.js?v=donor2"></script>
   <script src="pooja-jsqr.js"></script>
   <script src="pooja-scanner.js"></script>
   <script src="site-music.js"></script>

@@ -9,9 +9,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="pooja.css?v=calendar-layout-4">
+  <link rel="stylesheet" href="pooja.css?v=donate1">
   <link rel="stylesheet" href="site-3d.css">
   <link rel="stylesheet" href="site-ui-guard.css">
+  <link rel="stylesheet" href="pooja-temple.css?v=art1">
 </head>
 <body class="pooja-home-page">
   <div class="site-3d-atmosphere" aria-hidden="true"><span class="site-3d-shape site-3d-orb-one"></span><span class="site-3d-shape site-3d-orb-two"></span><span class="site-3d-shape site-3d-orb-three"></span><span class="site-3d-shape site-3d-ring"></span></div>
@@ -29,6 +30,13 @@
     </nav>
   </header>
 
+  <dialog id="templeEntry" aria-label="Welcome to Godrej Nest Satyanarayan Pooja">
+    <div class="temple-doors" aria-hidden="true">
+      <div class="temple-leaf"></div>
+      <div class="temple-leaf"></div>
+    </div>
+    <button type="button" class="skip-ceremony">Skip intro</button>
+  </dialog>
   <main>
     <section class="hero" id="home">
       <span class="hero-mandala" aria-hidden="true"></span>
@@ -48,9 +56,29 @@
         <p class="hero-date">26 January 2027 <span>·</span> GODREJ NEST <span class="hero-date-flourish" aria-hidden="true">✿</span></p>
         <p class="hero-description">Let us gather in prayer, gratitude, and community. All Godrej Nest families are warmly invited.</p>
         <a class="button button-gold" href="/pooja-register.html">Register your family <span aria-hidden="true">↗</span></a>
+        <a class="button donate-link" href="/pooja-donate.html">Donate <span aria-hidden="true">&#9825;</span></a>
       </div>
       <div class="hero-petals" aria-hidden="true"><span class="hero-petal petal-one"></span><span class="hero-petal petal-two"></span><span class="hero-petal petal-three"></span><span class="hero-petal petal-four"></span><span class="hero-petal petal-five"></span><span class="hero-petal petal-six"></span><span class="hero-petal petal-seven"></span></div>
       <div class="hero-bottom"><span>GODREJ NEST COMMUNITY POOJA</span><span class="bottom-rule"></span><span>2027</span></div>
+    </section>
+
+    <section class="temple-invite" aria-labelledby="inviteHeading">
+      <div class="gold-invite">
+        <button type="button" id="ringBell" aria-label="Ring the temple bell with sound">
+          <img src="pooja-renders/temple-bell.webp" width="320" height="394" alt="">
+          Ring the bell
+        </button>
+        <div class="invite-copy">
+          <span>GODREJ NEST CULTURAL TEAM</span>
+          <h2 id="inviteHeading">A family invitation</h2>
+          <p>Please join us for Satyanarayan Pooja</p>
+          <strong>26 January 2027</strong>
+          <p>7th Floor Podium Lawn ? Godrej Nest</p>
+        </div>
+        <div class="bloom" aria-hidden="true">
+          <img src="pooja-renders/pink-lotus.webp" width="480" height="320" alt="">
+        </div>
+      </div>
     </section>
 
     <section class="event-countdown" aria-labelledby="eventCountdownTitle">
@@ -90,8 +118,8 @@
 
     <section class="event-details section-wrap" id="details" aria-labelledby="detailsTitle">
       <div class="marigold-petals details-petals" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-      <img class="event-edge-diya event-edge-diya-left" src="pooja-diya.svg" alt="" aria-hidden="true" width="64" height="64">
-      <img class="event-edge-diya event-edge-diya-right" src="pooja-diya.svg" alt="" aria-hidden="true" width="64" height="64">
+      <img class="event-edge-diya event-edge-diya-left" src="pooja-renders/brass-diya.webp" alt="" aria-hidden="true" width="64" height="64">
+      <img class="event-edge-diya event-edge-diya-right" src="pooja-renders/brass-diya.webp" alt="" aria-hidden="true" width="64" height="64">
       <div class="section-heading">
         <p class="eyebrow eyebrow-dark"><span class="heading-icon heading-icon-teal" aria-hidden="true">✦</span>SAVE THE DATE</p>
         <h2 id="detailsTitle">A day to gather <em>and give thanks.</em></h2>
@@ -120,7 +148,7 @@
           <span class="detail-number">03</span>
           <p class="detail-label">DINNER</p>
           <h3>Between A and B Wing</h3>
-          <p>Event time: To be announced <img class="detail-event-diya" src="pooja-diya.svg" alt="" aria-hidden="true" width="40" height="40"></p>
+          <p>Event time: To be announced <img class="detail-event-diya" src="pooja-renders/brass-diya.webp" alt="" aria-hidden="true" width="40" height="40"></p>
           <img class="detail-dinner-art" src="pooja-coupon-thali-3d.png?v=coupon-art-1" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy">
         </article>
       </div>
@@ -148,6 +176,7 @@
           </div>
           <img class="contribution-prasadam-art" src="pooja-prasadam-bowl-3d.png?v=prasadam-1" alt="Three-dimensional brass bowl of prasadam ladoos and fruit" width="1536" height="1024" loading="lazy">
         </div>
+        <p class="price-example">Want to give more? <a href="/pooja-donate.html">Make a voluntary donation</a></p>
         <p class="price-example">For example: 6 family members = ₹1,600</p>
         <a class="button button-gold contribution-cta" href="/pooja-register.html">Continue to registration <span aria-hidden="true">↗</span></a>
       </div>
@@ -162,7 +191,7 @@
         <a class="button button-gold" href="/pooja-register.html">Register your family <span aria-hidden="true">&#8599;</span></a>
       </div>
       <img class="closing-character" src="pooja-namaste-character-3d.png?v=3d-art-2" alt="Three-dimensional Namaste character in a maroon kurta, based on the supplied photo">
-      <img class="closing-diya" src="pooja-diya.svg" alt="" width="160" height="160">
+      <span class="closing-diya" aria-hidden="true"><img src="pooja-renders/brass-diya.webp" alt="" width="480" height="320"></span>
       <span class="closing-halo" aria-hidden="true"></span>
     </section>
   </main>
@@ -179,10 +208,11 @@
     <a href="#community"><span aria-hidden="true">◎</span>Families</a>
   </nav>
   <audio id="siteMusic" src="satyanarayan-pooja-background-raga.mp3" preload="auto" autoplay playsinline></audio>
+  <script src="pooja-temple.js?v=art1"></script>
   <script src="pooja-3d.js?v=venue-progress-1"></script>
-  <script src="pooja-home.js?v=venue-progress-1"></script>
+  <script src="pooja-home.js?v=temple1"></script>
   <script src="pooja-public-status.js"></script>
-  <script src="site-music.js"></script>
+  <script src="site-music.js?v=bell1"></script>
   <script src="site-3d.js"></script>
   <script src="site-ui-guard.js"></script>
 </body>

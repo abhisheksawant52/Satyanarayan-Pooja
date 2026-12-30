@@ -61,6 +61,12 @@ async function loadCoupon() {
     }
     couponLoading.hidden = true;
     dinnerCoupon.hidden = false;
+    const envelope = document.getElementById('couponEnvelope');
+    if (!couponReducedMotion && envelope?.showModal) {
+      envelope.showModal();
+      envelope.querySelector('button').onclick = () => envelope.close();
+      setTimeout(() => envelope.close(), 2250);
+    }
     couponMain.setAttribute('aria-busy', 'false');
     requestAnimationFrame(() => {
       dinnerCoupon.classList.add('is-visible');

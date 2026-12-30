@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#672d3f">
+  <meta name="description" content="Make a voluntary donation for the Godrej Nest Satyanarayan Pooja on 26 January 2027.">
+  <title>Voluntary Donation · Satyanarayan Pooja 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="pooja.css?v=duplicate-1">
+  <link rel="stylesheet" href="site-3d.css">
+  <link rel="stylesheet" href="site-ui-guard.css">
+</head>
+<body class="pooja-register-page">
+  <div class="site-3d-atmosphere" aria-hidden="true"><span class="site-3d-shape site-3d-orb-one"></span><span class="site-3d-shape site-3d-orb-two"></span><span class="site-3d-shape site-3d-orb-three"></span><span class="site-3d-shape site-3d-ring"></span></div>
+  <header class="site-header register-site-header">
+    <a class="brand" href="/" aria-label="Godrej Nest Pooja home">
+      <img src="pooja-kalash.svg" alt="" width="42" height="42">
+      <span>GODREJ NEST<small>SATYANARAYAN POOJA · 2027</small></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="/#details">Event details</a>
+      <a href="/pooja-register.html">Register</a>
+      <a class="nav-cta" href="/">Back to event <span aria-hidden="true">↗</span></a>
+      <a href="/pooja-admin.html">Admin</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="registration registration-page" aria-labelledby="registerTitle">
+      <div class="marigold-petals registration-petals" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <div class="registration-intro">
+        <p class="eyebrow">VOLUNTARY DONATION</p>
+        <h1 id="registerTitle">Support<br><em>the Pooja.</em></h1>
+        <p>Give any amount you wish towards the Godrej Nest Satyanarayan Pooja on 26 January 2027.</p>
+        <p class="register-time-note">Already registered? You can still donate.</p>
+        <img class="registration-pooja-art" src="pooja-registration-kalash-3d.png?v=register-art-1" alt="Three-dimensional brass kalash with mango leaves, marigolds, and a glowing diya" width="1232" height="1536" loading="lazy">
+        <div class="registration-note">
+          <img src="pooja-kalash.svg" alt="" width="48" height="48">
+          <p>The Cultural Team will share a dinner coupon on WhatsApp after verifying your donation if you request meals.</p>
+        </div>
+      </div>
+
+      <form class="registration-form" id="poojaRegistrationForm">
+        <div class="form-heading"><span>DONOR DETAILS</span><span aria-hidden="true">✦</span></div>
+        <img class="registration-thali-art" src="pooja-thali-3d.png?v=registration-thali-1" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy">
+        <ol class="registration-progress" id="registrationProgress" aria-label="Donation progress">
+          <li class="registration-progress-step is-current" data-registration-step="1" aria-current="step"><span class="progress-marker">1</span><span class="progress-label">Donor details</span></li>
+          <li class="registration-progress-step" data-registration-step="2"><span class="progress-marker">2</span><span class="progress-label">Payment</span></li>
+          <li class="registration-progress-step" data-registration-step="3"><span class="progress-marker">3</span><span class="progress-label">Confirmation</span></li>
+        </ol>
+        <label for="fullName">Full name <b>*</b></label>
+        <input id="fullName" name="fullName" autocomplete="name" maxlength="100" placeholder="e.g. Abhishek Sawant" required>
+
+        <label for="wing">Wing <b>*</b></label>
+        <input id="wing" name="wing" maxlength="20" placeholder="e.g. A" required>
+
+        <label for="flatNumber">Flat number <b>*</b></label>
+        <input id="flatNumber" name="flatNumber" maxlength="20" placeholder="e.g. 1101" required>
+
+        <label for="contactWhatsapp">Family WhatsApp number <b>*</b></label>
+        <div class="phone-input"><span>+91</span><input id="contactWhatsapp" name="contactWhatsapp" type="tel" inputmode="numeric" autocomplete="tel-national" pattern="[6-9][0-9]{9}" maxlength="10" title="Enter a valid 10-digit Indian mobile number" placeholder="10-digit mobile number" required></div>
+        <p class="field-hint">The Cultural Team can contact you privately about your donation.</p>
+        <label for="donationDinnerCount">People needing dinner <b>*</b></label>
+        <input id="donationDinnerCount" type="number" min="0" max="50" step="1" inputmode="numeric" required aria-describedby="dinnerHint">
+        <p class="field-hint" id="dinnerHint">Count only people without a dinner coupon. Enter 0 if everyone is already covered or you are donating only.</p>
+        <label for="donationAmount">Donation amount (INR) <b>*</b></label>
+        <input id="donationAmount" name="donationAmount" type="number" min="0.01" max="99999999.99" step="0.01" inputmode="decimal" placeholder="Enter your preferred amount" required>
+        <div class="amount-summary" aria-live="polite">
+          <span>Your donation</span>
+          <strong id="totalAmount">&mdash;</strong>
+          <small id="amountBreakdown">Checking donation availability...</small>
+        </div>
+
+        <div class="qr-card form-qr-card">
+          <p class="qr-kicker">PAY YOUR DONATION</p>
+          <h2>Pay Abhishek Sawant</h2>
+          <div id="upiCheckout" hidden>
+            <div id="upiApps" hidden>
+              <a class="button" id="payGoogle">
+                <svg aria-hidden="true" viewBox="0 0 48 48">
+                  <path fill="#4285f4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.5 9.5 0 0 1-4.1 6.2v5.1h6.6c3.9-3.6 6.1-8.8 6.1-15Z"/>
+                  <path fill="#34a853" d="M24 44c5.5 0 10.1-1.8 13.5-4.5l-6.6-5.1c-1.8 1.2-4.1 1.9-6.9 1.9-5.3 0-9.9-3.6-11.5-8.5H5.7v5.3A20 20 0 0 0 24 44Z"/>
+                  <path fill="#fbbc05" d="M12.5 27.8a12 12 0 0 1 0-7.6V15H5.7a20 20 0 0 0 0 18.1Z"/>
+                  <path fill="#ea4335" d="M24 11.7c3 0 5.7 1 7.8 3l5.8-5.8A20 20 0 0 0 5.7 15l6.8 5.2c1.6-4.9 6.2-8.5 11.5-8.5Z"/>
+                </svg>
+                <span id="googleLabel">Google Pay</span>
+              </a>
+              <a class="button" id="payPhonePe">
+                <svg aria-hidden="true" viewBox="0 0 48 48">
+                  <circle cx="24" cy="24" r="24" fill="#5f259f"/>
+                  <text x="24" y="36" fill="white" text-anchor="middle" font-size="32" font-weight="bold">&#x92B;&#x947;</text>
+                </svg>
+                PhonePe
+              </a>
+              <a class="button" id="payPaytm">
+                <svg aria-hidden="true" viewBox="0 0 48 48">
+                  <text x="2" y="29" textLength="44" lengthAdjust="spacingAndGlyphs" font-family="Arial,sans-serif" font-weight="900" font-size="17" fill="#002970">pay<tspan fill="#00baf2">tm</tspan></text>
+                </svg>
+                Paytm
+              </a>
+              <a class="button" id="payWhatsApp" hidden>
+                <svg aria-hidden="true" viewBox="0 0 48 48">
+                  <path fill="#13ad58" d="M4 45l3-11a21 21 0 1 1 8 8Z"/>
+                  <path fill="white" d="M14 13q-5 5 1 13t15 10q7 1 7-6l-7-4-4 4q-6-3-8-8l3-4-3-6q-2-1-4 1Z"/>
+                </svg>
+                WhatsApp Pay
+              </a>
+              <details id="payUpi">
+                <summary><svg aria-hidden="true" viewBox="0 0 48 48"><path fill="#13844f" d="M21 5l15 19-25 19Z"/><path fill="#ed8124" d="M30 5l15 19-25 19Z"/></svg>Other UPI apps</summary>
+                <p>Copy the UPI ID below, then open your preferred app. Choose Pay to UPI ID, paste the ID and enter <strong id="manualAmount"></strong>.</p>
+              </details>
+              <small>If your app doesn't open, copy the UPI ID below and pay in the app.</small>
+            </div>
+            <p>Scan with your UPI app</p>
+            <div class="qr-display-frame" id="upiFrame" hidden><img id="upiQr" alt="UPI payment QR code"></div>
+            <input id="upiId" aria-label="UPI ID" readonly>
+            <button type="button" id="copyUpi">Copy UPI ID</button>
+            <div id="copyStatus" role="status"></div>
+            <p>Check the recipient and amount in your app before paying. Return here to confirm your payment status and time.</p>
+          </div>
+        </div>
+
+        <fieldset class="payment-proof">
+          <legend>Payment confirmation <b>*</b></legend>
+          <label for="paymentState">Payment status</label>
+          <select id="paymentState" required>
+            <option value="pending">Payment pending</option>
+            <option value="initiated" disabled>Payment initiated</option>
+            <option value="done">Payment done</option>
+          </select>
+          <p id="paymentHint" role="status">Select Payment done only after your app confirms success.</p>
+          <div id="paymentTimeFields" hidden>
+            <label for="paymentAt">Payment date and time (IST) *</label>
+            <input id="paymentAt" name="paymentAt" type="datetime-local" required disabled>
+          </div>
+        </fieldset>
+
+        <label class="confirmation-check">
+          <input id="paymentConfirmed" name="paymentConfirmed" type="checkbox" required>
+          <span>I confirm the payment time, amount and donor details are correct.</span>
+        </label>
+        <button class="button button-submit" id="submitRegistration" disabled type="submit">Submit donation <span aria-hidden="true">↗</span></button>
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        <p class="form-foot">The Cultural Team will verify your donation.</p>
+      </form>
+    </section>
+  </main>
+
+  <dialog class="registration-success-dialog" id="paymentReturn" aria-labelledby="returnTitle" aria-describedby="returnHelp">
+    <h2 id="returnTitle">Did you complete your payment?</h2>
+    <p id="returnHelp" class="success-dialog-message">Check that your app shows a successful payment of <strong id="returnAmount"></strong>. If it is pending, wait for the final status before trying again.</p>
+    <button type="button" class="button button-submit" id="paidYes">Yes, payment done</button>
+    <button type="button" id="paidNo">No, retry payment</button>
+    <button type="button" id="paidLater">Still pending or unsure</button>
+  </dialog>
+
+  <dialog class="registration-success-dialog" id="registrationSuccessDialog" aria-labelledby="registrationSuccessTitle">
+    <div class="success-dialog-mark" aria-hidden="true">✓</div>
+    <p class="eyebrow eyebrow-dark">VOLUNTARY DONATION</p>
+    <h2 id="registrationSuccessTitle">Donation submitted</h2>
+    <p id="registrationSuccessMessage" class="success-dialog-message"></p>
+
+    <button class="button button-submit success-dialog-close" id="closeRegistrationSuccess" type="button">Done</button>
+  </dialog>
+
+  <footer>
+    <a class="brand footer-brand" href="/"><img src="pooja-kalash.svg" alt="" width="36" height="36"><span>GODREJ NEST<small>SATYANARAYAN POOJA · 2027</small></span></a>
+    <p>With devotion, gratitude, and community.</p>
+    <a href="/">Back to event ↑</a>
+    <small class="site-credit">Website created by Abhishek Hemant Sawant (Mindhacker)</small>
+  </footer>
+  <audio id="siteMusic" src="satyanarayan-pooja-background-raga.mp3" preload="auto" autoplay playsinline></audio>
+  <script src="pooja-3d.js?v=venue-progress-1"></script>
+  <script src="pooja-home.js?v=venue-progress-1"></script>
+  <script src="pooja-qr.js"></script>
+  <script src="pooja.js?v=donor2"></script>
+  <script src="site-music.js"></script>
+  <script src="site-3d.js"></script>
+  <script src="site-ui-guard.js"></script>
+</body>
+</html>

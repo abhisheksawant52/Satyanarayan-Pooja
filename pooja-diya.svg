@@ -3,16 +3,28 @@
   <defs>
     <linearGradient id="metal" x2="1" y2="1"><stop stop-color="#fff0ab"/><stop offset=".48" stop-color="#cc8733"/><stop offset="1" stop-color="#f6ce72"/></linearGradient>
     <radialGradient id="shine"><stop stop-color="#ffd879" stop-opacity=".8"/><stop offset="1" stop-color="#ffd879" stop-opacity="0"/></radialGradient>
+    <linearGradient id="fire" x2="0" y2="1"><stop stop-color="#ff7a12"/><stop offset=".48" stop-color="#ffd238"/><stop offset=".84" stop-color="#fff793"/><stop offset="1" stop-color="#f47b1d"/></linearGradient>
+    <radialGradient id="oil"><stop stop-color="#ffbf44"/><stop offset=".85" stop-color="#a64d0b"/><stop offset="1" stop-color="#6a2c0e"/></radialGradient>
   </defs>
   <style>
-    @keyframes diya-flicker { 0%,100% { transform: scale(.94) rotate(-2deg); opacity: .88; } 50% { transform: scale(1.08) rotate(2deg); opacity: 1; } }
-    .diya-flame { transform-box: fill-box; transform-origin: center bottom; animation: diya-flicker 1.5s ease-in-out infinite; }
-    .diya-flame-inner { animation-delay: -.55s; }
-    @media (prefers-reduced-motion: reduce) { .diya-flame { animation: none; } }
+    @keyframes diya-flicker {
+      0%,100% { transform:scale(.96,1.02) skewX(2deg); }
+      17% { transform:scale(1.05,.91) skewX(-4deg); }
+      29% { transform:scale(.95,1.07) skewX(-2deg); }
+      57% { transform:scale(1,.98) skewX(5deg); }
+      74% { transform:scale(.9,1.09) skewX(1deg); }
+    }
+    @keyframes glow { to { opacity:.6; transform:scale(.85); } }
+    .halo { animation:glow .77s ease-in-out infinite alternate; transform-origin:64px 53px; }
+    .diya-flame { transform-box:fill-box; transform-origin:center bottom; animation:diya-flicker 1.16s ease-in-out infinite; }
+    .diya-flame-inner { animation-duration:.86s; }
+    @media (prefers-reduced-motion: reduce) { .diya-flame,.halo { animation:none; } }
   </style>
-  <circle cx="64" cy="64" r="62" fill="#f1dfbd"/><circle cx="64" cy="64" r="55" fill="none" stroke="#c99950" stroke-opacity=".5"/>
-  <circle cx="64" cy="58" r="40" fill="url(#shine)"/>
-  <path class="diya-flame" d="M57 63c-12-17-2-31 5-42 12 13 17 27 5 42" fill="#ffbb4d"/><path class="diya-flame diya-flame-inner" d="M62 61c-3-12 2-22 6-29 5 10 6 19 1 29" fill="#fff1a6"/>
+  <circle class="halo" cx="64" cy="52" r="51" fill="url(#shine)"/>
+  <ellipse cx="64" cy="71" rx="41" ry="9" fill="url(#oil)" stroke="url(#metal)" stroke-width="3"/>
+  <path d="M64 73 Q60 68 64 59" stroke="#421e0d" stroke-width="3" fill="none"/>
+  <path class="diya-flame" d="M64 67 C35 59 66 29 61 13 C83 38 83 60 64 67Z" fill="url(#fire)"/>
+  <path class="diya-flame diya-flame-inner" d="M64 66 C52 61 64 47 65 36 C69 49 76 60 64 66Z" fill="#fffde5"/>
   <path d="M23 70c12 6 28 9 41 9s29-3 41-9c-5 20-20 31-41 31S28 90 23 70Z" fill="url(#metal)" stroke="#956028" stroke-width="3"/>
   <path d="M34 75c10 5 20 7 30 7s20-2 30-7" fill="none" stroke="#fff0a8" stroke-width="3"/>
   <path d="M47 105h34M54 111h20" stroke="#a56c30" stroke-width="4" stroke-linecap="round"/>

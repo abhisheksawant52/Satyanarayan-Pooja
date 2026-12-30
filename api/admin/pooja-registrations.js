@@ -1,7 +1,7 @@
 const crypto = require('node:crypto');
 const { formatPoojaCouponSerial } = require('../../lib/pooja-coupon');
 const {
-  getExpenses, getPoojaRegistrations,
+  getDonations, reviewDonation, getExpenses, getPoojaRegistrations,
   getPoojaRegistration,
   updatePoojaRegistration,
   deletePoojaRegistration,
@@ -43,16 +43,18 @@ module.exports = async function handler(req, res) {
     if (req.method === 'GET') {
       res.setHeader('Cache-Control', 'no-store, private');
       const { summarize, workbook } = require('../../lib/pooja-report');
-      const [rows, expenses] = await Promise.all([getPoojaRegistrations(), getExpenses().catch(() => null)]);
+      const [rows, expenses, donations] = await Promise.all([
+        getPoojaRegistrations(), getExpenses().catch(() => null), getDonations().catch(() => null)
+      ]);
       const registrations = rows.map(toClientRegistration);
-      const report = summarize(registrations, expenses);
+      const report = summarize(registrations, expenses, donations);
       if (req.query?.export === 'xlsx') {
-        const file = await workbook(registrations, expenses, report);
+        const file = await workbook(registrations, expenses, report, donations);
         res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
         res.setHeader('Content-Disposition', 'attachment; filename="Pooja-2027.xlsx"');
         return res.end(file);
       }
-      return res.status(200).json({ registrations, expenses, report });
+      return res.status(200).json({ registrations, expenses, report, donations });
     }
     if (!['PATCH', 'DELETE'].includes(req.method)) return res.status(405).json({ error: 'Method not allowed.' });
 
@@ -61,6 +63,29 @@ module.exports = async function handler(req, res) {
       return res.status(400).json({ error: 'Choose a valid family registration.' });
     }
 
+    if (req.body?.kind === 'donation') {
+      const { status, count } = req.body;
+      if (req.method !== 'PATCH' || !['approved','rejected','issue','mark-sent'].includes(status)) {
+        return res.status(400).json({ error: 'Choose a valid donation review.' });
+      }
+      const changes = {};
+      if (status === 'mark-sent') changes.coupon_sent_at = new Date().toISOString();
+      else if (status === 'rejected') changes.payment_status = 'rejected';
+      else {
+        if (!Number.isInteger(count) || count < (status === 'issue' ? 1 : 0) || count > 50) {
+          return res.status(400).json({ error: 'Check the dinner headcount.' });
+        }
+        changes.payment_status = 'approved';
+        changes.family_member_count = count;
+        if (count > 0) {
+          changes.coupon_code = 'GND-2027-' + String(id).padStart(6, '0');
+          changes.coupon_token = crypto.randomBytes(32).toString('hex');
+        }
+      }
+      const updated = await reviewDonation(id, status, changes);
+      if (!updated.length) return res.status(409).json({ error: 'Donation already reviewed or missing. Refresh the dashboard.' });
+      return res.status(200).json({ reviewed: true });
+    }
     if (req.method === 'DELETE') {
       const deleted = await deletePoojaRegistration(id);
       if (!deleted) return res.status(404).json({ error: 'This family registration was not found. Refresh and try again.' });

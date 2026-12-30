@@ -20,6 +20,7 @@
   <link rel="stylesheet" href="pooja-coupon.css?v=qr1">
   <link rel="stylesheet" href="site-ui-guard.css">
   <link rel="stylesheet" href="site-3d.css">
+  <link rel="stylesheet" href="pooja-temple.css?v=art1">
 </head>
 <body class="coupon-page">
   <div class="site-3d-atmosphere" aria-hidden="true"><span class="site-3d-shape site-3d-orb-one"></span><span class="site-3d-shape site-3d-orb-two"></span><span class="site-3d-shape site-3d-orb-three"></span><span class="site-3d-shape site-3d-ring"></span></div>
@@ -28,6 +29,14 @@
     <a href="/" class="coupon-home-link">Event details <span aria-hidden="true">↗</span></a>
   </header>
 
+  <dialog id="couponEnvelope" aria-label="Opening your dinner coupon">
+    <div class="mail" aria-hidden="true">
+      <div class="mail-card">GODREJ NEST<strong>Dinner coupon</strong></div>
+      <div class="mail-pocket"></div>
+      <div class="mail-flap"></div>
+    </div>
+    <button type="button" class="skip-ceremony">Show coupon</button>
+  </dialog>
   <main class="coupon-main" id="couponMain" aria-busy="true">
     <section class="coupon-loading" id="couponLoading" role="status" aria-live="polite">
       <span class="loading-lamp" aria-hidden="true">✦</span>
@@ -98,7 +107,7 @@
   <footer class="coupon-page-footer"><span>Godrej Nest Cultural Team</span><a href="/">Satyanarayan Pooja · 2027</a></footer>
   <audio id="siteMusic" src="satyanarayan-pooja-background-raga.mp3" preload="auto" autoplay playsinline></audio>
   <script src="pooja-qr.js"></script>
-  <script src="pooja-coupon.js?v=qr1"></script>
+  <script src="pooja-coupon.js?v=mail2"></script>
   <script src="site-music.js"></script>
   <script src="site-3d.js"></script>
   <script src="site-ui-guard.js"></script>

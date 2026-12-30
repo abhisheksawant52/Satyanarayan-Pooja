@@ -2,9 +2,11 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "version": 2,
   "builds": [
+    { "src": "pooja-renders/*.webp", "use": "@vercel/static" },
     { "src": "api/*.js", "use": "@vercel/node" },
     { "src": "api/admin/*.js", "use": "@vercel/node" },
     { "src": "index.html", "use": "@vercel/static" },
+    { "src": "pooja-donate.html", "use": "@vercel/static" },
     { "src": "pooja-register.html", "use": "@vercel/static" },
     { "src": "pooja-admin.html", "use": "@vercel/static" },
     { "src": "pooja-coupon.html", "use": "@vercel/static" },

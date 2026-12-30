@@ -1,4 +1,4 @@
-const { createPoojaRegistration, findPoojaRegistrationDuplicate } = require('../lib/supabase');
+const { createDonation, checkDonations, createPoojaRegistration, findPoojaRegistrationDuplicate } = require('../lib/supabase');
 
 const BASE_AMOUNT_RUPEES = 1200;
 const INCLUDED_MEMBERS = 4;
@@ -14,6 +14,16 @@ function isValidPaymentDateTime(value) {
 }
 
 module.exports = async function handler(req, res) {
+  if (req.method === 'GET' && req.query?.donations === 'ready') {
+    res.setHeader('Cache-Control', 'no-store');
+    try {
+      await checkDonations();
+      return res.status(200).json({ ready: true });
+    } catch {
+      return res.status(503).json({ ready: false });
+    }
+  }
+  const donation = req.body?.kind === 'donation';
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed.' });
 
   const fullName = String(req.body?.fullName || '').trim();
@@ -35,7 +45,7 @@ module.exports = async function handler(req, res) {
   if (!flatNumber || flatNumber.length > 20 || /[\u0000-\u001f\u007f]/.test(flatNumber)) {
     return res.status(400).json({ error: 'Enter a flat number of 1 to 20 characters.' });
   }
-  if (!Number.isSafeInteger(familyMemberCount) || familyMemberCount < 1 || familyMemberCount > 50) {
+  if (!donation && (!Number.isSafeInteger(familyMemberCount) || familyMemberCount < 1 || familyMemberCount > 50)) {
     return res.status(400).json({ error: 'Family member count must be between 1 and 50.' });
   }
   if (!/^[6-9]\d{9}$/.test(contactWhatsapp)) {
@@ -47,6 +57,26 @@ module.exports = async function handler(req, res) {
   const paymentAt = new Date(`${paymentAtInput}:00+05:30`).toISOString();
   if (Date.parse(paymentAt) > Date.now()) {
     return res.status(400).json({ error: 'Payment time cannot be in the future. Check the date and time in IST.' });
+  }
+  if (donation) {
+    if (!Number.isInteger(req.body.familyMemberCount) || familyMemberCount < 0 || familyMemberCount > 50) {
+      return res.status(400).json({ error: 'Enter the number of dinner guests from 0 to 50.' });
+    }
+    const amount = req.body.amount;
+    if (typeof amount !== 'string' || !/^\d{1,8}(?:\.\d{1,2})?$/.test(amount) || Number(amount) <= 0) {
+      return res.status(400).json({ error: 'Enter a positive donation with up to two decimal places.' });
+    }
+    const paise = Math.round(Number(amount) * 100);
+    try {
+      await createDonation({ family_name: fullName, wing, flat_number: flatNumber, contact_whatsapp: contactWhatsapp,
+        family_member_count: familyMemberCount, amount_paise: paise, payment_at: paymentAt });
+      return res.status(201).json({ fullName, familyMemberCount, totalAmountRupees: paise / 100 });
+    } catch (error) {
+      if (error.databaseDetail?.includes('pooja_donation_repeat')) {
+        return res.status(409).json({ error: 'This donation is already recorded for the same phone, amount and payment time. Please do not pay again.' });
+      }
+      return res.status(503).json({ error: 'Unable to record your donation. If you paid, contact the Cultural Team before paying again.' });
+    }
   }
   const totalAmountRupees = BASE_AMOUNT_RUPEES +
     Math.max(0, familyMemberCount - INCLUDED_MEMBERS) * EXTRA_MEMBER_AMOUNT_RUPEES;
