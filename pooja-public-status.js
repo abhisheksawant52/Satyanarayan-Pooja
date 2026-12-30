@@ -131,9 +131,11 @@ async function refreshCommunity() {
     const response = await fetch('/api/pooja-public-status', { cache: 'no-store' });
     const result = await response.json();
     if (!response.ok) throw new Error(result.error || 'Could not load the live registration list.');
+    document.dispatchEvent(new CustomEvent('pooja-wings', { detail: result.wings || [] }));
     renderCommunity(result);
     communityStatus.textContent = `Live community registrations · updated ${new Intl.DateTimeFormat('en-IN', { timeStyle: 'short' }).format(new Date())}`;
   } catch (error) {
+    document.dispatchEvent(new CustomEvent('pooja-wings', { detail: null }));
     communityStatus.textContent = error.message || 'Live registration details are temporarily unavailable.';
   }
 }

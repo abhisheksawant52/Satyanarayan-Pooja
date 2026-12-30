@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="site-ui-guard.css">
   <link rel="stylesheet" href="pooja-temple.css?v=om1">
   <link rel="stylesheet" href="pooja-aarti.css?v=ignite1">
+  <link rel="stylesheet" href="pooja-venue.css">
 </head>
 <body class="pooja-home-page">
   <div class="site-3d-atmosphere" aria-hidden="true"><span class="site-3d-shape site-3d-orb-one"></span></div>
@@ -190,14 +191,31 @@
           <img class="detail-dinner-art" src="pooja-coupon-thali-3d.png?v=coupon-art-1" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy">
         </article>
       </div>
-      <figure class="venue-illustration">
-        <img src="godrej-nest-venue-3d.png?v=3d-art-2" alt="Three-dimensional Godrej Nest residential towers with warm balcony lighting and the seventh-floor podium highlighted">
-        <button class="venue-floor-marker" type="button" aria-expanded="false" aria-controls="venueMapInfo"><span class="venue-pin-icon" aria-hidden="true"></span><span>7F</span><small>PODIUM LAWN</small></button>
-        <div class="venue-map-details" id="venueMapInfo" role="status" hidden>
-          <strong>7th Floor Podium Lawn</strong>
-          <span>Godrej Nest · Satyanarayan Pooja</span>
-          <span>26 January 2027</span>
+      <figure id="estate" aria-labelledby="estateHeading">
+        <figcaption>
+          <p>GODREJ NEST &nbsp; &#10022; &nbsp; VENUE GUIDE</p>
+          <h3 id="estateHeading">From Pooja to dinner</h3>
+          <span>Illustrative layout &middot; Follow signs at the venue.</span>
+        </figcaption>
+        <div id="estateView">
+          <img src="godrej-nest-venue-3d.png" alt="Godrej Nest towers and illuminated podium" loading="lazy">
+          <button type="button" class="estate-wing" data-wing="A">Wing A</button>
+          <button type="button" class="estate-wing" data-wing="B">Wing B</button>
+          <button type="button" id="podiumPin" aria-expanded="false" aria-controls="podiumInfo">7F &middot; Pooja</button>
+          <span id="podiumInfo" hidden>7th Floor Podium Lawn &middot; 26 January 2027</span>
+          <span id="dinnerPin" hidden>Dinner</span>
         </div>
+        <div class="estate-controls">
+          <div><label for="wingPicker">Select a tower or wing</label>
+            <select id="wingPicker"><option value="A">Wing A</option><option value="B">Wing B</option></select>
+            <p id="wingCount" role="status">Loading registrations...</p>
+          </div>
+          <div>
+            <button type="button" id="dinnerRoute" aria-pressed="false">Show dinner route</button>
+            <p id="routeText" aria-live="polite">Dinner is between Wings A and B.</p>
+          </div>
+        </div>
+        <button id="estatePause" type="button" hidden>Pause animation</button>
       </figure>
     </section>
 
@@ -250,7 +268,8 @@
   <script src="pooja-temple.js?v=om1"></script>
   <script src="pooja-3d.js?v=venue-progress-1"></script>
   <script src="pooja-home.js?v=temple1"></script>
-  <script src="pooja-public-status.js"></script>
+  <script src="pooja-venue.js"></script>
+  <script src="pooja-public-status.js?v=wings1"></script>
   <script src="site-music.js?v=bell1"></script>
   <script src="site-3d.js"></script>
   <script src="site-ui-guard.js"></script>
