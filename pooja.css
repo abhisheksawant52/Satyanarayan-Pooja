@@ -1136,11 +1136,25 @@ footer .site-credit { flex-basis: 100%; margin: 0; color: #ddc9bc; font-size: 11
 }
 
 #upiApps:not([hidden]) { display:grid; grid-template-columns:1fr 1fr; gap:10px; max-width:360px; margin:16px auto; }
-#upiApps .button { justify-content:center; padding:8px; border-radius:24px; font-size:15px; background:white; color:#62223a; border:1px solid #d7b777; }
+#upiApps .button[hidden] { display:none; }
+#upiApps .button { transform-style:flat; justify-content:center; gap:8px; padding:8px; flex-wrap:wrap; box-shadow:0 3px 0 #dbc39b,0 6px 10px #48201614; border-radius:24px; font-size:15px; background:white; color:#62223a; border:1px solid #d7b777; }
 #upiApps #payGoogle { grid-column:1/-1; background:#792634; color:white; border:none; }
+#upiApps #payWhatsApp { grid-column:1/-1; color:#096738; }
+#upiApps svg {
+  width:36px; height:36px; padding:3px; box-sizing:border-box; flex:none;
+  border-radius:11px; background:linear-gradient(145deg,white 50%,#ece8df);
+  box-shadow:inset 0 1px 2px white,0 2px 0 #c6bcae,0 4px 6px #38182135;
+  vertical-align:middle;
+}
+#upiApps #payPaytm svg { padding:0; width:44px; }
+#upiApps #payGoogle { box-shadow:0 3px 0 #501525,0 6px 10px #48201625; }
+#payUpi summary svg { margin-right:8px; }
 #payUpi, #upiApps small { grid-column:1/-1; }
-#payUpi { color:#792634; padding:10px; font-weight:700; }
+#payUpi summary { cursor:pointer; color:#792634; padding:12px; font-weight:700; }
 #upiApps small { line-height:1.5; }
 #upiId { display:block; text-align:center; width:100%; font-size:14px; padding:0; border:none; background:transparent; margin:16px auto 4px; user-select:all; }
 #copyUpi { background:transparent; border:0; color:#792634; text-decoration:underline; cursor:pointer; padding:10px; font-weight:700; }
 #upiFrame { transform:none; }
+
+.form-qr-card h2 { font-size:clamp(22px,5vw,30px); line-height:1.2; }
+#upiCheckout > p { font-size:14px; line-height:1.5; margin:12px auto; }

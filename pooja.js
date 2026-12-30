@@ -55,11 +55,14 @@ function updateCheckout(amount) {
       ? uri.replace('upi:', 'intent:') + '#Intent;scheme=upi;package=' + packageName + ';end'
       : uri.replace('upi://pay', iosPrefix);
     const google = document.getElementById('payGoogle');
-    google.textContent = 'Pay ' + rupees.format(amount) + ' with Google Pay';
+    document.getElementById('googleLabel').textContent = 'Pay ' + rupees.format(amount) + ' with Google Pay';
     google.href = appLink('com.google.android.apps.nbu.paisa.user', 'gpay://upi/pay');
     document.getElementById('payPhonePe').href = appLink('com.phonepe.app', 'phonepe://pay');
     document.getElementById('payPaytm').href = appLink('net.one97.paytm', 'paytmmp://upi/pay');
-    document.getElementById('payUpi').href = uri;
+    const whatsapp = document.getElementById('payWhatsApp');
+    whatsapp.hidden = !android;
+    if (android) whatsapp.href = appLink('com.whatsapp');
+    document.getElementById('manualAmount').textContent = rupees.format(amount);
   }
   if (typeof qrcode !== 'function') return;
   const qr = qrcode(0, 'M');
