@@ -230,3 +230,35 @@ td strong { font-size: 13px; line-height: 1.35; }
   .status-badge:hover { box-shadow:inset 0 1px 0 #ffffffc9,0 8px 14px #321b2428; transform:perspective(360px) translateY(-2px) rotateX(7deg) translateZ(8px); }
 }
 @media (prefers-reduced-motion:reduce) { .status-badge { transition:none; } }
+
+#scanner { width:min(440px,94vw); padding:22px; border:1px solid #cda66a; border-radius:18px; background:#fffaf2; text-align:center; color:#602635; }
+#scanner::backdrop { background:#200d19bb; }
+#scanner video { width:100%; max-height:48vh; border-radius:12px; background:#221820; }
+#scanResult { white-space:pre-line; line-height:1.6; overflow-wrap:anywhere; }
+#scanResult.valid { color:#14603a; font-weight:700; }
+#scanner [hidden] { display:none; }
+.dashboard-actions { flex-wrap:wrap; }
+
+#financeCards { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-top:22px; }
+#financeCards > div { padding:18px; border-radius:14px; background:#edf6ed; color:#23594e; }
+#financeCards > div:nth-child(2) { background:#fff2d7; color:#82480f; }
+#financeCards > div:nth-child(3) { background:#fff0f4; color:#76344b; }
+#financeCards > div:last-child { background:#503044; color:#fff6e5; }
+#financeCards strong, #reportUpdated { font-size:13px; }
+#financeCards span { display:block; margin-top:8px; font-size:clamp(18px,2vw,26px); font-weight:700; overflow-wrap:anywhere; }
+#reportUpdated { color:var(--muted); }
+.report-panel { border:1px solid #e6dace; border-radius:12px; margin:10px 0; padding:0 16px; }
+.report-panel summary { cursor:pointer; font-weight:700; padding:15px 0; color:var(--wine); }
+#wingReport > div, #expenseList > div { display:flex; flex-wrap:wrap; align-items:center; gap:12px; padding:12px 0; border-top:1px solid #eee2da; font-size:14px; overflow-wrap:anywhere; }
+.report-panel span { margin-left:auto; }
+#expenseForm:not([hidden]) { display:grid; grid-template-columns:2fr 1fr 1fr auto; align-items:end; gap:12px; }
+#expenseForm label { display:grid; gap:6px; font-size:13px; min-width:0; }
+#expenseForm input { width:100%; min-width:0; padding:10px; border:1px solid #d4c5b8; border-radius:8px; font:inherit; }
+#expenseList, #wingReport { margin-bottom:14px; }
+@media(max-width:800px) {
+  #financeCards, #expenseForm:not([hidden]) { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #financeCards > div { padding:12px; }
+  .dashboard-actions .button { flex:1 1 40%; }
+  #wingReport span { width:100%; }
+}
+@media(max-width:480px) { #expenseForm:not([hidden]) { grid-template-columns:1fr; } }

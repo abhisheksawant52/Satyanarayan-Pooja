@@ -1162,3 +1162,17 @@ footer .site-credit { flex-basis: 100%; margin: 0; color: #ddc9bc; font-size: 11
 #paymentState { display:block; width:100%; padding:12px; border:1px solid #d7b777; border-radius:10px; background:#fffaf0; font:inherit; color:#692636; }
 #paidNo, #paidLater { padding:12px; background:transparent; border:0; color:#792634; font-weight:700; text-decoration:underline; cursor:pointer; }
 #paymentReturn button { width:100%; justify-content:center; }
+
+.flower-shower { position:fixed; inset:0; overflow:hidden; pointer-events:none; perspective:850px; }
+.flower-shower i { position:absolute; top:-42px; left:var(--x); width:var(--size); aspect-ratio:1;
+  animation:celebration-fall var(--duration) ease-in var(--delay) both; }
+.flower-shower b { position:absolute; inset:0; background:radial-gradient(circle,#fff3a8 9%,#e7971d 24%,transparent 26%); }
+.flower-shower b::before, .flower-shower b::after { content:""; position:absolute; top:0; left:32%; width:36%; height:40%;
+  border-radius:65% 65% 35% 35%; background:linear-gradient(#fff7d5,var(--petal) 40%,#ad324f); }
+.flower-shower b::after { top:60%; transform:rotate(180deg); }
+@keyframes celebration-fall {
+  from { transform:translate3d(0,0,0) rotate(0); }
+  48% { transform:translate3d(var(--sway),44vh,30px) rotate(170deg) rotateX(145deg); opacity:.94; }
+  to { transform:translate3d(0,115vh,0) rotate(490deg) rotateX(315deg); opacity:.3; }
+}
+@media(prefers-reduced-motion:reduce) { .flower-shower { display:none; } }

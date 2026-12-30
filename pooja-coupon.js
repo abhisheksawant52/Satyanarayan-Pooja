@@ -51,6 +51,14 @@ async function loadCoupon() {
     document.getElementById('couponFullName').textContent = coupon.fullName;
     document.getElementById('couponFamilyInfo').textContent = `${coupon.familyMemberCount} people · ${coupon.wing} Wing · Flat ${coupon.flatNumber}`;
     document.getElementById('couponCode').textContent = coupon.couponCode;
+    if (typeof qrcode === 'function') {
+      const qr = qrcode(0, 'M');
+      qr.addData('GN2027:' + token);
+      qr.make();
+      const image = document.getElementById('couponQr');
+      image.src = qr.createDataURL(8, 32);
+      image.hidden = false;
+    }
     couponLoading.hidden = true;
     dinnerCoupon.hidden = false;
     couponMain.setAttribute('aria-busy', 'false');

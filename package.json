@@ -10,6 +10,7 @@
     "node": ">=24.0.0"
   },
   "dependencies": {
-    "three": "^0.188.0"
+    "three": "^0.188.0",
+    "write-excel-file": "^2.3.10"
   }
 }

@@ -17,8 +17,77 @@ const editAmountPreview = document.getElementById('editAmountPreview');
 const saveRegistrationEdit = document.getElementById('saveRegistrationEdit');
 const rupees = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 });
 let registrations = [];
+let reportRequest = 0;
+let loadingReport = false;
+const expenseForm = document.getElementById('expenseForm');
+const money = new Intl.NumberFormat('en-IN', {style:'currency', currency:'INR', minimumFractionDigits:0, maximumFractionDigits:2});
+const todayIST = () => new Date(Date.now() + 330 * 60000).toISOString().slice(0,10);
+expenseForm.elements.date.value = todayIST();
+
+function reportItem(title, text) {
+  const item = document.createElement('div');
+  const name = document.createElement('strong');
+  name.textContent = title;
+  const detail = document.createElement('span');
+  detail.textContent = text;
+  item.append(name, detail);
+  return item;
+}
+
+function renderReport({report, expenses}) {
+  const cards = document.getElementById('financeCards');
+  cards.replaceChildren(...[
+    ['Verified collection', report.collected], ['Awaiting review', report.pending],
+    ['Expenses', report.spent], ['Remaining balance', report.balance]
+  ].map(([label, value]) => reportItem(label, value == null ? 'Unavailable' : money.format(value))));
+  document.getElementById('reportUpdated').textContent = 'All registrations ? Updated ' + new Date().toLocaleTimeString() + ' ? Refreshes every 30 seconds';
+  const wings = document.getElementById('wingReport');
+  wings.replaceChildren(...report.wings.map(w => reportItem('Wing ' + w.wing,
+    `${w.families} families ? ${w.members} members ? ${money.format(w.collected)} verified ? ${money.format(w.pending)} pending (${w.pendingCount})`)));
+  if (!wings.childElementCount) wings.textContent = 'No registrations yet.';
+  const list = document.getElementById('expenseList');
+  expenseForm.hidden = expenses === null;
+  list.replaceChildren();
+  if (!expenses) list.textContent = 'Ledger unavailable. Check the Supabase connection and apply supabase/pooja_expenses.sql.';
+  else if (!expenses.length) list.textContent = 'No expenses recorded yet.';
+  else for (const entry of expenses) {
+    const item = reportItem(entry.description, entry.spent_on + ' ? ' + money.format(entry.amount_paise / 100));
+    item.append(makeButton('Remove', 'button-danger', () => {
+      if (confirm('Remove ' + entry.description + ' from the expense ledger?')) changeExpense('DELETE', {id:entry.id});
+    }));
+    list.append(item);
+  }
+}
+
+let savingExpense = false;
+async function changeExpense(method, body) {
+  if (savingExpense) return;
+  savingExpense = true;
+  const status = document.getElementById('expenseStatus');
+  status.textContent = 'Updating the ledger...';
+  try {
+    const response = await fetch('/api/admin/pooja-expenses', {method, headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)});
+    if (response.status === 401) return showLogin('Please sign in again.');
+    if (!response.ok) throw new Error((await readApiResponse(response)).error);
+    if (method === 'POST') {
+      expenseForm.reset();
+      expenseForm.elements.date.value = todayIST();
+    }
+    status.textContent = 'Ledger updated.';
+    if (!adminDashboard.hidden) await loadRegistrations();
+  } catch (error) {
+    status.textContent = error.message || 'Refresh to check the expense before retrying.';
+  } finally { savingExpense = false; }
+}
+expenseForm.addEventListener('submit', event => {
+  event.preventDefault();
+  changeExpense('POST', Object.fromEntries(new FormData(expenseForm)));
+});
+
 
 function showLogin(message = '') {
+  reportRequest++;
+  loadingReport = false;
   loginForm.hidden = false;
   adminDashboard.hidden = true;
   loginStatus.textContent = message;
@@ -161,6 +230,7 @@ function renderSummary() {
   registrationSummary.replaceChildren();
   [
     ['Families', registrations.length],
+    ['Members', registrations.reduce((sum, row) => sum + row.familyMemberCount, 0)],
     ['Awaiting review', pending],
     ['Payment verified', approved],
     ['Rejected', rejected],
@@ -328,6 +398,21 @@ function makeActions(registration) {
       actions.append(makeButton('Mark serial sent', 'button-primary', () => updateRegistration(registration.id, 'mark-sent')));
     }
   }
+  if (/^[6-9]\d{9}$/.test(registration.contactWhatsapp || '')) {
+    const reminder = document.createElement('a');
+    const template = {
+      pending: ['Payment reminder', `We are checking your ${rupees.format(registration.totalAmountRupees)} contribution. Please confirm the payment date and time in IST. If you have already paid, please do not pay again.`],
+      approved: ['Dinner reminder', `Please bring your family dinner coupon for ${registration.familyMemberCount} people on 26 January 2027. Dinner is between A and B Wing. Please show your coupon QR at the entrance.`],
+      rejected: ['Review reminder', 'We could not verify your payment. Please contact the Cultural Team with the date and time of your payment before trying again.']
+    }[registration.paymentStatus];
+    reminder.textContent = template[0] + ' ? WhatsApp';
+    reminder.className = 'button button-outline';
+    reminder.target = '_blank';
+    reminder.rel = 'noopener noreferrer';
+    reminder.href = 'https://wa.me/91' + registration.contactWhatsapp + '?text=' + encodeURIComponent(
+      `Namaste ${registration.fullName},\nGodrej Nest Satyanarayan Pooja\n${template[1]}\nGodrej Nest Cultural Team`);
+    actions.append(reminder);
+  }
   actions.append(
     makeButton('Edit', 'button-outline', () => openEditRegistration(registration)),
     makeButton('Delete', 'button-danger', () => deleteRegistration(registration))
@@ -348,12 +433,17 @@ async function readApiResponse(response) {
   }
 }
 
-async function loadRegistrations() {
-  dashboardStatus.classList.remove('is-success');
-  dashboardStatus.textContent = 'Loading family registrations…';
+async function loadRegistrations(quiet = false) {
+  const request = ++reportRequest;
+  loadingReport = true;
+  if (quiet !== true) {
+    dashboardStatus.classList.remove('is-success');
+    dashboardStatus.textContent = 'Loading family registrations…';
+  }
   try {
     const response = await fetch('/api/admin/pooja-registrations', { cache: 'no-store' });
     const result = await readApiResponse(response);
+    if (request !== reportRequest) return;
     if (response.status === 401) {
       showLogin('Please sign in to continue.');
       return;
@@ -362,13 +452,23 @@ async function loadRegistrations() {
     registrations = result.registrations;
     showDashboard();
     renderSummary();
+    renderReport(result);
     populateWingFilter();
     renderRows();
-    dashboardStatus.textContent = '';
+    if (quiet !== true) dashboardStatus.textContent = '';
   } catch (error) {
-    showLogin(error.message || 'Could not load registrations.');
+    if (request !== reportRequest) return;
+    if (quiet === true) document.getElementById('reportUpdated').textContent = 'Refresh failed. Showing previous totals.';
+    else showLogin(error.message || 'Could not load registrations.');
+  } finally {
+    if (request === reportRequest) loadingReport = false;
   }
 }
+
+setInterval(() => {
+  if (!adminDashboard.hidden && !document.hidden && !loadingReport && !savingExpense &&
+      !document.querySelector('dialog[open]')) loadRegistrations(true);
+}, 30000);
 
 async function updateRegistration(id, action) {
   const confirmText = action === 'approve'

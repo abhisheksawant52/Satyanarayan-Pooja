@@ -1,7 +1,7 @@
 const crypto = require('node:crypto');
 const { formatPoojaCouponSerial } = require('../../lib/pooja-coupon');
 const {
-  getPoojaRegistrations,
+  getExpenses, getPoojaRegistrations,
   getPoojaRegistration,
   updatePoojaRegistration,
   deletePoojaRegistration,
@@ -41,8 +41,18 @@ module.exports = async function handler(req, res) {
 
   try {
     if (req.method === 'GET') {
-      const registrations = await getPoojaRegistrations();
-      return res.status(200).json({ registrations: registrations.map(toClientRegistration) });
+      res.setHeader('Cache-Control', 'no-store, private');
+      const { summarize, workbook } = require('../../lib/pooja-report');
+      const [rows, expenses] = await Promise.all([getPoojaRegistrations(), getExpenses().catch(() => null)]);
+      const registrations = rows.map(toClientRegistration);
+      const report = summarize(registrations, expenses);
+      if (req.query?.export === 'xlsx') {
+        const file = await workbook(registrations, expenses, report);
+        res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+        res.setHeader('Content-Disposition', 'attachment; filename="Pooja-2027.xlsx"');
+        return res.end(file);
+      }
+      return res.status(200).json({ registrations, expenses, report });
     }
     if (!['PATCH', 'DELETE'].includes(req.method)) return res.status(405).json({ error: 'Method not allowed.' });
 

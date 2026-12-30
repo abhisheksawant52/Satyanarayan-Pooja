@@ -158,3 +158,5 @@
 @media (prefers-reduced-motion:reduce) {
   .coupon-ticket { rotate:none !important; transition:none !important; }
 }
+
+#couponQr:not([hidden]) { display:block; position:relative; margin:12px auto; width:min(190px,100%); height:auto; image-rendering:pixelated; }

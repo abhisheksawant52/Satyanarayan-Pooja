@@ -23,3 +23,9 @@ Existing Christmas registration and Secret Santa tables, APIs, and admin files a
 On Vercel, configure `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` (or the integration-provided `SUPABASE_SECRET_KEY`) as private server environment variables before accepting registrations. Set `ADMIN_PASSWORD` separately. Run `supabase/pooja_2027.sql` against that same Supabase project after adding coupon links; the migration backfills secure links for already-approved coupons.
 
 `vercel.json` explicitly builds the `/api` handlers as Node functions and publishes the Pooja pages and their assets as static files. Keep the Vercel project root set to this repository root and redeploy after changing this configuration.
+
+### Pooja reporting
+
+Run `supabase/pooja_expenses.sql` once in the Supabase SQL editor before using the shared expense tracker. Deploy with the updated npm dependencies. Expense amounts are stored in paise. Dashboard counts include all registered families, including rejected registrations. Only approved payments count toward the balance. Pending payments are submitted contributions awaiting review. The dashboard refreshes every 30 seconds while visible with no dialog open.
+
+Export Excel downloads all registrations regardless of filters, wing totals, an overview and expenses. Keep the workbook private because it contains contact information. Reminder links open a draft for the selected family. Review it in WhatsApp before sending.

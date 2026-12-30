@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="pooja-admin.css">
+  <link rel="stylesheet" href="pooja-admin.css?v=report1">
   <link rel="stylesheet" href="site-3d.css">
   <link rel="stylesheet" href="site-ui-guard.css">
 </head>
@@ -43,11 +43,30 @@
             <h2>Family registrations</h2>
           </div>
           <div class="dashboard-actions">
+            <a class="button button-outline" href="/api/admin/pooja-registrations?export=xlsx" download>Export Excel</a>
+            <button class="button button-primary" id="scanCoupon" type="button">Scan coupon</button>
             <button class="button button-outline" id="refreshRegistrations" type="button">Refresh</button>
             <button class="button button-outline" id="logoutAdmin" type="button">Sign out</button>
           </div>
         </div>
+        <div id="financeCards"></div>
         <div class="summary-row" id="registrationSummary" aria-live="polite"></div>
+        <p id="reportUpdated"></p>
+        <details class="report-panel">
+          <summary>Registrations by wing</summary>
+          <div id="wingReport"></div>
+        </details>
+        <details class="report-panel">
+          <summary>Expense tracker</summary>
+          <form id="expenseForm">
+            <label>Expense<input name="description" required maxlength="120" placeholder="Flowers, dinner, decor"></label>
+            <label>Amount (INR)<input name="amount" type="number" required min="0.01" max="99999999.99" step="0.01" inputmode="decimal"></label>
+            <label>Date<input name="date" type="date" required></label>
+            <button class="button button-primary">Add expense</button>
+          </form>
+          <p id="expenseStatus" role="status"></p>
+          <div id="expenseList"></div>
+        </details>
         <p class="dashboard-status" id="dashboardStatus" role="status" aria-live="polite"></p>
         <section class="registration-filters" aria-label="Search and filter family registrations">
           <label class="registration-search" for="registrationSearch">Search families
@@ -127,7 +146,16 @@
   </main>
   <footer><span>Godrej Nest Cultural Team</span><span>Satyanarayan Pooja · 2027</span><small class="site-credit">Website created by Abhishek Hemant Sawant (Mindhacker)</small></footer>
   <audio id="siteMusic" src="satyanarayan-pooja-background-raga.mp3" preload="auto" autoplay playsinline></audio>
-  <script src="pooja-admin.js?v=time-1"></script>
+  <dialog id="scanner" aria-labelledby="scannerTitle">
+    <h2 id="scannerTitle">Dinner coupon check</h2>
+    <video id="scanVideo" muted playsinline hidden></video>
+    <p id="scanResult" role="status"></p>
+    <button type="button" id="scanNext" class="button button-primary">Scan next</button>
+    <button type="button" id="closeScan" class="button button-outline">Close</button>
+  </dialog>
+  <script src="pooja-admin.js?v=report1"></script>
+  <script src="pooja-jsqr.js"></script>
+  <script src="pooja-scanner.js"></script>
   <script src="site-music.js"></script>
   <script src="site-3d.js"></script>
   <script src="site-ui-guard.js"></script>

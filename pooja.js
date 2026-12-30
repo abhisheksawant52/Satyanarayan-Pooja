@@ -145,10 +145,14 @@ function setPaymentStage(stage) {
   paymentState.value = stage;
   const done = stage === 'done';
   document.getElementById('paymentHint').textContent = done
-    ? 'Enter the date and time shown in your payment app. The Cultural Team will verify the payment.'
+    ? 'Check the suggested IST time and correct it to match your payment app. The Cultural Team will verify the payment.'
     : 'Select Payment done only after your app confirms success.';
   document.getElementById('paymentTimeFields').hidden = !done;
   paymentAt.disabled = !done;
+  if (done && !paymentAt.value) {
+    // IST is UTC+05:30, independent of the device's local zone.
+    paymentAt.value = new Date(Date.now() + 330 * 60000).toISOString().slice(0, 16);
+  }
   paymentConfirmedInput.disabled = !done;
   if (!done) {
     paymentAt.value = '';
@@ -160,7 +164,7 @@ function setPaymentStage(stage) {
       sessionStorage.removeItem(draftKey);
     } else {
       const fields = Object.fromEntries(familyProgressFields.map(field => [field.id, field.value]));
-      sessionStorage.setItem(draftKey, JSON.stringify({ fields, stage, savedAt: Date.now() }));
+      sessionStorage.setItem(draftKey, JSON.stringify({ fields, stage, paymentAt: paymentAt.value, savedAt: Date.now() }));
     }
   } catch { /* Private browsing may disable storage. */ }
 }
@@ -212,6 +216,10 @@ document.getElementById('paidNo').addEventListener('click', () => {
   updateRegistrationProgress();
   document.getElementById('upiCheckout').scrollIntoView({ block: 'center' });
 });
+paymentAt.addEventListener('change', () => {
+  paymentConfirmedInput.checked = false;
+  if (paymentAt.value && paymentStage === 'done') setPaymentStage('done');
+});
 form.addEventListener('input', event => {
   if (paymentStage !== 'pending' && familyProgressFields.includes(event.target)) setPaymentStage(paymentStage);
 });
@@ -228,6 +236,7 @@ function restorePaymentDraft() {
   familyProgressFields.forEach(field => { field.value = draft.fields[field.id] || ''; });
   updateAmount();
   updateRegistrationProgress();
+  paymentAt.value = draft.paymentAt || '';
   setPaymentStage(draft.stage);
   if (draft.stage === 'initiated') {
     leftCheckout = true;
@@ -238,6 +247,31 @@ function restorePaymentDraft() {
 }
 paymentConfirmedInput.disabled = true;
 restorePaymentDraft();
+
+function showerFlowers() {
+  if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+  const layer = document.createElement('div');
+  layer.className = 'flower-shower';
+  layer.setAttribute('aria-hidden', 'true');
+  for (let i = 0; i < 38; i++) {
+    const flower = document.createElement('i');
+    flower.style.setProperty('--x', Math.random() * 100 + '%');
+    flower.style.setProperty('--size', 13 + Math.random() * 17 + 'px');
+    flower.style.setProperty('--delay', Math.random() * 1.2 + 's');
+    flower.style.setProperty('--duration', 2.2 + Math.random() * 1.4 + 's');
+    flower.style.setProperty('--sway', Math.random() * 150 - 75 + 'px');
+    flower.style.setProperty('--petal', ['#ffba16','#fa7191','#ff7025'][i % 3]);
+    for (const angle of [0, 45, 90, 135]) {
+      const pair = document.createElement('b');
+      pair.style.transform = 'rotate(' + angle + 'deg)';
+      flower.append(pair);
+    }
+    layer.append(flower);
+  }
+  successDialog.append(layer);
+  successDialog.addEventListener('close', () => layer.remove(), { once:true });
+  setTimeout(() => layer.remove(), 5000);
+}
 
 form.addEventListener('submit', async event => {
   event.preventDefault();
@@ -288,6 +322,7 @@ form.addEventListener('submit', async event => {
     formStatus.textContent = successMessage;
     successDialogMessage.textContent = successMessage;
     successDialog.showModal();
+    showerFlowers();
     setPaymentStage('pending');
     form.reset();
     additionalMemberCountInput.value = '0';
