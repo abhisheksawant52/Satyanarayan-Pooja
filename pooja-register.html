@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="pooja.css?v=venue-progress-1">
+  <link rel="stylesheet" href="pooja.css?v=upi-1">
   <link rel="stylesheet" href="site-3d.css">
   <link rel="stylesheet" href="site-ui-guard.css">
 </head>
@@ -78,18 +78,24 @@
 
         <div class="qr-card form-qr-card">
           <p class="qr-kicker">PAY YOUR CONTRIBUTION</p>
-          <h2>Scan to pay</h2>
-          <div class="qr-display-frame"><img src="satyanarayan-pooja-payment-qr.jpeg" alt="Payment QR code for the Godrej Nest Satyanarayan Pooja contribution" width="300" height="300"></div>
-          <p>Pay the amount shown above, then enter your transaction ID or transaction date and time below.</p>
+          <h2>Pay Abhishek Sawant</h2>
+          <div id="upiCheckout" hidden>
+            <a class="button" id="payUpi">Pay via UPI</a>
+            <p>Or scan with your UPI app</p>
+            <div class="qr-display-frame" id="upiFrame" hidden><img id="upiQr" alt="UPI payment QR code"></div>
+            <input id="upiId" aria-label="UPI ID" readonly>
+            <button type="button" id="copyUpi">Copy UPI ID</button>
+            <div id="copyStatus" role="status"></div>
+            <p>Check the recipient and amount in your app before paying. Return here with your transaction ID.</p>
+          </div>
         </div>
 
         <fieldset class="payment-proof">
           <legend>Payment confirmation <b>*</b></legend>
-          <p>Enter either the transaction/reference ID or the date and time of your payment.</p>
+          <p>Enter the UPI transaction ID from your successful payment.</p>
           <label for="paymentReference">Transaction / reference ID</label>
-          <input id="paymentReference" name="paymentReference" maxlength="100" autocomplete="off" placeholder="e.g. UPI transaction ID">
-          <span class="or-divider">OR</span>
-          <label for="paymentAt">Transaction date and time</label>
+          <input id="paymentReference" name="paymentReference" required maxlength="100" autocomplete="off" placeholder="e.g. UPI transaction ID">
+          <label for="paymentAt">Transaction date and time (optional)</label>
           <input id="paymentAt" name="paymentAt" type="datetime-local">
         </fieldset>
 
@@ -121,7 +127,8 @@
   <audio id="siteMusic" src="satyanarayan-pooja-background-raga.mp3" preload="auto" autoplay playsinline></audio>
   <script src="pooja-3d.js?v=venue-progress-1"></script>
   <script src="pooja-home.js?v=venue-progress-1"></script>
-  <script src="pooja.js?v=venue-progress-1"></script>
+  <script src="pooja-qr.js"></script>
+  <script src="pooja.js?v=upi-1"></script>
   <script src="site-music.js"></script>
   <script src="site-3d.js"></script>
   <script src="site-ui-guard.js"></script>

@@ -1134,3 +1134,8 @@ footer .site-credit { flex-basis: 100%; margin: 0; color: #ddc9bc; font-size: 11
 @media (prefers-reduced-motion:reduce) {
   .pooja-home-page .countdown-venue-art { animation:none; }
 }
+
+#payUpi { background:#792634; color:white; font-size:16px; margin:12px auto; border-radius:28px; }
+#upiId { display:block; text-align:center; width:100%; font-size:14px; padding:0; border:none; background:transparent; margin:16px auto 4px; user-select:all; }
+#copyUpi { background:transparent; border:0; color:#792634; text-decoration:underline; cursor:pointer; padding:10px; font-weight:700; }
+#upiFrame { transform:none; }

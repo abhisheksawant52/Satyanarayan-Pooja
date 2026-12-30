@@ -134,6 +134,9 @@ module.exports = async function handler(req, res) {
     }
     return res.status(200).json({ registration: toClientRegistration(updated) });
   } catch (error) {
+    if (error.databaseDetail?.includes('godrej_nest_pooja_2027_payment_unique_idx')) {
+      return res.status(409).json({ error: 'This transaction ID is already registered. Check the ID or contact the Cultural Team before paying again.' });
+    }
     console.error(error.message);
     return res.status(503).json({
       error: 'Could not update the family registration. Check the Pooja database migration and try again.'

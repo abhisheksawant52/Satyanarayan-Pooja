@@ -48,8 +48,8 @@ module.exports = async function handler(req, res) {
   if (paymentAtInput && !isValidPaymentDateTime(paymentAtInput)) {
     return res.status(400).json({ error: 'Enter a valid transaction date and time.' });
   }
-  if (!paymentReference && !paymentAtInput) {
-    return res.status(400).json({ error: 'Enter a transaction/reference ID or the transaction date and time.' });
+  if (!/[a-z0-9]/i.test(paymentReference)) {
+    return res.status(400).json({ error: 'Enter a transaction/reference ID.' });
   }
 
   const paymentAt = paymentAtInput ? new Date(`${paymentAtInput}:00+05:30`).toISOString() : null;
@@ -79,6 +79,9 @@ module.exports = async function handler(req, res) {
       totalAmountRupees
     });
   } catch (error) {
+    if (error.databaseDetail?.includes('godrej_nest_pooja_2027_payment_unique_idx')) {
+      return res.status(409).json({ error: 'This transaction ID is already registered. Check the ID or contact the Cultural Team before paying again.' });
+    }
     console.error(error.message);
     if (/godrej_nest_pooja_2027_(name|whatsapp)_unique_idx/i.test(error.databaseDetail || '')) {
       return res.status(409).json({ error: DUPLICATE_REGISTRATION_MESSAGE, alreadyRegistered: true });

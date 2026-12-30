@@ -25,16 +25,49 @@ function amountForMembers(memberCount) {
   return BASE_AMOUNT_RUPEES + Math.max(0, memberCount - INCLUDED_MEMBERS) * EXTRA_MEMBER_AMOUNT_RUPEES;
 }
 
+// Preserve the recipient and app identifier from the original printed QR.
+const upiBase = 'upi://pay?pa=abhisheksawant51@okicici&pn=Abhishek%20Sawant&aid=uGICAgICg39_OAQ';
+const upiId = document.getElementById('upiId');
+upiId.value = new URL(upiBase).searchParams.get('pa');
+document.getElementById('copyUpi').addEventListener('click', async () => {
+  const status = document.getElementById('copyStatus');
+  try {
+    await navigator.clipboard.writeText(upiId.value);
+    status.textContent = 'UPI ID copied';
+  } catch {
+    upiId.select();
+    status.textContent = 'Select and copy the UPI ID above.';
+  }
+});
+
+function updateCheckout(amount) {
+  const link = document.getElementById('payUpi');
+  document.getElementById('upiCheckout').hidden = !amount;
+  if (!amount) return;
+  const uri = upiBase + '&am=' + amount.toFixed(2) + '&cu=INR';
+  link.href = uri;
+  link.textContent = 'Pay via UPI ' + rupees.format(amount);
+  if (typeof qrcode !== 'function') return;
+  const qr = qrcode(0, 'M');
+  qr.addData(uri);
+  qr.make();
+  document.getElementById('upiQr').src = qr.createDataURL(6, 24);
+  document.getElementById('upiFrame').hidden = false;
+}
+
 function updateAmount() {
   const additionalMembers = Number(additionalMemberCountInput.value);
-  if (!Number.isInteger(additionalMembers) || additionalMembers < 0 || additionalMembers > 46) {
+  if (!additionalMemberCountInput.value || !Number.isInteger(additionalMembers) || additionalMembers < 0 || additionalMembers > 46) {
+    updateCheckout(null);
     totalAmount.textContent = '—';
     totalAmount.classList.remove('is-updating');
     amountBreakdown.textContent = 'Enter between 0 and 46 additional family members';
     return;
   }
 
-  totalAmount.textContent = rupees.format(amountForMembers(INCLUDED_MEMBERS + additionalMembers));
+  const amount = amountForMembers(INCLUDED_MEMBERS + additionalMembers);
+  updateCheckout(amount);
+  totalAmount.textContent = rupees.format(amount);
   totalAmount.classList.remove('is-updating');
   void totalAmount.offsetWidth;
   totalAmount.classList.add('is-updating');
@@ -43,7 +76,10 @@ function updateAmount() {
     : 'Includes the first 4 people';
 }
 
-additionalMemberCountInput.addEventListener('input', updateAmount);
+additionalMemberCountInput.addEventListener('input', () => {
+  document.getElementById('paymentConfirmed').checked = false;
+  updateAmount();
+});
 updateAmount();
 
 const familyProgressFields = ['fullName', 'wing', 'flatNumber', 'contactWhatsapp', 'additionalMemberCount']
@@ -54,7 +90,7 @@ const paymentConfirmedInput = document.getElementById('paymentConfirmed');
 function updateRegistrationProgress(allComplete = false) {
   if (!registrationProgressSteps.length) return;
   const familyComplete = familyProgressFields.length > 0 && familyProgressFields.every(field => field.value.trim() && field.checkValidity());
-  const paymentComplete = familyComplete && Boolean((paymentReference.value.trim() || paymentAt.value) && paymentConfirmedInput?.checked);
+  const paymentComplete = familyComplete && Boolean(paymentReference.value.trim() && paymentConfirmedInput?.checked);
   const currentStep = allComplete ? 4 : paymentComplete ? 3 : familyComplete ? 2 : 1;
 
   registrationProgressSteps.forEach((step, index) => {
@@ -81,9 +117,9 @@ form.addEventListener('submit', async event => {
   formStatus.textContent = '';
 
   if (!form.reportValidity()) return;
-  if (!paymentReference.value.trim() && !paymentAt.value) {
+  if (!paymentReference.value.trim()) {
     formStatus.classList.add('is-error');
-    formStatus.textContent = 'Enter a transaction/reference ID or the transaction date and time.';
+    formStatus.textContent = 'Enter a transaction/reference ID.';
     paymentReference.focus();
     return;
   }

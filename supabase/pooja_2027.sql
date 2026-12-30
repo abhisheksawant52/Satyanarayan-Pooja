@@ -60,6 +60,11 @@ create unique index if not exists godrej_nest_pooja_2027_coupon_code_idx
 create unique index if not exists godrej_nest_pooja_2027_coupon_token_idx
   on public.godrej_nest_pooja_2027_registrations (coupon_token)
   where coupon_token is not null;
+create unique index if not exists godrej_nest_pooja_2027_payment_unique_idx
+  on public.godrej_nest_pooja_2027_registrations
+  (lower(regexp_replace(payment_reference, '[[:space:]-]+', '', 'g')))
+  where payment_reference is not null;
+
 -- One registration per normalized family name and per WhatsApp number.
 create unique index if not exists godrej_nest_pooja_2027_name_unique_idx
   on public.godrej_nest_pooja_2027_registrations (
