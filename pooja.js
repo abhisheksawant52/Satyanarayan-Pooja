@@ -7,6 +7,9 @@ const paymentState = document.getElementById('paymentState');
 const paymentAt = document.getElementById('paymentAt');
 const submitButton = document.getElementById('submitRegistration');
 const formStatus = document.getElementById('formStatus');
+const duplicateDialog = document.getElementById('duplicateDialog');
+document.getElementById('closeDuplicate').addEventListener('click', () => duplicateDialog.close());
+duplicateDialog.addEventListener('close', () => document.getElementById('fullName').focus());
 const successDialog = document.getElementById('registrationSuccessDialog');
 const successDialogMessage = document.getElementById('registrationSuccessMessage');
 const registrationProgressSteps = [...document.querySelectorAll('[data-registration-step]')];
@@ -316,6 +319,12 @@ form.addEventListener('submit', async event => {
         throw new Error('The registration service could not process your request. Please try again later.');
       }
       throw new Error('The registration service returned an unexpected response. Please try again later.');
+    }
+    if (response.status === 409 && result.alreadyRegistered === true) {
+      formStatus.textContent = result.error;
+      formStatus.classList.add('is-error');
+      duplicateDialog.showModal();
+      return;
     }
     if (!response.ok) throw new Error(result.error || 'Could not submit your registration.');
     const successMessage = `Thank you, ${result.fullName}. Payment done - awaiting verification. Registration received for ${result.familyMemberCount} people. Contribution: ${rupees.format(result.totalAmountRupees)}. The Cultural Team will verify your payment.`;
