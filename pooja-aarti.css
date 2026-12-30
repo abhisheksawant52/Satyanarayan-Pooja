@@ -27,12 +27,53 @@
 #aarti #lightDiya { margin-left:auto; background:#fff5da0d; color:#ffe5a4; box-shadow:none; }
 #aarti #lightDiya:disabled { cursor:default; }
 #diyaNotice { font-size:13px; margin-bottom:0; }
-.diya-vessel { position:relative; width:78px; height:54px; background:url("pooja-renders/brass-diya.webp") center/contain no-repeat; filter:grayscale(.8) brightness(.7); clip-path:polygon(0 0,77% 0,77% 26%,100% 26%,100% 100%,0 100%); }
-.diya-counter.lit .diya-vessel { clip-path:none; filter:drop-shadow(0 0 9px #ffbe4b88); }
-.lit .diya-vessel i { position:absolute; width:36px; height:36px; top:-8px; right:-5px; background:radial-gradient(#fffbb28c,transparent 70%); }
+.diya-vessel { position:relative; width:86px; aspect-ratio:3/2; flex:none; }
+.diya-vessel::before {
+  content:""; position:absolute; inset:0;
+  background:url("pooja-renders/brass-diya.webp") center/contain no-repeat;
+  clip-path:polygon(0 0,75% 0,77% 27%,80% 31%,90% 31%,93% 26%,100% 26%,100% 100%,0 100%);
+  filter:brightness(.76) saturate(.8);
+}
+.diya-vessel::after {
+  content:""; position:absolute; left:83%; top:27%; width:4%; height:11%;
+  border-radius:50%; background:#42200c; transform:rotate(24deg);
+}
+.diya-vessel i {
+  position:absolute; z-index:1; left:84.5%; bottom:69%; width:19%; height:48%;
+  transform-origin:50% 100%; transform:translateX(-50%) scale(0);
+}
+.diya-vessel i::before, .diya-vessel i::after { content:""; position:absolute; }
+.diya-vessel i::before {
+  inset:-70% -235% -120%; background:radial-gradient(ellipse,#fffac1cc,#ffac284d 32%,transparent 68%);
+}
+.diya-vessel i::after {
+  inset:0; border-radius:52% 48% 46% 54% / 78% 78% 22% 22%;
+  background:radial-gradient(ellipse at 50% 88%,#fff 3%,#fffdd6 27%,#ffdd52 51%,#ff7900 78%);
+  box-shadow:0 0 6px #ffb623,0 0 16px #ff8b12;
+  transform-origin:50% 100%;
+}
+.lit .diya-vessel::before { filter:brightness(1.12) saturate(1.1); }
+.lit .diya-vessel i { transform:translateX(-50%) scale(1); }
 @media(prefers-reduced-motion:no-preference) {
-  .lit .diya-vessel i { animation:diya-breathe .6s alternate infinite; }
-  @keyframes diya-breathe { to { scale:1.24; opacity:.65; } }
+  .diya-vessel::before { transition:filter .65s ease; }
+  .igniting .diya-vessel i { animation:diya-ignite .82s ease-out; }
+  .lit .diya-vessel i::before { animation:diya-breathe .8s alternate infinite; }
+  .lit .diya-vessel i::after { animation:wick-flicker 1.3s ease-in-out infinite; }
+  @keyframes diya-ignite {
+    0% { transform:translateX(-50%) scale(.05); opacity:0; }
+    19% { transform:translateX(-50%) scale(.6,.26); opacity:1; }
+    48% { transform:translateX(-50%) scale(1.18,1.46); }
+    76% { transform:translateX(-50%) scale(.9,.88); }
+    100% { transform:translateX(-50%) scale(1); }
+  }
+  @keyframes wick-flicker {
+    0%,100% { transform:skewX(-3deg); }
+    23% { transform:skewX(6deg) scale(.94,1.08); }
+    42% { transform:skewX(-5deg) scale(1.06,.9); }
+    68% { transform:skewX(3deg) scale(.95,1.04); }
+    84% { transform:skewX(-1deg) scaleY(.96); }
+  }
+  @keyframes diya-breathe { to { scale:1.14; opacity:.74; } }
 }
 @media(max-width:760px) {
   #aarti { grid-template-columns:minmax(0,1fr); gap:6px; padding:24px 5% 32px; }

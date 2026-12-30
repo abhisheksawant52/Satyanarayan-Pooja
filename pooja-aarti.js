@@ -77,7 +77,8 @@
     } catch {}
     return visitor;
   }
-  function showLit() {
+  function showLit(ignite = false) {
+    button.parentElement.classList.toggle('igniting', ignite && !lit);
     lit = true;
     button.parentElement.classList.add('lit');
     button.textContent = 'Diya lit';
@@ -106,11 +107,11 @@
       count.textContent = data.count.toLocaleString('en-IN');
       if (light) {
         try { localStorage.setItem(litKey,visitor); } catch {}
-        showLit();
+        showLit(true);
       } else if (data.count === 0 && lit) {
         try { localStorage.removeItem(litKey); } catch {}
         lit = false;
-        button.parentElement.classList.remove('lit');
+        button.parentElement.classList.remove('lit', 'igniting');
         button.textContent = 'Light a diya';
         button.disabled = false;
         notice.textContent = 'One diya per browser for this celebration.';
