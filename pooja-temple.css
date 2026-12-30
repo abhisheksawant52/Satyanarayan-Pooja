@@ -26,9 +26,23 @@
 .temple-leaf:nth-child(2)::before { background-position:right center; }
 #templeEntry.doors-ready[open] .temple-leaf { animation:door-turn 2.85s .54s cubic-bezier(.54,.02,.18,1) forwards; }
 .temple-leaf:nth-child(2) { transform-origin:right; --turn:101deg; }
-@media (min-aspect-ratio: 1/1) {
+@media (min-aspect-ratio: 1/1) and (max-width:800px) {
   .temple-leaf::before { background-size:200% auto; background-position-y:57%; }
   .temple-leaf:nth-child(2)::before { background-position:right 57%; }
+}
+@media (min-width:801px) {
+  /* Fit the full 2:3 portrait across the two hinged leaves. */
+  .temple-doors {
+    width:min(100%, 66.6667vh); width:min(100%, 66.6667dvh);
+    height:min(100%,150vw); margin:auto; perspective:120vh;
+  }
+  #templeEntry::before {
+    content:""; position:absolute; inset:0;
+    background:radial-gradient(ellipse at center,#a45029 0%,#501421 52%,#210815 100%);
+  }
+  #templeEntry.doors-ready::before { animation:veil-away 1.55s .54s forwards; }
+  #templeEntry #omParticles { width:min(50vh,540px); }
+  #templeEntry .skip-ceremony { left:auto; right:3vw; transform:none; }
 }
 @keyframes door-turn { to { transform:rotateY(var(--turn,-101deg)); } }
 @keyframes veil-away { to { opacity:0; } }

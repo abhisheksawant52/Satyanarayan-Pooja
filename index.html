@@ -9,12 +9,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="pooja.css?v=donate1">
+  <link rel="stylesheet" href="pooja.css?v=toran3">
   <link rel="stylesheet" href="site-3d.css">
   <link rel="stylesheet" href="site-ui-guard.css">
-  <link rel="stylesheet" href="pooja-temple.css?v=om1">
+  <link rel="stylesheet" href="pooja-temple.css?v=doors2">
   <link rel="stylesheet" href="pooja-aarti.css?v=ignite1">
-  <link rel="stylesheet" href="pooja-venue.css">
 </head>
 <body class="pooja-home-page">
   <div class="site-3d-atmosphere" aria-hidden="true"><span class="site-3d-shape site-3d-orb-one"></span></div>
@@ -44,7 +43,10 @@
   <main>
     <section class="hero" id="home">
       <span class="hero-mandala" aria-hidden="true"></span>
-      <img class="hero-toran" src="pooja-toran-corners-3d.png?v=toran-2" alt="" aria-hidden="true" width="1800" height="900">
+      <div class="hero-toran" aria-hidden="true">
+        <img src="pooja-toran-corners-3d.png?v=toran-2" alt="" width="1774" height="887">
+        <img src="pooja-toran-corners-3d.png?v=toran-2" alt="" width="1774" height="887">
+      </div>
       <div class="hero-art-stage">
         <img class="hero-art" src="family-pooja-3d.png?v=family-art-2" alt="Three-dimensional Indian family of three praying together in namaste before a decorated Satyanarayan Pooja altar">
         <img class="hero-flower-trim hero-flower-trim-top" src="pooja-marigold-garland.svg" alt="" aria-hidden="true">
@@ -191,32 +193,6 @@
           <img class="detail-dinner-art" src="pooja-coupon-thali-3d.png?v=coupon-art-1" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy">
         </article>
       </div>
-      <figure id="estate" aria-labelledby="estateHeading">
-        <figcaption>
-          <p>GODREJ NEST &nbsp; &#10022; &nbsp; VENUE GUIDE</p>
-          <h3 id="estateHeading">From Pooja to dinner</h3>
-          <span>Illustrative layout &middot; Follow signs at the venue.</span>
-        </figcaption>
-        <div id="estateView">
-          <img src="godrej-nest-venue-3d.png" alt="Godrej Nest towers and illuminated podium" loading="lazy">
-          <button type="button" class="estate-wing" data-wing="A">Wing A</button>
-          <button type="button" class="estate-wing" data-wing="B">Wing B</button>
-          <button type="button" id="podiumPin" aria-expanded="false" aria-controls="podiumInfo">7F &middot; Pooja</button>
-          <span id="podiumInfo" hidden>7th Floor Podium Lawn &middot; 26 January 2027</span>
-          <span id="dinnerPin" hidden>Dinner</span>
-        </div>
-        <div class="estate-controls">
-          <div><label for="wingPicker">Select a tower or wing</label>
-            <select id="wingPicker"><option value="A">Wing A</option><option value="B">Wing B</option></select>
-            <p id="wingCount" role="status">Loading registrations...</p>
-          </div>
-          <div>
-            <button type="button" id="dinnerRoute" aria-pressed="false">Show dinner route</button>
-            <p id="routeText" aria-live="polite">Dinner is between Wings A and B.</p>
-          </div>
-        </div>
-        <button id="estatePause" type="button" hidden>Pause animation</button>
-      </figure>
     </section>
 
     <section class="contribution section-wrap" id="contribution" aria-labelledby="contributionTitle">
@@ -268,8 +244,7 @@
   <script src="pooja-temple.js?v=om1"></script>
   <script src="pooja-3d.js?v=venue-progress-1"></script>
   <script src="pooja-home.js?v=temple1"></script>
-  <script src="pooja-venue.js"></script>
-  <script src="pooja-public-status.js?v=wings1"></script>
+  <script src="pooja-public-status.js?v=roster2"></script>
   <script src="site-music.js?v=bell1"></script>
   <script src="site-3d.js"></script>
   <script src="site-ui-guard.js"></script>

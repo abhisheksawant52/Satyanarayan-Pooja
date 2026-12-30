@@ -25,15 +25,6 @@ module.exports = async function handler(req, res) {
 
   try {
     const registrations = await getPoojaPublicStatusRows();
-    const wingTotals = new Map();
-    for (const row of registrations) {
-      const wing = String(row.wing || '').trim().toUpperCase().replace(/^WING[ .-]*/, '').replace(/[ .-]*WING$/, '').trim();
-      if (!wing) continue;
-      const totals = wingTotals.get(wing) || { wing, families: 0, people: 0 };
-      totals.families++;
-      totals.people += row.family_member_count;
-      wingTotals.set(wing, totals);
-    }
     const listedFamilies = registrations.map(registration => ({
         fullName: registration.family_name,
         familyMemberCount: registration.family_member_count,
@@ -49,7 +40,6 @@ module.exports = async function handler(req, res) {
         paymentsApproved: registrations.filter(registration => registration.payment_status === 'approved').length,
         couponsSent: registrations.filter(registration => registration.coupon_sent_at).length
       },
-      wings: [...wingTotals.values()],
       families: listedFamilies
     });
   } catch (error) {
